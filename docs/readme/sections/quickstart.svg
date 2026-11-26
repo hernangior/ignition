@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Primeira execução — prepare o ambiente e inicie o aplicativo</title>
+  <rect width="1200" height="132" rx="20" fill="#fff5e9"/>
+  <circle cx="1080" cy="66" r="115" fill="#ffe4c5"/>
+  <path d="M1051 27c28 2 50 24 52 52l-29 29-20-20-20-20zm5 34a10 10 0 1 0 20 0 10 10 0 0 0-20 0zm-15 17-15 4-9 24 24-9 4-15zm48 15-4 15-24 9 9-24 15-4z" fill="#d47a27"/>
+  <text x="44" y="58" fill="#593817" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Primeira execução</text>
+  <text x="46" y="91" fill="#896744" font-family="Segoe UI,Arial,sans-serif" font-size="17">Instale os pré-requisitos uma vez; depois, inicie o workspace pelo Tauri.</text>
+</svg>

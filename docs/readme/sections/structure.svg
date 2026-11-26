@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Estrutura do projeto — interface, backend Rust e recursos Tauri</title>
+  <rect width="1200" height="132" rx="20" fill="#f4f3ec"/>
+  <circle cx="1080" cy="66" r="115" fill="#e8e4d3"/>
+  <path d="M1022 42h40l10 12h64v47h-114z" fill="#9b8551"/>
+  <path d="M1041 66h27m-27 13h44m-44 13h34" stroke="#fff8e6" stroke-width="4" stroke-linecap="round"/>
+  <text x="44" y="58" fill="#4d4631" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Estrutura do projeto</text>
+  <text x="46" y="91" fill="#776d59" font-family="Segoe UI,Arial,sans-serif" font-size="17">Encontre rapidamente a interface, os comandos nativos e os arquivos de configuração.</text>
+</svg>

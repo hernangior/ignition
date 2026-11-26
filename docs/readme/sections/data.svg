@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Dados e configuração — armazenamento persistente no dispositivo</title>
+  <rect width="1200" height="132" rx="20" fill="#eff8ed"/>
+  <circle cx="1080" cy="66" r="115" fill="#d9efd2"/>
+  <ellipse cx="1080" cy="39" rx="35" ry="13" fill="#579349"/>
+  <path d="M1045 39v50c0 8 16 14 35 14s35-6 35-14V39m-70 17c0 8 16 14 35 14s35-6 35-14m-70 16c0 8 16 14 35 14s35-6 35-14" fill="none" stroke="#579349" stroke-width="5"/>
+  <text x="44" y="58" fill="#2e4a2b" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Seus dados ficam no dispositivo</text>
+  <text x="46" y="91" fill="#66815f" font-family="Segoe UI,Arial,sans-serif" font-size="17">SQLite guarda botões e automações; saiba onde fazer backup e o que não é salvo.</text>
+</svg>

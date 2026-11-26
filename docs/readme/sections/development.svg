@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Desenvolvimento — validar, compilar e contribuir</title>
+  <rect width="1200" height="132" rx="20" fill="#f0f3f6"/>
+  <circle cx="1080" cy="66" r="115" fill="#dce3e9"/>
+  <path d="m1060 36-25 30 25 30m40-60 25 30-25 30m-11-71-17 82" fill="none" stroke="#506779" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="58" fill="#344b5b" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Desenvolvimento e contribuição</text>
+  <text x="46" y="91" fill="#647b8a" font-family="Segoe UI,Arial,sans-serif" font-size="17">Comandos para verificar a interface, os testes Rust e o pacote desktop.</text>
+</svg>

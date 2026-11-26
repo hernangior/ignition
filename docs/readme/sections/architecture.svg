@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Arquitetura — interface, comandos nativos e armazenamento local</title>
+  <rect width="1200" height="132" rx="20" fill="#f4efff"/>
+  <circle cx="1080" cy="66" r="115" fill="#e5d9ff"/>
+  <rect x="1018" y="34" width="44" height="36" rx="7" fill="#7451b8"/>
+  <rect x="1095" y="34" width="44" height="36" rx="7" fill="#7451b8"/>
+  <rect x="1056" y="83" width="44" height="30" rx="7" fill="#7451b8"/>
+  <path d="M1062 52h31m-16 18v13m-11 0h22" stroke="#7451b8" stroke-width="4" stroke-linecap="round"/>
+  <text x="44" y="58" fill="#39295c" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Arquitetura desktop, simples e local</text>
+  <text x="46" y="91" fill="#6e6290" font-family="Segoe UI,Arial,sans-serif" font-size="17">React e TypeScript na interface; Tauri e Rust para integração nativa e SQLite.</text>
+</svg>
