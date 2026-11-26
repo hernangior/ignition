@@ -82,10 +82,11 @@ Editar uma automação altera o comando em todos os botões que a utilizam. Para
 - 🗂️ **Workspaces:** crie espaços pela lateral e alterne entre eles pela lista ou pelo seletor no breadcrumb. Para editar, abra o workspace e use o botão junto ao nome. Use **Ver todos** para pesquisar e escolher entre muitos espaços na área principal. Cada espaço possui sua própria biblioteca e seus botões; o último selecionado é reaberto.
 - 🔗 **Botões compostos:** organize várias automações em uma sequência; reutilize ou repita etapas.
 - ↕️ **Ordenação visual:** altere a ordem das etapas no editor do botão.
+- ✏️ **Edição de etapas:** edite uma automação diretamente na sequência do botão sem perder as alterações ainda não salvas no editor. Ao salvar a automação, a alteração vale para todos os botões que a utilizam, mesmo se o editor do botão for cancelado.
 - 📌 **Prioridade inteligente:** botões em execução aparecem primeiro; depois vêm os mais iniciados, com desempate por nome. A contagem começa após a atualização e fica salva no banco local.
 - 🗂️ **Biblioteca agrupada:** automações permanecem agrupadas por botão. Grupos com automações em execução aparecem em destaque e primeiro; dentro deles, as ativas vêm antes das demais, ordenadas por frequência. Compartilhadas aparecem em cada botão associado e as não vinculadas ficam em grupo próprio.
 - 🪟 **Dois modos de execução por etapa:** aguarde o comando ou execute em segundo plano e continue, com a saída dos dois modos no painel.
-- 📟 **Saída em tempo real:** acompanhe `stdout`, erros e estado das etapas no painel.
+- 📟 **Saída em tempo real:** acompanhe `stdout`, erros e estado das etapas no painel abaixo da biblioteca. Ao iniciar uma execução, o aplicativo leva você à saída; use **Ver saídas** para voltar ao painel quando quiser.
 - ⏹️ **Interrupção por execução:** pare uma sequência e os processos associados sem interromper outros botões.
 - 🔌 **Conflitos de portas TCP:** cadastre as portas na automação que inicia o servidor. O painel identifica processos que estão escutando e oferece **Encerrar e iniciar**, após confirmação e nova verificação; também é possível encerrá-los individualmente. Sem portas cadastradas, o painel alerta antes de executar, pois não consegue detectar conflitos. A verificação ocorre ao abrir o painel, periodicamente e novamente ao iniciar.
 - 📋 **Copiar saída:** copie as linhas atualmente mantidas no painel de execução para a área de transferência.
@@ -189,7 +190,7 @@ npm ci
 npm run tauri dev
 ```
 
-O comando compila a aplicação nativa e abre a janela do Ignition. Na primeira execução, a compilação Rust pode demorar alguns minutos. Mantenha o terminal aberto enquanto usa o app; feche a janela ou pressione `Ctrl+C` para encerrar.
+O comando compila a aplicação nativa e abre a janela do Ignition maximizada. Na primeira execução, a compilação Rust pode demorar alguns minutos. Mantenha o terminal aberto enquanto usa o app; feche a janela ou pressione `Ctrl+C` para encerrar.
 
 > **Importante:** `npm run dev` inicia somente o servidor web da interface. O cadastro, o banco local e as automações dependem da janela Tauri; não são funcionais em um navegador comum.
 

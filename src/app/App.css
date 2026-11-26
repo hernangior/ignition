@@ -190,13 +190,13 @@ svg { flex-shrink: 0; }
 .automation-info small { display: flex; align-items: flex-start; gap: 6px; margin-top: 7px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
 .automation-meta { display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px; }
 .link-chip { padding: 5px 10px; font-size: 12px; overflow-wrap: anywhere; }
-.activity { overflow: hidden; border-radius: 22px; }
+.activity { flex-shrink: 0; overflow: hidden; border-radius: 22px; }
 .activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--line); }
 .activity-heading > div { display: flex; align-items: center; gap: 8px; }
 .activity-heading svg { color: var(--brandtx); }
 .activity-heading h2 { margin: 0; font-size: 15px; font-weight: 800; }
 .activity-state { display: flex; align-items: center; gap: 7px; color: var(--brandtx); font-size: 11px; font-weight: 800; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-.output-empty { padding: 30px 20px; color: var(--muted); font-size: 14px; font-weight: 600; text-align: center; }
+.output-empty { padding: 18px 20px; }
 .execution { padding: 18px 20px; border-top: 1px solid var(--line); }
 .execution:first-of-type { border-top: 0; }
 .execution-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }

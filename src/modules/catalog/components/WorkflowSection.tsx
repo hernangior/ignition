@@ -1,4 +1,4 @@
-import { Boxes, Link2, Pencil, Play, Plus, Rocket, Square, Trash2 } from "lucide-react";
+import { Boxes, Link2, Pencil, Play, Plus, Rocket, Square, Terminal, Trash2 } from "lucide-react";
 import type { Automation, Workflow } from "../domain/models";
 import { isActive, type Execution } from "../../execution/domain/execution";
 import type { PortConflict } from "../../ports/domain/portCleanup";
@@ -20,11 +20,12 @@ type Props = {
   setStopId: (id: string | null) => void;
   run: (workflow: Workflow) => Promise<void>;
   startWithPortCleanup: (workflow: Workflow, ports: number[], run: (workflow: Workflow) => Promise<void>) => Promise<void>;
+  showOutput: () => void;
 };
 
-export function WorkflowSection({ automations, workflows, sortedWorkflows, executions, portConflicts, portError, stoppingPort, openWorkflow, openAction, remove, stopPort, refreshPorts, setStopId, run, startWithPortCleanup }: Props) {
+export function WorkflowSection({ automations, workflows, sortedWorkflows, executions, portConflicts, portError, stoppingPort, openWorkflow, openAction, remove, stopPort, refreshPorts, setStopId, run, startWithPortCleanup, showOutput }: Props) {
   return <section className="section" aria-labelledby="buttons-title">
-            <div className="section-heading"><div className="heading-content"><div className="heading-icon"><Boxes size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">PAINEL</div><h2 id="buttons-title">Seus botões <span>{workflows.length}</span></h2><p>Inicie uma sequência com um clique.</p></div></div></div>
+            <div className="section-heading"><div className="heading-content"><div className="heading-icon"><Boxes size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">PAINEL</div><h2 id="buttons-title">Seus botões <span>{workflows.length}</span></h2><p>Inicie uma sequência com um clique.</p></div></div><button type="button" className="secondary" onClick={showOutput}><Terminal size={16} aria-hidden="true" /> Ver saídas</button></div>
             {workflows.length === 0 && <div className="empty">
               <div className="empty-icon"><Rocket size={24} /></div><h3>Crie seu primeiro botão</h3>
               <p>Cadastre automações na biblioteca abaixo e reúna quantas quiser em um botão de ação.</p>

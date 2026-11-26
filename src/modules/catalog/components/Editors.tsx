@@ -1,5 +1,5 @@
 import type { Dispatch, FormEvent, SetStateAction } from "react";
-import { ArrowDown, ArrowUp, Boxes, Save, Terminal, X } from "lucide-react";
+import { ArrowDown, ArrowUp, Boxes, Pencil, Save, Terminal, X } from "lucide-react";
 import type { Automation, Step } from "../domain/models";
 import type { ActionForm, WorkflowForm } from "../domain/forms";
 import { IconPicker } from "../../../shared/components/IconPicker";
@@ -11,11 +11,12 @@ type ActionEditorProps = {
   error: string;
   saveAction: (event: FormEvent) => Promise<void>;
   setError: (message: string) => void;
+  close: () => void;
 };
 
-export function ActionEditor({ actionForm, setActionForm, busy, error, saveAction, setError }: ActionEditorProps) {
+export function ActionEditor({ actionForm, setActionForm, busy, error, saveAction, setError, close }: ActionEditorProps) {
   return <div className="modal-backdrop"><div className="modal" role="dialog" aria-modal="true" aria-labelledby="action-title">
-        <div className="modal-header"><div className="heading-content"><div className="heading-icon"><Terminal size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">BIBLIOTECA</div><h2 id="action-title">{actionForm.id ? "Editar automação" : "Nova automação"}</h2></div></div><button className="icon-button" aria-label="Fechar" disabled={busy} onClick={() => setActionForm(null)}><X size={19} /></button></div>
+        <div className="modal-header"><div className="heading-content"><div className="heading-icon"><Terminal size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">BIBLIOTECA</div><h2 id="action-title">{actionForm.id ? "Editar automação" : "Nova automação"}</h2></div></div><button className="icon-button" aria-label="Fechar" disabled={busy} onClick={close}><X size={19} /></button></div>
         <p>Crie uma etapa reutilizável com um comando PowerShell.</p>
         <form onSubmit={(event) => void saveAction(event)}>
           <label>Nome<input required autoFocus maxLength={100} value={actionForm.name} onChange={(event) => setActionForm({ ...actionForm, name: event.target.value })} placeholder="Ex.: Abrir projeto no VS Code" /></label>
@@ -27,7 +28,7 @@ export function ActionEditor({ actionForm, setActionForm, busy, error, saveActio
           <p className="field-hint">Informe as portas usadas pelo servidor para verificar conflitos antes de executar.</p>
           <div className="form-note">Execute apenas comandos de sua confiança. Alterações nesta automação afetam todos os botões que a utilizam.</div>
           {error && <div className="form-error" role="alert">{error}</div>}
-          <div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={() => setActionForm(null)}><X size={16} aria-hidden="true" /> Cancelar</button><button type="submit" className="primary" disabled={busy}><Save size={16} aria-hidden="true" /> Salvar automação</button></div>
+          <div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={close}><X size={16} aria-hidden="true" /> Cancelar</button><button type="submit" className="primary" disabled={busy}><Save size={16} aria-hidden="true" /> Salvar automação</button></div>
         </form>
       </div></div>;
 }
@@ -42,9 +43,10 @@ type WorkflowEditorProps = {
   setError: (message: string) => void;
   setStep: (index: number, patch: Partial<Step>) => void;
   moveStep: (index: number, delta: number) => void;
+  openAction: (automation: Automation) => void;
 };
 
-export function WorkflowEditor({ workflowForm, setWorkflowForm, automations, busy, error, saveWorkflow, setError, setStep, moveStep }: WorkflowEditorProps) {
+export function WorkflowEditor({ workflowForm, setWorkflowForm, automations, busy, error, saveWorkflow, setError, setStep, moveStep, openAction }: WorkflowEditorProps) {
   return <div className="modal-backdrop"><div className="modal workflow-modal" role="dialog" aria-modal="true" aria-labelledby="workflow-title">
         <div className="modal-header"><div className="heading-content"><div className="heading-icon"><Boxes size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">BOTÃO DE AÇÃO</div><h2 id="workflow-title">{workflowForm.id ? "Editar botão" : "Novo botão de ação"}</h2></div></div><button className="icon-button" aria-label="Fechar" disabled={busy} onClick={() => setWorkflowForm(null)}><X size={19} /></button></div>
         <p>Escolha um ícone e monte a sequência na ordem desejada.</p>
@@ -54,13 +56,15 @@ export function WorkflowEditor({ workflowForm, setWorkflowForm, automations, bus
           <IconPicker icon={workflowForm.icon} onChange={(icon) => setWorkflowForm((current) => current ? { ...current, icon } : current)} onError={setError} />
           <div className="field-title">Sequência de automações</div>
           <p className="field-hint">Etapas em ordem. Em segundo plano, o fluxo continua sem aguardar e a saída permanece neste painel, sem abrir outra janela.</p>
-          <div className="step-list">{workflowForm.steps.map((step, index) => <div className="step" key={index}>
-            <span className="step-number">{index + 1}</span><div className="step-content"><strong>{automations.find((item) => item.id === step.automation_id)?.name ?? "Automação não encontrada"}</strong>
+          <div className="step-list">{workflowForm.steps.map((step, index) => {
+            const automation = automations.find((item) => item.id === step.automation_id);
+            return <div className="step" key={index}>
+            <span className="step-number">{index + 1}</span><div className="step-content"><strong>{automation?.name ?? "Automação não encontrada"}</strong>
               <select aria-label={`Modo da etapa ${index + 1}`} value={step.mode} onChange={(event) => setStep(index, { mode: event.target.value === "terminal" ? "terminal" : "wait" })}>
                 <option value="wait">Aguardar conclusão</option><option value="terminal">Executar em segundo plano e continuar</option>
               </select></div>
-            <div className="card-actions"><button type="button" aria-label={`Subir etapa ${index + 1}`} disabled={index === 0} onClick={() => moveStep(index, -1)}><ArrowUp size={15} /></button><button type="button" aria-label={`Descer etapa ${index + 1}`} disabled={index === workflowForm.steps.length - 1} onClick={() => moveStep(index, 1)}><ArrowDown size={15} /></button><button type="button" aria-label={`Remover etapa ${index + 1}`} onClick={() => setWorkflowForm({ ...workflowForm, steps: workflowForm.steps.filter((_, i) => i !== index) })}><X size={15} /></button></div>
-          </div>)}</div>
+            <div className="card-actions"><button type="button" aria-label={`Editar automação da etapa ${index + 1}`} title="Editar automação" disabled={!automation || busy} onClick={() => { if (automation) openAction(automation); }}><Pencil size={15} /></button><button type="button" aria-label={`Subir etapa ${index + 1}`} disabled={index === 0} onClick={() => moveStep(index, -1)}><ArrowUp size={15} /></button><button type="button" aria-label={`Descer etapa ${index + 1}`} disabled={index === workflowForm.steps.length - 1} onClick={() => moveStep(index, 1)}><ArrowDown size={15} /></button><button type="button" aria-label={`Remover etapa ${index + 1}`} onClick={() => setWorkflowForm({ ...workflowForm, steps: workflowForm.steps.filter((_, i) => i !== index) })}><X size={15} /></button></div>
+          </div>; })}</div>
           <label>Adicionar automação<select value="" onChange={(event) => {
             const id = Number(event.target.value);
             if (id) setWorkflowForm({ ...workflowForm, steps: [...workflowForm.steps, { automation_id: id, mode: "wait" }] });
