@@ -10,7 +10,7 @@ export const icons = [
   { name: "zap", label: "Raio", Icon: Zap },
 ];
 
-export function WorkflowIcon({ icon }: { icon: string }) {
+export function ItemIcon({ icon }: { icon: string }) {
   if (icon.startsWith("data:image/")) return <img src={icon} alt="" />;
   const Icon = icons.find((item) => item.name === icon)?.Icon;
   return Icon ? <Icon size={30} /> : icon ? <span aria-hidden="true">{icon}</span> : <Zap size={30} />;

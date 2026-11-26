@@ -10,6 +10,7 @@ use std::{
 mod database;
 mod ports;
 mod process_group;
+mod workspaces;
 use database::{
     initialize_database, list_from_db, list_workflows_from_db, save_to_db, save_workflow_to_db,
 };
@@ -75,6 +76,8 @@ struct Automation {
     directory: String,
     run_count: i64,
     ports: Vec<u16>,
+    workspace_id: i64,
+    icon: String,
 }
 
 #[derive(Deserialize)]
@@ -84,6 +87,8 @@ struct AutomationInput {
     command: String,
     directory: String,
     ports: Vec<u16>,
+    workspace_id: i64,
+    icon: String,
 }
 
 #[derive(Clone, Serialize, Deserialize)]
@@ -99,6 +104,7 @@ struct Workflow {
     icon: String,
     run_count: i64,
     steps: Vec<Step>,
+    workspace_id: i64,
 }
 
 #[derive(Deserialize)]
@@ -107,6 +113,7 @@ struct WorkflowInput {
     name: String,
     icon: String,
     steps: Vec<Step>,
+    workspace_id: i64,
 }
 
 #[derive(Clone, Serialize)]
@@ -630,6 +637,10 @@ pub fn run() {
             check_ports,
             stop_port_process,
             copy_output
+            , workspaces::list_workspaces
+            , workspaces::save_workspace
+            , workspaces::active_workspace
+            , workspaces::select_workspace
         ])
         .run(tauri::generate_context!())
         .expect("erro ao iniciar o Ignition");
@@ -645,6 +656,8 @@ mod tests {
             command: "echo ok".into(),
             directory: "".into(),
             ports: Vec::new(),
+            workspace_id: 1,
+            icon: "terminal".into(),
         }
     }
     fn workflow(id: Option<i64>, steps: Vec<Step>) -> WorkflowInput {
@@ -653,6 +666,7 @@ mod tests {
             name: "Projeto".into(),
             icon: "code".into(),
             steps,
+            workspace_id: 1,
         }
     }
     fn step(id: i64, mode: &str) -> Step {
@@ -730,6 +744,35 @@ mod tests {
         assert_eq!(workflows.len(), 1);
         assert_eq!(workflows[0].steps[0].automation_id, 7);
         assert_eq!(workflows[0].run_count, 0);
+        assert_eq!(workflows[0].workspace_id, 1);
+        let automation = list_from_db(&db).unwrap().remove(0);
+        assert_eq!(automation.workspace_id, 1);
+        assert_eq!(automation.icon, "terminal");
+    }
+
+    #[test]
+    fn prevents_cross_workspace_edits_and_steps() {
+        let mut db = Connection::open_in_memory().unwrap();
+        initialize_database(&mut db).unwrap();
+        db.execute("INSERT INTO workspaces (id, name, icon) VALUES (2, 'Outro', 'folder')", []).unwrap();
+        save_to_db(&db, action("Original")).unwrap();
+        save_workflow_to_db(&mut db, workflow(None, vec![step(1, "wait")])).unwrap();
+        let mut other = action("Outra");
+        other.workspace_id = 2;
+        other.icon = "data:image/png;base64,abc".into();
+        save_to_db(&db, other).unwrap();
+        let mut invalid = workflow(Some(1), vec![step(2, "wait")]);
+        assert!(save_workflow_to_db(&mut db, invalid).is_err());
+        assert_eq!(list_workflows_from_db(&db).unwrap()[0].steps[0].automation_id, 1);
+        invalid = workflow(Some(1), vec![step(2, "wait")]);
+        invalid.workspace_id = 2;
+        assert!(save_workflow_to_db(&mut db, invalid).is_err());
+        let mut wrong_edit = action("Alterada");
+        wrong_edit.id = Some(1);
+        wrong_edit.workspace_id = 2;
+        assert!(save_to_db(&db, wrong_edit).is_err());
+        assert_eq!(list_from_db(&db).unwrap().iter().find(|a| a.id == 1).unwrap().name, "Original");
+        assert_eq!(list_from_db(&db).unwrap().iter().find(|a| a.id == 2).unwrap().icon, "data:image/png;base64,abc");
     }
 
     #[test]
@@ -779,6 +822,11 @@ mod tests {
             "UPDATE workflows SET run_count = 5;
              ALTER TABLE automations DROP COLUMN run_count;
              ALTER TABLE automations DROP COLUMN ports;
+             ALTER TABLE automations DROP COLUMN workspace_id;
+             ALTER TABLE automations DROP COLUMN icon;
+             ALTER TABLE workflows DROP COLUMN workspace_id;
+             DROP TABLE app_settings;
+             DROP TABLE workspaces;
              PRAGMA user_version = 2;",
         ).unwrap();
         initialize_database(&mut db).unwrap();
@@ -795,6 +843,8 @@ mod tests {
             directory: String::new(),
             run_count: 0,
             ports: Vec::new(),
+            workspace_id: 1,
+            icon: "terminal".into(),
         };
         let steps = vec![
             (make("one"), "wait".into()),

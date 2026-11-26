@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { groupAutomations, sortWorkflows } from "../src/ordering.ts";
+import { groupAutomations, sortWorkflows } from "../../src/modules/catalog/domain/ordering.ts";
 
 const automation = (id, name, run_count = 0) => ({ id, name, command: "echo", directory: "", run_count });
 const workflow = (id, name, run_count, ids) => ({

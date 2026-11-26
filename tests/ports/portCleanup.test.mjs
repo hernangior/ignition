@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { preparePortCleanup } from "../src/portCleanup.ts";
+import { preparePortCleanup } from "../../src/modules/ports/domain/portCleanup.ts";
 
 const conflict = (pid, port = 8787) => ({ pid, port, name: "server.exe", started: `${pid}`, addresses: ["127.0.0.1"] });
 

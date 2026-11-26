@@ -65,6 +65,7 @@ O aplicativo é local: não requer conta, servidor ou banco de dados externo. O 
 
 | Conceito | Significado |
 |---|---|
+| **Workspace** | Espaço com nome, descrição e ícone próprios que mantém suas automações e botões separados dos demais. |
 | **Automação** | Uma etapa reutilizável: nome, comando PowerShell e, opcionalmente, diretório de trabalho. |
 | **Botão de ação** | Uma sequência ordenada de uma ou mais automações. Pode reutilizar etapas e repetir uma etapa mais de uma vez. |
 | **Aguardar conclusão** | Executa uma etapa sem terminal interativo, mostra a saída no Ignition e só avança após o processo terminar com sucesso. |
@@ -78,6 +79,7 @@ Editar uma automação altera o comando em todos os botões que a utilizam. Para
 <img src="docs/readme/sections/features.svg" alt="Funcionalidades: automações reutilizáveis, sequências, execução e acompanhamento" width="100%">
 
 - 🧩 **Biblioteca de automações:** crie, edite e exclua comandos; informe uma pasta de trabalho opcional.
+- 🗂️ **Workspaces:** crie espaços pela lateral e alterne entre eles pela lista ou pelo seletor no breadcrumb. Para editar, abra o workspace e use o botão junto ao nome. Use **Ver todos** para pesquisar e escolher entre muitos espaços na área principal. Cada espaço possui sua própria biblioteca e seus botões; o último selecionado é reaberto.
 - 🔗 **Botões compostos:** organize várias automações em uma sequência; reutilize ou repita etapas.
 - ↕️ **Ordenação visual:** altere a ordem das etapas no editor do botão.
 - 📌 **Prioridade inteligente:** botões em execução aparecem primeiro; depois vêm os mais iniciados, com desempate por nome. A contagem começa após a atualização e fica salva no banco local.
@@ -88,9 +90,10 @@ Editar uma automação altera o comando em todos os botões que a utilizam. Para
 - 🔌 **Conflitos de portas TCP:** cadastre as portas na automação que inicia o servidor. O painel identifica processos que estão escutando e oferece **Encerrar e iniciar**, após confirmação e nova verificação; também é possível encerrá-los individualmente. Sem portas cadastradas, o painel alerta antes de executar, pois não consegue detectar conflitos. A verificação ocorre ao abrir o painel, periodicamente e novamente ao iniciar.
 - 📋 **Copiar saída:** copie as linhas atualmente mantidas no painel de execução para a área de transferência.
 - ⚡ **Execução paralela:** botões diferentes podem rodar ao mesmo tempo; o mesmo botão não pode iniciar outra execução enquanto estiver ativo.
-- 🎨 **Ícones personalizados:** selecione um ícone integrado ou uma imagem PNG, JPEG ou WebP de até 500 KB.
+- 🎨 **Ícones personalizados:** para workspaces, automações e botões, selecione um ícone integrado ou uma imagem PNG, JPEG ou WebP de até 500 KB.
+- ⌨️ **Fechamento de diálogos:** use Esc ou Alt+F4 para fechar o diálogo aberto; sem diálogo, Alt+F4 fecha o aplicativo. Durante um salvamento, aguarde sua conclusão.
 - 🌗 **Tema claro e escuro:** segue inicialmente a preferência do sistema; a troca manual vale enquanto o aplicativo estiver aberto.
-- ℹ️ **Informações do aplicativo:** a lateral mostra a versão configurada no Tauri, a data do build da interface, a última modificação dos arquivos fonte e o último commit de código. As datas são capturadas no build ou na inicialização do servidor de desenvolvimento. A data dos fontes usa os horários do sistema de arquivos, que podem mudar ao copiar ou obter o projeto; a data do commit não inclui alterações não commitadas e fica indisponível sem Git ou histórico. Em desenvolvimento, o build é identificado como tal.
+- ℹ️ **Informações do aplicativo:** a lateral mostra a versão configurada no Tauri, a data do build da interface, a última modificação dos arquivos fonte e o último commit de código. A seção permanece aberta em janelas com largura acima de 900 px e altura de pelo menos 500 px; em janelas largas com menos altura, pode ser aberta manualmente. Com a lateral compacta, o botão abre as informações em um modal centralizado. As datas são capturadas no build ou na inicialização do servidor de desenvolvimento. A data dos fontes usa os horários do sistema de arquivos, que podem mudar ao copiar ou obter o projeto; a data do commit não inclui alterações não commitadas e fica indisponível sem Git ou histórico. Em desenvolvimento, o build é identificado como tal.
 - 💾 **Persistência local:** botões, automações, comandos, diretórios e ícones ficam no banco SQLite do usuário.
 
 ### Exemplo de fluxo
@@ -260,7 +263,7 @@ O banco SQLite é criado automaticamente na pasta de dados do aplicativo:
 %APPDATA%\com.ignition.desktop\ignition.db
 ```
 
-Ele contém automações, comandos, diretórios de trabalho, botões, a ordem das etapas, os modos de execução, a contagem de execuções iniciadas por botão e por automação e ícones personalizados. As imagens dos botões são armazenadas no próprio banco como dados da imagem.
+Ele contém workspaces, a seleção atual, automações, comandos, diretórios de trabalho, botões, a ordem das etapas, os modos de execução, a contagem de execuções iniciadas por botão e por automação e ícones personalizados. As imagens são armazenadas no próprio banco como dados da imagem.
 
 ### Backup e restauração
 
@@ -268,11 +271,12 @@ Ele contém automações, comandos, diretórios de trabalho, botões, a ordem da
 - **Restauração:** feche o aplicativo, coloque a cópia do banco na pasta acima e reabra o Ignition.
 - Mantenha uma cópia antes de substituir ou remover o banco. O arquivo pode conter comandos e caminhos pessoais.
 
-O Ignition cria o diretório e o banco na inicialização. A primeira migração também converte automações de um banco legado em botões de uma etapa, preservando os registros existentes.
+O Ignition cria o diretório e o banco na inicialização. A primeira migração também converte automações de um banco legado em botões de uma etapa. Ao atualizar para a versão com workspaces, os registros existentes são mantidos no **Workspace principal**.
 
 ### O que não é persistido
 
 - As linhas de saída e os detalhes das execuções ficam apenas na memória do aplicativo; somente os totais de execuções iniciadas por botão e automação são persistidos.
+- Trocar de workspace não interrompe execuções: volte ao espaço original para acompanhar a saída ou parar seus processos.
 - Cada painel de saída mantém no máximo as **500 linhas mais recentes**; execuções finalizadas podem ser removidas da tela.
 - Fechar o Ignition elimina as saídas e estados de execução exibidos, mas não apaga as automações ou os botões salvos no banco.
 - A preferência de tema manual vale apenas durante a sessão aberta; por padrão, o tema acompanha a preferência atual do Windows.
@@ -316,10 +320,10 @@ cargo test --manifest-path .\src-tauri\Cargo.toml
 
 `npm run build` executa o TypeScript em modo de verificação e gera a interface em `dist`. Os testes Rust exercitam persistência, migração, ordem das etapas e coordenação de execuções.
 
-Para verificar a ordenação, o agrupamento e a preparação de portas da interface com Node.js 22.12 ou superior:
+Para verificar as regras da interface com Node.js 22.12 ou superior:
 
 ```powershell
-node --experimental-strip-types --test tests\ordering.test.mjs tests\portCleanup.test.mjs
+node --experimental-strip-types --test tests\catalog\forms.test.mjs tests\catalog\ordering.test.mjs tests\execution\execution.test.mjs tests\execution\logStore.test.mjs tests\ports\portCleanup.test.mjs
 ```
 
 ### Gerar o aplicativo e instaladores
@@ -377,14 +381,23 @@ ignition/
 ├── docs/
 │   └── readme/                 # Banner e ilustrações deste README
 ├── src/
-│   ├── App.tsx                 # Painel, estado e ações da interface
-│   ├── Editors.tsx             # Formulários de automações e botões
-│   ├── RunLog.tsx              # Armazenamento e visualização da saída
-│   ├── WorkflowIcon.tsx        # Ícones dos botões
-│   ├── ordering.ts             # Ordenação e agrupamento
-│   ├── portCleanup.ts          # Preparação de portas para execução
-│   ├── App.css                 # Estilos do aplicativo
-│   └── main.tsx                # Inicialização do React
+│   ├── app/                    # Composição principal e estilos
+│   ├── modules/
+│   │   ├── catalog/            # Automações, botões e seus formulários
+│   │   ├── execution/          # Execuções, saída e confirmação de parada
+│   │   ├── ports/              # Monitoramento e tratamento de portas
+│   │   ├── layout/             # Navegação, resumo e tema
+│   │   └── workspace/          # Espaços de trabalho e seleção
+│   ├── shared/
+│   │   ├── components/         # Ícones compartilhados
+│   │   ├── hooks/              # Comportamentos compartilhados
+│   │   └── infrastructure/     # Integração tipada com Tauri
+│   ├── main.tsx                # Inicialização do React
+│   └── vite-env.d.ts           # Declarações globais do Vite
+├── tests/
+│   ├── catalog/                # Formulários e ordenação
+│   ├── execution/              # Estado e armazenamento de saída
+│   └── ports/                  # Preparação de portas
 ├── src-tauri/
 │   ├── capabilities/           # Permissões Tauri da janela
 │   ├── icons/                  # Ícones do aplicativo e instaladores
@@ -393,7 +406,8 @@ ignition/
 │   │   ├── database.rs         # Migrações e persistência SQLite
 │   │   ├── main.rs             # Entrada do aplicativo desktop
 │   │   ├── ports.rs            # Verificação e gerenciamento de portas
-│   │   └── process_group.rs    # Gerenciamento de processos Windows
+│   │   ├── process_group.rs    # Gerenciamento de processos Windows
+│   │   └── workspaces.rs       # Cadastro e seleção de workspaces
 │   ├── Cargo.toml              # Dependências e configuração Rust
 │   └── tauri.conf.json         # Janela, build e empacotamento Tauri
 ├── index.html                  # Documento inicial da interface
@@ -401,6 +415,10 @@ ignition/
 ├── package-lock.json           # Versões resolvidas do npm
 └── vite.config.ts              # Configuração do servidor e build Vite
 ```
+
+Cada módulo agrupa suas responsabilidades em `components/` (interface React), `hooks/` (estado e efeitos) e `domain/` (tipos e regras independentes da interface), quando aplicável. Os hooks usam `shared/infrastructure/tauriApi.ts` para acessar o backend.
+
+Para manter a padronização, use **PascalCase** nos componentes `.tsx`, **camelCase** nos hooks e demais arquivos `.ts`, e `*.test.mjs` para testes, agrupados pelo módulo correspondente. `main.tsx` e `vite-env.d.ts` são pontos de entrada e declarações do Vite.
 
 A arte original do ícone está em [`src-tauri/icons/source.png`](src-tauri/icons/source.png). Para atualizar os formatos nativos após editar a imagem, execute na raiz do projeto:
 

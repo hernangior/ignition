@@ -1,10 +1,8 @@
-import type { ChangeEvent, Dispatch, FormEvent, SetStateAction } from "react";
+import type { Dispatch, FormEvent, SetStateAction } from "react";
 import { ArrowDown, ArrowUp, Boxes, Save, Terminal, X } from "lucide-react";
-import type { Automation, Step } from "./ordering";
-import { icons, WorkflowIcon } from "./WorkflowIcon";
-
-export type ActionForm = { id: number | null; name: string; command: string; directory: string; ports: string };
-export type WorkflowForm = { id: number | null; name: string; icon: string; steps: Step[] };
+import type { Automation, Step } from "../domain/models";
+import type { ActionForm, WorkflowForm } from "../domain/forms";
+import { IconPicker } from "../../../shared/components/IconPicker";
 
 type ActionEditorProps = {
   actionForm: ActionForm;
@@ -12,14 +10,17 @@ type ActionEditorProps = {
   busy: boolean;
   error: string;
   saveAction: (event: FormEvent) => Promise<void>;
+  setError: (message: string) => void;
 };
 
-export function ActionEditor({ actionForm, setActionForm, busy, error, saveAction }: ActionEditorProps) {
+export function ActionEditor({ actionForm, setActionForm, busy, error, saveAction, setError }: ActionEditorProps) {
   return <div className="modal-backdrop"><div className="modal" role="dialog" aria-modal="true" aria-labelledby="action-title">
         <div className="modal-header"><div className="heading-content"><div className="heading-icon"><Terminal size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">BIBLIOTECA</div><h2 id="action-title">{actionForm.id ? "Editar automação" : "Nova automação"}</h2></div></div><button className="icon-button" aria-label="Fechar" disabled={busy} onClick={() => setActionForm(null)}><X size={19} /></button></div>
         <p>Crie uma etapa reutilizável com um comando PowerShell.</p>
         <form onSubmit={(event) => void saveAction(event)}>
           <label>Nome<input required autoFocus maxLength={100} value={actionForm.name} onChange={(event) => setActionForm({ ...actionForm, name: event.target.value })} placeholder="Ex.: Abrir projeto no VS Code" /></label>
+          <div className="field-title">Ícone</div>
+          <IconPicker icon={actionForm.icon} onChange={(icon) => setActionForm((current) => current ? { ...current, icon } : current)} onError={setError} />
           <label>Comando PowerShell<textarea required rows={3} value={actionForm.command} onChange={(event) => setActionForm({ ...actionForm, command: event.target.value })} placeholder="Ex.: code ." /></label>
           <label>Diretório de trabalho <span>opcional</span><input value={actionForm.directory} onChange={(event) => setActionForm({ ...actionForm, directory: event.target.value })} placeholder={"Ex.: C:\\projetos\\meu-sistema"} /></label>
           <label>Portas TCP <span>opcional, separadas por vírgula</span><input value={actionForm.ports} onChange={(event) => setActionForm({ ...actionForm, ports: event.target.value })} placeholder="Ex.: 8787, 3000" inputMode="text" /></label>
@@ -38,22 +39,19 @@ type WorkflowEditorProps = {
   busy: boolean;
   error: string;
   saveWorkflow: (event: FormEvent) => Promise<void>;
-  chooseImage: (event: ChangeEvent<HTMLInputElement>) => void;
+  setError: (message: string) => void;
   setStep: (index: number, patch: Partial<Step>) => void;
   moveStep: (index: number, delta: number) => void;
 };
 
-export function WorkflowEditor({ workflowForm, setWorkflowForm, automations, busy, error, saveWorkflow, chooseImage, setStep, moveStep }: WorkflowEditorProps) {
+export function WorkflowEditor({ workflowForm, setWorkflowForm, automations, busy, error, saveWorkflow, setError, setStep, moveStep }: WorkflowEditorProps) {
   return <div className="modal-backdrop"><div className="modal workflow-modal" role="dialog" aria-modal="true" aria-labelledby="workflow-title">
         <div className="modal-header"><div className="heading-content"><div className="heading-icon"><Boxes size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">BOTÃO DE AÇÃO</div><h2 id="workflow-title">{workflowForm.id ? "Editar botão" : "Novo botão de ação"}</h2></div></div><button className="icon-button" aria-label="Fechar" disabled={busy} onClick={() => setWorkflowForm(null)}><X size={19} /></button></div>
         <p>Escolha um ícone e monte a sequência na ordem desejada.</p>
         <form onSubmit={(event) => void saveWorkflow(event)}>
           <label>Nome do botão<input required autoFocus maxLength={100} value={workflowForm.name} onChange={(event) => setWorkflowForm({ ...workflowForm, name: event.target.value })} placeholder="Ex.: Iniciar meu projeto" /></label>
           <div className="field-title">Ícone</div>
-          <div className="icon-picker">{icons.map(({ name, label, Icon }) => <button key={name} type="button" aria-label={label} title={label} aria-pressed={workflowForm.icon === name} className={workflowForm.icon === name ? "picked" : ""} onClick={() => setWorkflowForm({ ...workflowForm, icon: name })}><Icon size={19} /></button>)}
-            {workflowForm.icon.startsWith("data:") && <div className="chosen-image"><WorkflowIcon icon={workflowForm.icon} /></div>}
-            <label className="upload-button">Usar imagem<input type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseImage} /></label>
-          </div>
+          <IconPicker icon={workflowForm.icon} onChange={(icon) => setWorkflowForm((current) => current ? { ...current, icon } : current)} onError={setError} />
           <div className="field-title">Sequência de automações</div>
           <p className="field-hint">Etapas em ordem. Em segundo plano, o fluxo continua sem aguardar e a saída permanece neste painel, sem abrir outra janela.</p>
           <div className="step-list">{workflowForm.steps.map((step, index) => <div className="step" key={index}>

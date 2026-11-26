@@ -58,13 +58,34 @@ pub(super) fn initialize_database(db: &mut Connection) -> rusqlite::Result<()> {
         )?;
         tx.commit()?;
     }
+    if version <= 4 {
+        let tx = db.transaction()?;
+        tx.execute_batch(
+            "CREATE TABLE workspaces (
+                id INTEGER PRIMARY KEY,
+                name TEXT NOT NULL,
+                icon TEXT NOT NULL,
+                description TEXT NOT NULL DEFAULT ''
+            );
+            INSERT INTO workspaces (id, name, icon) VALUES (1, 'Workspace principal', 'folder');
+            ALTER TABLE automations ADD COLUMN workspace_id INTEGER REFERENCES workspaces(id);
+            UPDATE automations SET workspace_id = 1;
+            ALTER TABLE automations ADD COLUMN icon TEXT NOT NULL DEFAULT 'terminal';
+            ALTER TABLE workflows ADD COLUMN workspace_id INTEGER REFERENCES workspaces(id);
+            UPDATE workflows SET workspace_id = 1;
+            CREATE TABLE app_settings (key TEXT PRIMARY KEY, value TEXT NOT NULL);
+            INSERT INTO app_settings (key, value) VALUES ('active_workspace', '1');
+            PRAGMA user_version = 5;",
+        )?;
+        tx.commit()?;
+    }
     Ok(())
 }
 
 pub(super) fn list_from_db(db: &Connection) -> Result<Vec<Automation>, String> {
     let mut statement = db
         .prepare(
-            "SELECT id, name, command, directory, run_count, ports FROM automations ORDER BY name COLLATE NOCASE",
+            "SELECT id, name, command, directory, run_count, ports, workspace_id, icon FROM automations ORDER BY name COLLATE NOCASE",
         )
         .map_err(|e| e.to_string())?;
     let rows = statement
@@ -75,6 +96,8 @@ pub(super) fn list_from_db(db: &Connection) -> Result<Vec<Automation>, String> {
                 command: row.get(2)?,
                 directory: row.get(3)?,
                 run_count: row.get(4)?,
+                workspace_id: row.get(6)?,
+                icon: row.get(7)?,
                 ports: serde_json::from_str::<Vec<u16>>(&row.get::<_, String>(5)?).map_err(
                     |e| {
                         rusqlite::Error::FromSqlConversionFailure(
@@ -98,6 +121,7 @@ pub(super) fn save_to_db(db: &Connection, input: AutomationInput) -> Result<(), 
     if name.is_empty() || command.is_empty() {
         return Err("Informe um nome e um comando.".into());
     }
+    validate_icon(&input.icon)?;
     if input.ports.contains(&0) {
         return Err("As portas devem estar entre 1 e 65535.".into());
     }
@@ -111,8 +135,8 @@ pub(super) fn save_to_db(db: &Connection, input: AutomationInput) -> Result<(), 
     if let Some(id) = input.id {
         let changed = db
             .execute(
-                "UPDATE automations SET name = ?1, command = ?2, directory = ?3, ports = ?4 WHERE id = ?5",
-                params![name, command, directory, ports, id],
+                "UPDATE automations SET name = ?1, command = ?2, directory = ?3, ports = ?4, icon = ?5 WHERE id = ?6 AND workspace_id = ?7",
+                params![name, command, directory, ports, input.icon, id, input.workspace_id],
             )
             .map_err(|e| e.to_string())?;
         if changed == 0 {
@@ -120,8 +144,8 @@ pub(super) fn save_to_db(db: &Connection, input: AutomationInput) -> Result<(), 
         }
     } else {
         db.execute(
-            "INSERT INTO automations (name, command, directory, ports) VALUES (?1, ?2, ?3, ?4)",
-            params![name, command, directory, ports],
+            "INSERT INTO automations (name, command, directory, ports, workspace_id, icon) VALUES (?1, ?2, ?3, ?4, ?5, ?6)",
+            params![name, command, directory, ports, input.workspace_id, input.icon],
         )
         .map_err(|e| e.to_string())?;
     }
@@ -130,7 +154,7 @@ pub(super) fn save_to_db(db: &Connection, input: AutomationInput) -> Result<(), 
 
 pub(super) fn list_workflows_from_db(db: &Connection) -> Result<Vec<Workflow>, String> {
     let mut statement = db
-        .prepare("SELECT id, name, icon, run_count FROM workflows ORDER BY name COLLATE NOCASE")
+        .prepare("SELECT id, name, icon, run_count, workspace_id FROM workflows ORDER BY name COLLATE NOCASE")
         .map_err(|e| e.to_string())?;
     let workflows = statement
         .query_map([], |row| {
@@ -139,6 +163,7 @@ pub(super) fn list_workflows_from_db(db: &Connection) -> Result<Vec<Workflow>, S
                 name: row.get(1)?,
                 icon: row.get(2)?,
                 run_count: row.get(3)?,
+                workspace_id: row.get(4)?,
                 steps: Vec::new(),
             })
         })
@@ -166,11 +191,7 @@ pub(super) fn list_workflows_from_db(db: &Connection) -> Result<Vec<Workflow>, S
         .collect()
 }
 
-pub(super) fn save_workflow_to_db(db: &mut Connection, input: WorkflowInput) -> Result<(), String> {
-    let name = input.name.trim();
-    if name.is_empty() || input.steps.is_empty() {
-        return Err("Informe um nome e adicione pelo menos uma automação.".into());
-    }
+pub(super) fn validate_icon(icon: &str) -> Result<(), String> {
     let presets = [
         "rocket", "code", "terminal", "folder", "database", "globe", "zap",
     ];
@@ -180,10 +201,19 @@ pub(super) fn save_workflow_to_db(db: &mut Connection, input: WorkflowInput) -> 
         "data:image/webp;base64,",
     ]
     .iter()
-    .any(|prefix| input.icon.starts_with(prefix));
-    if (!presets.contains(&input.icon.as_str()) && !custom) || input.icon.len() > 700_000 {
+    .any(|prefix| icon.starts_with(prefix));
+    if (!presets.contains(&icon) && !custom) || icon.len() > 700_000 {
         return Err("Ícone inválido ou muito grande.".into());
     }
+    Ok(())
+}
+
+pub(super) fn save_workflow_to_db(db: &mut Connection, input: WorkflowInput) -> Result<(), String> {
+    let name = input.name.trim();
+    if name.is_empty() || input.steps.is_empty() {
+        return Err("Informe um nome e adicione pelo menos uma automação.".into());
+    }
+    validate_icon(&input.icon)?;
     if input
         .steps
         .iter()
@@ -195,8 +225,8 @@ pub(super) fn save_workflow_to_db(db: &mut Connection, input: WorkflowInput) -> 
     let id = if let Some(id) = input.id {
         let changed = tx
             .execute(
-                "UPDATE workflows SET name = ?1, icon = ?2 WHERE id = ?3",
-                params![name, input.icon, id],
+                "UPDATE workflows SET name = ?1, icon = ?2 WHERE id = ?3 AND workspace_id = ?4",
+                params![name, input.icon, id, input.workspace_id],
             )
             .map_err(|e| e.to_string())?;
         if changed == 0 {
@@ -207,13 +237,21 @@ pub(super) fn save_workflow_to_db(db: &mut Connection, input: WorkflowInput) -> 
         id
     } else {
         tx.execute(
-            "INSERT INTO workflows (name, icon) VALUES (?1, ?2)",
-            params![name, input.icon],
+            "INSERT INTO workflows (name, icon, workspace_id) VALUES (?1, ?2, ?3)",
+            params![name, input.icon, input.workspace_id],
         )
         .map_err(|e| e.to_string())?;
         tx.last_insert_rowid()
     };
     for (position, step) in input.steps.iter().enumerate() {
+        let belongs: bool = tx.query_row(
+            "SELECT EXISTS(SELECT 1 FROM automations WHERE id = ?1 AND workspace_id = ?2)",
+            params![step.automation_id, input.workspace_id],
+            |row| row.get(0),
+        ).map_err(|e| e.to_string())?;
+        if !belongs {
+            return Err("A automação não pertence a este workspace.".into());
+        }
         tx.execute(
             "INSERT INTO workflow_steps (workflow_id, position, automation_id, mode) VALUES (?1, ?2, ?3, ?4)",
             params![id, position as i64, step.automation_id, step.mode],

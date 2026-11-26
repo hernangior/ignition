@@ -1,6 +1,4 @@
-export type Automation = { id: number; name: string; command: string; directory: string; run_count: number; ports: number[] };
-export type Step = { automation_id: number; mode: "wait" | "terminal" };
-export type Workflow = { id: number; name: string; icon: string; run_count: number; steps: Step[] };
+import type { Automation, Workflow } from "./models";
 
 function compareUsage(a: Automation | Workflow, b: Automation | Workflow): number {
   return b.run_count - a.run_count || a.name.localeCompare(b.name, "pt-BR") || a.id - b.id;
