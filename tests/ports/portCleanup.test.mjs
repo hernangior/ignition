@@ -30,6 +30,27 @@ test("does not terminate or start when confirmation is declined", async () => {
   assert.equal(stopped, false);
 });
 
+test("waits for asynchronous confirmation before terminating processes", async () => {
+  let resolveConfirmation;
+  let stopped = false;
+  const confirmation = new Promise((resolve) => { resolveConfirmation = resolve; });
+  let checks = 0;
+  const result = preparePortCleanup(async () => ++checks === 1 ? [conflict(10)] : [], async () => { stopped = true; }, () => confirmation);
+  await new Promise((resolve) => setTimeout(resolve, 0));
+  assert.equal(stopped, false);
+  resolveConfirmation(false);
+  assert.equal(await result, false);
+  assert.equal(stopped, false);
+});
+
+test("terminates processes after asynchronous confirmation is accepted", async () => {
+  let checks = 0;
+  let stopped = false;
+  const ready = await preparePortCleanup(async () => ++checks === 1 ? [conflict(10)] : [], async () => { stopped = true; }, async () => true);
+  assert.equal(ready, true);
+  assert.equal(stopped, true);
+});
+
 test("blocks inaccessible processes and newly occupied ports", async () => {
   let stopped = false;
   await assert.rejects(preparePortCleanup(async () => [{ ...conflict(10), started: null }], async () => { stopped = true; }, () => true), /inacessíveis/);

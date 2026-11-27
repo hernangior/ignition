@@ -3,7 +3,7 @@ export type PortConflict = { port: number; pid: number; name: string; started: s
 export async function preparePortCleanup(
   check: () => Promise<PortConflict[]>,
   stop: (conflict: PortConflict) => Promise<void>,
-  confirm: (conflicts: PortConflict[]) => boolean,
+  confirm: (conflicts: PortConflict[]) => boolean | Promise<boolean>,
 ) {
   const current = await check();
   if (!current.length) return true;
@@ -17,7 +17,7 @@ export async function preparePortCleanup(
     }
     identities.set(item.pid, item.started);
   }
-  if (!confirm(current)) return false;
+  if (!await confirm(current)) return false;
   const handled = new Set<number>();
   for (const item of current) {
     if (handled.has(item.pid)) continue;

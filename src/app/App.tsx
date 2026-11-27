@@ -21,6 +21,8 @@ import { WorkspaceEditor } from "../modules/workspace/components/WorkspaceEditor
 import { WorkspaceList } from "../modules/workspace/components/WorkspaceList";
 import { AppInformationDialog } from "../modules/layout/components/AppInformation";
 import { useModalDismiss } from "../shared/hooks/useModalDismiss";
+import { useConfirmation } from "../shared/hooks/useConfirmation";
+import { ConfirmDialog } from "../shared/components/ConfirmDialog";
 import "./App.css";
 
 function App() {
@@ -29,14 +31,15 @@ function App() {
   const [showInfo, setShowInfo] = useState(false);
   const contentRef = useRef<HTMLDivElement>(null);
   const outputRef = useRef<HTMLElement>(null);
+  const confirmation = useConfirmation();
   const workspace = useWorkspaces(setError);
   const currentView = useRef({ activeId: workspace.activeId, showWorkspaces });
   currentView.current = { activeId: workspace.activeId, showWorkspaces };
-  const { automations: allAutomations, workflows: allWorkflows, setAutomations, setWorkflows, refresh, remove } = useCatalog(setError);
+  const { automations: allAutomations, workflows: allWorkflows, setAutomations, setWorkflows, refresh, remove } = useCatalog(setError, confirmation.confirm);
   const automations = allAutomations.filter((item) => item.workspace_id === workspace.activeId);
   const workflows = allWorkflows.filter((item) => item.workspace_id === workspace.activeId);
   const editors = useEditors(refresh, setError, workspace.activeId ?? 0);
-  const ports = usePorts(automations, setError);
+  const ports = usePorts(automations, setError, confirmation.confirm);
   const runs = useExecutions({ refresh, refreshPorts: ports.refreshPorts, setError, setAutomations, setWorkflows });
   const { theme, toggleTheme } = useTheme();
   const executions = runs.executions.filter((item) => item.workspaceId === workspace.activeId);
@@ -54,7 +57,8 @@ function App() {
     });
     await execution;
   }
-  const closeModal = showInfo ? () => setShowInfo(false)
+  const closeModal = confirmation.confirmation ? () => confirmation.respond(false)
+    : showInfo ? () => setShowInfo(false)
     : workspace.form ? () => { if (!workspace.busy) workspace.setForm(null); }
     : editors.actionForm ? () => { if (!editors.busy) closeAction(); }
     : editors.workflowForm ? () => { if (!editors.busy) editors.setWorkflowForm(null); }
@@ -82,7 +86,7 @@ function App() {
           {showWorkspaces ? <WorkspaceList workspaces={workspace.workspaces} activeId={workspace.activeId} busy={workspace.busy} select={selectWorkspace} back={() => setShowWorkspaces(false)} /> : workspace.active && <>
           <Hero workspace={workspace.active} openWorkflow={editors.openWorkflow} editWorkspace={() => workspace.open(workspace.active)} />
           <Overview workflowCount={workflows.length} automationCount={automations.length} activeCount={activeCount} />
-          <WorkflowSection automations={automations} workflows={workflows} sortedWorkflows={sortedWorkflows} executions={executions} portConflicts={ports.portConflicts} portError={ports.portError} stoppingPort={ports.stoppingPort} openWorkflow={editors.openWorkflow} openAction={editors.openAction} remove={remove} stopPort={ports.stopPort} refreshPorts={ports.refreshPorts} setStopId={runs.setStopId} run={runWorkflow} startWithPortCleanup={ports.startWithPortCleanup} showOutput={showOutput} />
+          <WorkflowSection automations={automations} workflows={workflows} sortedWorkflows={sortedWorkflows} executions={executions} portConflicts={ports.portConflicts} portError={ports.portError} stoppingPort={ports.stoppingPort} openWorkflow={editors.openWorkflow} openAction={editors.openAction} remove={remove} stopPort={ports.stopPort} refreshPorts={ports.refreshPorts} setStopId={runs.setStopId} run={runWorkflow} startWithPortCleanup={ports.startWithPortCleanup} showOutput={showOutput} confirm={confirmation.confirm} />
           <AutomationSection automations={automations} sortedWorkflows={sortedWorkflows} activeAutomationIds={activeAutomationIds} openAction={editors.openAction} remove={remove} />
           <ExecutionSection executions={executions} automations={automations} activeCount={activeCount} copiedId={runs.copiedId} logStore={runs.logStore} setStopId={runs.setStopId} copyLog={runs.copyLog} removeExecution={runs.removeExecution} sectionRef={outputRef} />
           </>}
@@ -94,6 +98,7 @@ function App() {
       {workspace.form && <WorkspaceEditor form={workspace.form} setForm={workspace.setForm} busy={workspace.busy} error={error} setError={setError} save={saveWorkspace} />}
       {editors.workflowForm && !editors.actionForm && <WorkflowEditor workflowForm={editors.workflowForm} setWorkflowForm={editors.setWorkflowForm} automations={automations} busy={editors.busy} error={error} setError={setError} saveWorkflow={editors.saveWorkflow} setStep={editors.setStep} moveStep={editors.moveStep} openAction={editors.openAction} />}
       {editors.actionForm && <ActionEditor actionForm={editors.actionForm} setActionForm={editors.setActionForm} busy={editors.busy} error={error} setError={setError} saveAction={editors.saveAction} close={closeAction} />}
+      {confirmation.confirmation && <ConfirmDialog confirmation={confirmation.confirmation} respond={confirmation.respond} />}
     </div>
   );
 }

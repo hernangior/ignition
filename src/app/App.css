@@ -217,7 +217,7 @@ svg { flex-shrink: 0; }
 .configure-port { display: block; text-align: left; }
 .workflow-card .card-footer { display: grid; grid-template-columns: minmax(0, 1fr) var(--workflow-action-width); align-self: stretch; align-items: center; gap: 8px; width: 100%; height: var(--workflow-footer-height); padding-top: 9px; border-top: 1px dashed var(--line); }
 .status-chip, .running-badge, .link-chip { display: inline-flex; align-items: center; gap: 7px; padding: 6px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--panel2); color: var(--muted); font-size: 12.5px; font-weight: 700; flex-shrink: 0; }
-.workflow-card .workflow-status { width: 100%; min-width: 0; height: var(--workflow-action-height); overflow: hidden; padding: 0 9px; font-size: 11px; }
+.workflow-card .workflow-status { justify-content: center; width: 100%; min-width: 0; height: var(--workflow-action-height); overflow: hidden; padding: 0 9px; font-size: 11px; }
 .workflow-card .workflow-status > span:last-child { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .status-chip.running, .running-badge { border-color: color-mix(in srgb, var(--brand) 40%, transparent); background: color-mix(in srgb, var(--brand) 16%, transparent); color: var(--brandtx); }
 .status-chip.conflict { border-color: color-mix(in srgb, var(--danger) 35%, transparent); background: color-mix(in srgb, var(--danger) 8%, var(--panel)); color: var(--danger); }
@@ -295,6 +295,7 @@ svg { flex-shrink: 0; }
 .stop-dialog { position: fixed; inset: auto; left: 50vw; top: 50vh; transform: translate(-50%, -50%); margin: 0; width: min(480px, calc(100% - 40px)); }
 .stop-dialog::backdrop { background: var(--overlay); }
 .stop-dialog strong { color: var(--text); overflow-wrap: anywhere; }
+.confirmation-description { white-space: pre-line; overflow-wrap: anywhere; }
 .workflow-modal { width: min(100%, 650px); }
 .workspace-search { display: block; max-width: 460px; color: var(--text); font-size: 12px; font-weight: 700; }
 .workspace-search > span { display: flex; align-items: center; gap: 8px; padding-left: 12px; margin-top: 8px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel2); }

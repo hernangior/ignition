@@ -1,8 +1,9 @@
-import { Boxes, Link2, Pencil, Play, Plus, Rocket, Square, Terminal, Trash2 } from "lucide-react";
+import { Boxes, Link2, Pencil, Play, Plus, RefreshCw, Rocket, Square, Terminal, Trash2 } from "lucide-react";
 import type { Automation, Workflow } from "../domain/models";
 import { isActive, type Execution } from "../../execution/domain/execution";
 import type { PortConflict } from "../../ports/domain/portCleanup";
 import { ItemIcon } from "../../../shared/components/ItemIcon";
+import type { Confirmation } from "../../../shared/components/ConfirmDialog";
 
 type Props = {
   automations: Automation[];
@@ -21,9 +22,10 @@ type Props = {
   run: (workflow: Workflow) => Promise<void>;
   startWithPortCleanup: (workflow: Workflow, ports: number[], run: (workflow: Workflow) => Promise<void>) => Promise<void>;
   showOutput: () => void;
+  confirm: (details: Confirmation) => Promise<boolean>;
 };
 
-export function WorkflowSection({ automations, workflows, sortedWorkflows, executions, portConflicts, portError, stoppingPort, openWorkflow, openAction, remove, stopPort, refreshPorts, setStopId, run, startWithPortCleanup, showOutput }: Props) {
+export function WorkflowSection({ automations, workflows, sortedWorkflows, executions, portConflicts, portError, stoppingPort, openWorkflow, openAction, remove, stopPort, refreshPorts, setStopId, run, startWithPortCleanup, showOutput, confirm }: Props) {
   return (
     <section className="section" aria-labelledby="buttons-title">
       <div className="section-heading">
@@ -194,7 +196,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                       className="port-refresh workflow-secondary-button"
                       onClick={() => refreshPorts()}
                     >
-                      Verificar novamente
+                      <RefreshCw size={13} aria-hidden="true" /> Verificar novamente
                     </button>
                   )}
                 </section>
@@ -224,14 +226,12 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                       disabled={
                         stoppingPort || (workflowPorts.length > 0 && portConflicts === null)
                       }
-                      onClick={() => {
+                      onClick={async () => {
                         if (workflowPorts.length && conflicts.length)
                           void startWithPortCleanup(workflow, workflowPorts, run);
                         else if (
                           workflowPorts.length ||
-                          window.confirm(
-                            "Este botão não tem portas TCP configuradas. Não é possível verificar se já existe um servidor em execução. Deseja iniciar sem essa verificação?"
-                          )
+                          await confirm({ eyebrow: "PORTAS", title: "Iniciar sem verificar portas?", description: "Este botão não tem portas TCP configuradas. Não é possível verificar se já existe um servidor em execução.", confirmLabel: "Iniciar", icon: Play })
                         )
                           void run(workflow);
                       }}

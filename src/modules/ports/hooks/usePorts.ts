@@ -1,9 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
+import { Square } from "lucide-react";
 import type { Automation, Workflow } from "../../catalog/domain/models";
 import { preparePortCleanup, type PortConflict } from "../domain/portCleanup";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
+import type { Confirmation } from "../../../shared/components/ConfirmDialog";
 
-export function usePorts(automations: Automation[], setError: (message: string) => void) {
+export function usePorts(automations: Automation[], setError: (message: string) => void, confirm: (details: Confirmation) => Promise<boolean>) {
   const [portConflicts, setPortConflicts] = useState<PortConflict[] | null>(null);
   const [portError, setPortError] = useState("");
   const [portRefresh, setPortRefresh] = useState(0);
@@ -45,7 +47,7 @@ export function usePorts(automations: Automation[], setError: (message: string) 
         (item) => tauriApi.stopPortProcess(workflow.id, item),
         (current) => {
           const description = current.map((item) => `${item.addresses.join(", ")}:${item.port} — ${item.name} (PID ${item.pid})`).join("\n");
-          return window.confirm(`Os processos abaixo estão usando portas configuradas neste botão:\n\n${description}\n\nEles podem pertencer a outros programas. Encerrá-los à força pode causar perda de dados. Encerrar esses processos e iniciar?`);
+          return confirm({ eyebrow: "PORTAS", title: "Encerrar processos e iniciar?", description: `Os processos abaixo estão usando portas configuradas neste botão:\n\n${description}\n\nEles podem pertencer a outros programas. Encerrá-los à força pode causar perda de dados.`, confirmLabel: "Encerrar e iniciar", icon: Square, danger: true });
         },
       );
       if (ready) await run(workflow);
@@ -59,7 +61,7 @@ export function usePorts(automations: Automation[], setError: (message: string) 
 
   async function stopPort(workflow: Workflow, conflict: PortConflict) {
     if (!conflict.started) return;
-    if (!window.confirm(`A porta TCP ${conflict.port} (${conflict.addresses.join(", ")}) está em uso por ${conflict.name} (PID ${conflict.pid}).\n\nEsse processo pode pertencer a outro programa. Encerrá-lo à força pode causar perda de dados. Deseja continuar?`)) return;
+    if (!await confirm({ eyebrow: "PORTAS", title: "Encerrar processo?", description: `A porta TCP ${conflict.port} (${conflict.addresses.join(", ")}) está em uso por ${conflict.name} (PID ${conflict.pid}).\n\nEsse processo pode pertencer a outro programa. Encerrá-lo à força pode causar perda de dados.`, confirmLabel: "Encerrar processo", icon: Square, danger: true })) return;
     setStoppingPort(true);
     setError("");
     try {
