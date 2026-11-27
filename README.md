@@ -421,7 +421,7 @@ Cada módulo agrupa suas responsabilidades em `components/` (interface React), `
 
 Para manter a padronização, use **PascalCase** nos componentes `.tsx`, **camelCase** nos hooks e demais arquivos `.ts`, e `*.test.mjs` para testes, agrupados pelo módulo correspondente. `main.tsx` e `vite-env.d.ts` são pontos de entrada e declarações do Vite.
 
-A arte original do ícone está em [`src-tauri/icons/source.png`](src-tauri/icons/source.png). Para atualizar os formatos nativos após editar a imagem, execute na raiz do projeto:
+A arte original do ícone está em [`src-tauri/icons/source.png`](src-tauri/icons/source.png), com fundo transparente ao redor do emblema arredondado. Preserve essa transparência ao editar a imagem. Para atualizar os formatos nativos, execute na raiz do projeto:
 
 ```powershell
 npm run tauri -- icon src-tauri\icons\source.png
