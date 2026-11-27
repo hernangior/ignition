@@ -17,7 +17,7 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
   const [logStore] = useState(() => new LogStore());
   const knownRuns = useRef(new Set<string>());
   const [stopId, setStopId] = useState<string | null>(null);
-  const [copiedId, setCopiedId] = useState<string | null>(null);
+  const [copyResult, setCopyResult] = useState<{ success: boolean; message: string } | null>(null);
 
   useEffect(() => {
     let disposed = false;
@@ -26,11 +26,24 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
       try {
         const stop = await tauriApi.listenOutput((payload) => {
           if (!knownRuns.current.has(payload.run_id)) return;
-          if (!("automation_id" in payload)) {
-            logStore.append(payload.run_id, { kind: payload.kind, message: payload.message });
+          if (payload.kind !== "step_started" && payload.kind !== "step_finished") {
+            if (payload.automation_id !== undefined) {
+              logStore.append(payload.run_id, { kind: payload.kind, message: payload.message, automationId: payload.automation_id });
+            } else if (payload.kind === "stderr") {
+              setError(`Erro na execução: ${payload.message}`);
+            }
             if (payload.kind === "stdout" || payload.kind === "stderr") return;
+            if (payload.kind === "failed") setError(`A execução falhou: ${payload.message}`);
+            if (payload.kind === "finished" || payload.kind === "failed" || payload.kind === "stopped") {
+              knownRuns.current.delete(payload.run_id);
+              if (!logStore.hasAutomationOutputs(payload.run_id)) {
+                logStore.remove(payload.run_id);
+                setExecutions((previous) => previous.filter((execution) => execution.id !== payload.run_id));
+                return;
+              }
+            }
           }
-          if ("automation_id" in payload && payload.run_count !== undefined) {
+          if ((payload.kind === "step_started" || payload.kind === "step_finished") && payload.run_count !== undefined) {
             const count = payload.run_count;
             setAutomations((previous) => previous.map((item) => item.id === payload.automation_id ? { ...item, run_count: Math.max(item.run_count, count) } : item));
           }
@@ -57,8 +70,10 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
       setWorkflows((previous) => previous.map((item) => item.id === workflow.id ? { ...item, run_count: Math.max(item.run_count, count) } : item));
       setExecutions((previous) => previous.map((execution) => execution.id === id && execution.status === "starting" ? { ...execution, status: "running" } : execution));
     } catch (reason) {
-      logStore.append(id, { kind: "failed", message: `Não foi possível executar: ${String(reason)}` });
-      setExecutions((previous) => previous.map((execution) => execution.id === id ? { ...execution, status: "failed" } : execution));
+      setError(`Não foi possível executar "${workflow.name}": ${String(reason)}`);
+      knownRuns.current.delete(id);
+      logStore.remove(id);
+      setExecutions((previous) => previous.filter((execution) => execution.id !== id));
       refreshPorts();
     }
   }
@@ -75,25 +90,22 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
     }
   }
 
-  async function copyLog(execution: Execution) {
-    setError("");
-    setCopiedId(null);
+  async function copyLog(execution: Execution, automationId: number) {
     try {
-      await tauriApi.copyOutput(logStore.get(execution.id).map((line) => line.message).join("\n"));
-      setCopiedId(execution.id);
+      const lines = logStore.get(execution.id).filter((line) => line.automationId === automationId);
+      await tauriApi.copyOutput(lines.map((line) => line.message).join("\n"));
+      setCopyResult({ success: true, message: "A saída foi copiada para a área de transferência." });
     } catch (reason) {
-      setError(`Não foi possível copiar a saída: ${String(reason)}`);
+      setCopyResult({ success: false, message: `Não foi possível copiar a saída para a área de transferência: ${String(reason)}` });
     }
   }
 
-  function removeExecution(id: string) {
-    knownRuns.current.delete(id);
-    logStore.remove(id);
-    setExecutions((previous) => previous.filter((item) => item.id !== id));
+  function clearOutput(execution: Execution, automationId: number) {
+    logStore.clearAutomation(execution.id, automationId);
   }
 
   return {
-    executions, logStore, stopId, setStopId, copiedId, run, stop, copyLog, removeExecution,
+    executions, logStore, stopId, setStopId, copyResult, setCopyResult, run, stop, copyLog, clearOutput,
     stopExecution: executions.find((execution) => execution.id === stopId),
     activeCount: executions.filter(isActive).length,
   };

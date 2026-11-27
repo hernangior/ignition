@@ -1,4 +1,4 @@
-import { Boxes, Link2, Pencil, Play, Plus, RefreshCw, Rocket, Square, Terminal, Trash2 } from "lucide-react";
+import { Boxes, ListOrdered, Pencil, Play, Plus, RefreshCw, Rocket, Square, Terminal, Trash2 } from "lucide-react";
 import type { Automation, Workflow } from "../domain/models";
 import { isActive, type Execution } from "../../execution/domain/execution";
 import type { PortConflict } from "../../ports/domain/portCleanup";
@@ -117,7 +117,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                     className="card-description"
                     title={`${workflow.steps.length} ${workflow.steps.length === 1 ? "automação vinculada" : "automações vinculadas"}`}
                   >
-                    <Link2 size={14} />
+                    <ListOrdered size={16} aria-hidden="true" />
                     <span>
                       {workflow.steps.length}{" "}
                       {workflow.steps.length === 1

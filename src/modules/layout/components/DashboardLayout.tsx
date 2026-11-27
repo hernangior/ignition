@@ -1,9 +1,10 @@
 import { useEffect, useState } from "react";
-import { Activity, Boxes, ChevronRight, FolderOpen, Info, LayoutDashboard, List, Monitor, Moon, Pencil, Plus, Sun, Terminal } from "lucide-react";
+import { Activity, Boxes, ChevronRight, Info, LayoutDashboard, List, Monitor, Moon, Pencil, Plus, Sun, Terminal } from "lucide-react";
 import ignitionIcon from "../../../../src-tauri/icons/128x128.png";
 import { ItemIcon } from "../../../shared/components/ItemIcon";
 import type { Workspace } from "../../workspace/domain/workspace";
 import { AppInformationFields } from "./AppInformation";
+import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
 
 const appInfoExpandedQuery = "(min-width: 901px) and (min-height: 500px)";
 
@@ -51,7 +52,7 @@ export function Sidebar({ workspaces, activeId, select, busy, open, showAll, vie
 }
 
 export function Topbar({ theme, toggleTheme, workspaces, activeId, select, busy, showWorkspaces }: WorkspaceNavigationProps & { theme: "light" | "dark"; toggleTheme: () => void; showWorkspaces: boolean }) {
-  return <header className="topbar"><nav aria-label="Você está em"><span className="breadcrumb-item"><FolderOpen size={16} aria-hidden="true" /><select className="workspace-breadcrumb" aria-label="Selecionar workspace" value={activeId ?? ""} disabled={busy || activeId === null} onChange={(event) => void select(Number(event.target.value))}>{activeId === null && <option value="">Carregando...</option>}{workspaces.map((workspace) => <option key={workspace.id} value={workspace.id}>{workspace.name}</option>)}</select></span><ChevronRight size={14} aria-hidden="true" /><span className="breadcrumb-item breadcrumb-current"><LayoutDashboard size={16} aria-hidden="true" /><strong>{showWorkspaces ? "Workspaces" : "Painel de ações"}</strong></span></nav><div className="topbar-actions"><div className="local-badge"><span /> LOCAL</div><button type="button" className="icon-button theme-toggle" aria-label="Alternar tema" title={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button></div></header>;
+  return <header className="topbar"><nav aria-label="Você está em"><WorkspaceSwitcher workspaces={workspaces} activeId={activeId} select={select} busy={busy} /><ChevronRight size={14} aria-hidden="true" /><span className="breadcrumb-item breadcrumb-current"><LayoutDashboard size={16} aria-hidden="true" /><strong>{showWorkspaces ? "Workspaces" : "Painel de ações"}</strong></span></nav><div className="topbar-actions"><div className="local-badge"><span /> LOCAL</div><button type="button" className="icon-button theme-toggle" aria-label="Alternar tema" title={theme === "dark" ? "Ativar tema claro" : "Ativar tema escuro"} onClick={toggleTheme}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button></div></header>;
 }
 
 export function Hero({ openWorkflow, workspace, editWorkspace }: { openWorkflow: () => void; workspace: Workspace; editWorkspace: () => void }) {

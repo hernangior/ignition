@@ -66,7 +66,19 @@ svg { flex-shrink: 0; }
 .workspace-title .icon-button { flex-shrink: 0; }
 .workspace-view-all { display: flex; flex-shrink: 0; align-items: center; gap: 10px; padding: 9px; border: 0; border-radius: 9px; background: transparent; color: var(--brandtx); font-size: 12px; font-weight: 700; }
 .workspace-view-all:hover { background: var(--panel2); }
-.workspace-breadcrumb { width: auto; max-width: 220px; padding: 4px 22px 4px 6px; font-size: 13px; }
+.workspace-switcher { position: relative; min-width: 0; }
+.workspace-breadcrumb { display: flex; align-items: center; gap: 7px; max-width: 220px; min-width: 0; padding: 7px 9px; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--text); font-size: 13px; font-weight: 700; }
+.workspace-breadcrumb:hover:not(:disabled), .workspace-breadcrumb[aria-expanded="true"] { border-color: color-mix(in srgb, var(--brandtx) 50%, var(--line)); background: var(--panel2); }
+.workspace-breadcrumb > svg { color: var(--brandtx); }
+.workspace-breadcrumb > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.workspace-menu { position: absolute; z-index: 20; top: calc(100% + 8px); left: 0; width: min(320px, calc(100vw - 40px)); padding: 8px; border: 1px solid var(--line); border-radius: 15px; background: var(--panel); box-shadow: var(--shadow); }
+.workspace-menu-label { padding: 7px 9px; color: var(--muted); font-size: 10px; font-weight: 800; letter-spacing: .14em; }
+.workspace-menu-options { max-height: min(320px, calc(100vh - 120px)); overflow-y: auto; scrollbar-width: thin; }
+.workspace-menu-option { display: flex; align-items: center; gap: 10px; padding: 9px; border: 1px solid transparent; border-radius: 10px; color: var(--text); cursor: pointer; }
+.workspace-menu-option.highlighted { background: var(--panel2); }
+.workspace-menu-option.selected { border-color: color-mix(in srgb, var(--brand) 35%, transparent); background: color-mix(in srgb, var(--brand) 14%, var(--panel)); }
+.workspace-menu-option > svg { margin-left: auto; color: var(--brandtx); }
+.workspace-menu-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .workspace-hero-icon, .automation-icon { overflow: hidden; }
 .automation-icon svg { width: 20px; height: 20px; }
 .sidebar-bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
@@ -90,7 +102,7 @@ svg { flex-shrink: 0; }
 .sidebar-bottom small { margin-top: 3px; color: var(--muted); font-size: 12px; }
 .main { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
 .topbar { position: sticky; top: 0; z-index: 5; height: 64px; flex-shrink: 0; padding: 0 32px; display: flex; align-items: center; justify-content: space-between; gap: 12px; border-bottom: 1px solid var(--line); background: color-mix(in srgb, var(--bg) 82%, transparent); -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
-.topbar nav { display: flex; align-items: center; gap: 8px; min-width: 0; overflow: hidden; white-space: nowrap; color: var(--muted); font-size: 13px; font-weight: 600; }
+.topbar nav { display: flex; align-items: center; gap: 8px; min-width: 0; white-space: nowrap; color: var(--muted); font-size: 13px; font-weight: 600; }
 .breadcrumb-item { display: inline-flex; align-items: center; gap: 6px; min-width: 0; }
 .breadcrumb-current { color: var(--brandtx); }
 .topbar nav strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 800; }
@@ -118,7 +130,7 @@ svg { flex-shrink: 0; }
 .stop-button, .danger { border: 1px solid color-mix(in srgb, var(--danger) 35%, transparent); background: color-mix(in srgb, var(--danger) 8%, var(--panel)); color: var(--danger); }
 .stop-button:hover:not(:disabled), .danger:hover:not(:disabled) { border-color: var(--danger); background: color-mix(in srgb, var(--danger) 16%, var(--panel)); }
 .overview { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
-.stat-tile, .card, .automation-list, .activity { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
+.stat-tile, .card, .automation-list { background: var(--panel); border: 1px solid var(--line); box-shadow: var(--shadow); }
 .stat-tile { display: flex; align-items: center; gap: 14px; min-width: 0; padding: 18px; border-radius: 20px; }
 .overview-icon { width: 58px; height: 58px; border-radius: 16px; background: color-mix(in srgb, currentColor 12%, var(--panel)); border-color: color-mix(in srgb, currentColor 25%, transparent); }
 .overview-workflows { color: var(--overview-workflows); }
@@ -183,8 +195,8 @@ svg { flex-shrink: 0; }
 .workflow-card .card-info { display: flex; align-items: center; min-width: 0; height: var(--workflow-header-height); }
 .workflow-card .card-info h3 { width: 100%; overflow: hidden; margin: 0; font-size: 18px; font-weight: 800; line-height: 1.2; text-overflow: ellipsis; white-space: nowrap; }
 .workflow-card .card-meta { display: flex; align-items: center; min-width: 0; height: var(--workflow-info-height); }
-.workflow-card .card-description { display: flex; flex: 1; align-items: center; min-width: 0; min-height: 18px; max-height: 18px; gap: 6px; overflow: hidden; margin: 0 0 0 calc(var(--workflow-icon-size) + var(--workflow-gap)); color: var(--muted); font-size: 12px; line-height: 18px; white-space: nowrap; }
-.workflow-card .card-description svg { width: 14px; height: 14px; }
+.workflow-card .card-description { display: flex; align-items: center; width: 100%; min-width: 0; gap: 8px; overflow: hidden; margin: 0; padding: 8px 11px; border: 1px solid color-mix(in srgb, var(--brand) 35%, var(--line)); border-radius: 10px; background: color-mix(in srgb, var(--brand) 12%, var(--panel)); color: var(--text); font-size: 13px; font-weight: 700; line-height: 18px; white-space: nowrap; }
+.workflow-card .card-description svg { color: var(--brandtx); }
 .workflow-card .card-description span { overflow: hidden; text-overflow: ellipsis; }
 .workflow-card .port-status { display: grid; grid-template-rows: minmax(0, 1fr) auto; gap: 8px; min-width: 0; min-height: 0; overflow: hidden; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel2); color: var(--text); font-size: 12px; }
 .workflow-card .port-status-content { min-width: 0; min-height: 0; overflow: auto; overflow-wrap: anywhere; scrollbar-width: thin; }
@@ -232,7 +244,7 @@ svg { flex-shrink: 0; }
 .automation-group.is-running h3 { color: var(--brandtx); }
 .automation-group.is-running .automation-list { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
 .automation-list { margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: 22px; }
-.automation-row { display: flex; align-items: center; gap: 16px; min-width: 0; padding: 16px 18px; }
+.automation-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-width: 0; padding: 16px 18px; }
 .automation-row + .automation-row { border-top: 1px solid var(--line); }
 .automation-row:hover, .automation-row.is-running { background: color-mix(in srgb, var(--brand) 4%, var(--panel)); }
 .automation-row.is-running { box-shadow: inset 3px 0 var(--brandtx); }
@@ -245,26 +257,14 @@ svg { flex-shrink: 0; }
 .automation-info code::before { content: "$ "; color: var(--brandtx); }
 .automation-info small { display: flex; align-items: flex-start; gap: 6px; margin-top: 7px; color: var(--muted); font-size: 12px; overflow-wrap: anywhere; word-break: break-word; }
 .automation-meta { display: flex; flex-wrap: wrap; gap: 6px; max-width: 220px; }
+.automation-outputs { flex: 0 0 100%; min-width: 0; display: grid; gap: 12px; }
+.automation-output { min-width: 0; }
+.automation-output-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 7px; margin-bottom: 8px; color: var(--muted); font-size: 12px; }
+.automation-output-heading svg { color: var(--brandtx); }
+.automation-output-heading strong { color: var(--text); overflow-wrap: anywhere; }
+.automation-output-heading span { font-family: "JetBrains Mono Variable", ui-monospace, Consolas, monospace; }
+.automation-output-actions { display: flex; gap: 6px; margin-left: auto; }
 .link-chip { padding: 5px 10px; font-size: 12px; overflow-wrap: anywhere; }
-.activity { flex-shrink: 0; overflow: hidden; border-radius: 22px; }
-.activity-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 16px 20px; border-bottom: 1px solid var(--line); }
-.activity-heading > div { display: flex; align-items: center; gap: 8px; }
-.activity-heading svg { color: var(--brandtx); }
-.activity-heading h2 { margin: 0; font-size: 15px; font-weight: 800; }
-.activity-state { display: flex; align-items: center; gap: 7px; color: var(--brandtx); font-size: 11px; font-weight: 800; letter-spacing: .12em; font-variant-numeric: tabular-nums; }
-.output-empty { padding: 18px 20px; }
-.execution { padding: 18px 20px; border-top: 1px solid var(--line); }
-.execution:first-of-type { border-top: 0; }
-.execution-heading { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 12px; }
-.execution-heading strong { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }
-.execution-heading > span { color: var(--muted); font: 12px "JetBrains Mono Variable", ui-monospace, Consolas, monospace; font-variant-numeric: tabular-nums; }
-.execution-heading > span.execution-error { color: var(--danger); }
-.execution-heading button { margin-left: auto; }
-.execution-heading .copy-output + button { margin-left: 0; }
-.execution summary { display: flex; align-items: center; gap: 7px; padding: 8px 0; color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer; overflow-wrap: anywhere; }
-.execution summary::-webkit-details-marker { display: none; }
-.execution summary svg { color: var(--muted); transition: transform 150ms; }
-.execution details[open] summary svg { transform: rotate(90deg); }
 .terminal-output { max-height: 190px; min-height: 78px; overflow: auto; padding: 14px 16px; border: 1px solid color-mix(in srgb, var(--brand) 12%, transparent); border-radius: 14px; background: var(--term); color: var(--termtx); font: 12.5px/1.7 "JetBrains Mono Variable", ui-monospace, Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; scrollbar-width: thin; scrollbar-color: var(--termdim) transparent; }
 .terminal-output::-webkit-scrollbar { width: 8px; height: 8px; }
 .terminal-output::-webkit-scrollbar-thumb { background: var(--termdim); border-radius: 8px; }

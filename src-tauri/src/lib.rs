@@ -212,6 +212,29 @@ fn emit(app: &tauri::AppHandle, run_id: &str, kind: &'static str, message: Strin
     }
 }
 
+fn emit_step_output(
+    app: &tauri::AppHandle,
+    run_id: &str,
+    kind: &'static str,
+    message: String,
+    automation_id: i64,
+    step_index: usize,
+) {
+    if let Err(error) = app.emit(
+        "automation-output",
+        RunEvent {
+            run_id: run_id.into(),
+            kind,
+            message,
+            automation_id: Some(automation_id),
+            step_index: Some(step_index),
+            run_count: None,
+        },
+    ) {
+        eprintln!("Não foi possível enviar a saída: {error}");
+    }
+}
+
 fn emit_step(
     app: &tauri::AppHandle,
     run_id: &str,
@@ -351,7 +374,7 @@ fn run_step(
     group: &Mutex<ProcessGroup>,
     monitors: &mut Vec<StepMonitor>,
 ) -> Result<(), String> {
-    emit(app, run_id, "stdout", format!("▶ {}", automation.name));
+    emit_step_output(app, run_id, "stdout", format!("▶ {}", automation.name), automation.id, step_index);
     let (child, step_job) = group
         .lock()
         .map_err(|e| e.to_string())?
@@ -366,11 +389,13 @@ fn run_step(
     let count = match count {
         Ok(count) => Some(count),
         Err(error) => {
-            emit(
+            emit_step_output(
                 app,
                 run_id,
                 "stderr",
                 format!("Não foi possível registrar o uso de '{}': {error}", automation.name),
+                automation.id,
+                step_index,
             );
             None
         }
@@ -385,11 +410,13 @@ fn run_step(
                 Ok(true) => thread::sleep(Duration::from_millis(300)),
                 Ok(false) => break,
                 Err(error) => {
-                    emit(
+                    emit_step_output(
                         &step_app,
                         &step_run_id,
                         "stderr",
                         format!("Não foi possível acompanhar a automação: {error}"),
+                        automation_id,
+                        step_index,
                     );
                     break;
                 }
@@ -408,14 +435,16 @@ fn run_step(
     let output_run_id = run_id.to_owned();
     let name = automation.name.clone();
     if let Some(monitor) = capture_step(child, name.clone(), mode, move |kind, line| {
-        emit(&output_app, &output_run_id, kind, format!("[{name}] {line}"));
+        emit_step_output(&output_app, &output_run_id, kind, format!("[{name}] {line}"), automation_id, step_index);
     })? {
         monitors.push(monitor);
-        emit(
+        emit_step_output(
             app,
             run_id,
             "stdout",
             "Execução em segundo plano iniciada; saída neste painel. Seguindo para a próxima etapa.".into(),
+            automation.id,
+            step_index,
         );
     }
     Ok(())
@@ -499,8 +528,9 @@ async fn run_workflow(
     drop(running);
     thread::spawn(move || {
         let mut monitors = Vec::new();
+        let mut failed_step = None;
         let result = run_sequence(&steps, |automation, mode, step_index| {
-            run_step(
+            let result = run_step(
                 &app,
                 &run_id,
                 automation,
@@ -508,11 +538,21 @@ async fn run_workflow(
                 step_index,
                 &group,
                 &mut monitors,
-            )
+            );
+            if result.is_err() {
+                failed_step = Some((automation.id, step_index));
+            }
+            result
         });
         if let Err(error) = &result {
             match group.lock() {
-                Ok(group) if !group.stopped() => emit(&app, &run_id, "stderr", error.clone()),
+                Ok(group) if !group.stopped() => {
+                    if let Some((automation_id, step_index)) = failed_step {
+                        emit_step_output(&app, &run_id, "stderr", error.clone(), automation_id, step_index);
+                    } else {
+                        emit(&app, &run_id, "stderr", error.clone());
+                    }
+                }
                 Ok(_) => {}
                 Err(lock_error) => emit(
                     &app,

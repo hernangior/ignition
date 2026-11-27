@@ -6,8 +6,8 @@ import { ActionEditor, WorkflowEditor } from "../modules/catalog/components/Edit
 import { Sidebar, Topbar, Hero, Overview } from "../modules/layout/components/DashboardLayout";
 import { WorkflowSection } from "../modules/catalog/components/WorkflowSection";
 import { AutomationSection } from "../modules/catalog/components/AutomationSection";
-import { ExecutionSection } from "../modules/execution/components/ExecutionSection";
 import { StopDialog } from "../modules/execution/components/StopDialog";
+import { CopyResultDialog } from "../modules/execution/components/CopyResultDialog";
 import { isActive } from "../modules/execution/domain/execution";
 import { sortWorkflows } from "../modules/catalog/domain/ordering";
 import type { Workflow } from "../modules/catalog/domain/models";
@@ -57,7 +57,8 @@ function App() {
     });
     await execution;
   }
-  const closeModal = confirmation.confirmation ? () => confirmation.respond(false)
+  const closeModal = runs.copyResult ? () => runs.setCopyResult(null)
+    : confirmation.confirmation ? () => confirmation.respond(false)
     : showInfo ? () => setShowInfo(false)
     : workspace.form ? () => { if (!workspace.busy) workspace.setForm(null); }
     : editors.actionForm ? () => { if (!editors.busy) closeAction(); }
@@ -87,8 +88,7 @@ function App() {
           <Hero workspace={workspace.active} openWorkflow={editors.openWorkflow} editWorkspace={() => workspace.open(workspace.active)} />
           <Overview workflowCount={workflows.length} automationCount={automations.length} activeCount={activeCount} />
           <WorkflowSection automations={automations} workflows={workflows} sortedWorkflows={sortedWorkflows} executions={executions} portConflicts={ports.portConflicts} portError={ports.portError} stoppingPort={ports.stoppingPort} openWorkflow={editors.openWorkflow} openAction={editors.openAction} remove={remove} stopPort={ports.stopPort} refreshPorts={ports.refreshPorts} setStopId={runs.setStopId} run={runWorkflow} startWithPortCleanup={ports.startWithPortCleanup} showOutput={showOutput} confirm={confirmation.confirm} />
-          <AutomationSection automations={automations} sortedWorkflows={sortedWorkflows} activeAutomationIds={activeAutomationIds} openAction={editors.openAction} remove={remove} />
-          <ExecutionSection executions={executions} automations={automations} activeCount={activeCount} copiedId={runs.copiedId} logStore={runs.logStore} setStopId={runs.setStopId} copyLog={runs.copyLog} removeExecution={runs.removeExecution} sectionRef={outputRef} />
+          <AutomationSection automations={automations} sortedWorkflows={sortedWorkflows} activeAutomationIds={activeAutomationIds} executions={executions} logStore={runs.logStore} copyLog={runs.copyLog} clearOutput={runs.clearOutput} sectionRef={outputRef} openAction={editors.openAction} remove={remove} />
           </>}
         </div>
         <footer className="app-footer"><span>Feito para simplificar sua rotina.</span><span>IGNITION</span></footer>
@@ -99,6 +99,7 @@ function App() {
       {editors.workflowForm && !editors.actionForm && <WorkflowEditor workflowForm={editors.workflowForm} setWorkflowForm={editors.setWorkflowForm} automations={automations} busy={editors.busy} error={error} setError={setError} saveWorkflow={editors.saveWorkflow} setStep={editors.setStep} moveStep={editors.moveStep} openAction={editors.openAction} />}
       {editors.actionForm && <ActionEditor actionForm={editors.actionForm} setActionForm={editors.setActionForm} busy={editors.busy} error={error} setError={setError} saveAction={editors.saveAction} close={closeAction} />}
       {confirmation.confirmation && <ConfirmDialog confirmation={confirmation.confirmation} respond={confirmation.respond} />}
+      {runs.copyResult && <CopyResultDialog result={runs.copyResult} close={() => runs.setCopyResult(null)} />}
     </div>
   );
 }

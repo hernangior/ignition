@@ -8,10 +8,11 @@ function HighlightedLine({ text }: { text: string }) {
       : /^INFO:?$/.test(part) ? <span className="log-info" key={index}>{part}</span> : part);
 }
 
-export const RunLog = memo(function RunLog({ id, name, active, store }: { id: string; name: string; active: boolean; store: LogStore }) {
+export const RunLog = memo(function RunLog({ id, name, active, store, automationId }: { id: string; name: string; active: boolean; store: LogStore; automationId?: number }) {
   const subscribe = useCallback((listener: () => void) => store.subscribe(id, listener), [id, store]);
   const getSnapshot = useCallback(() => store.get(id), [id, store]);
   const logs = useSyncExternalStore(subscribe, getSnapshot);
+  const visibleLogs = automationId === undefined ? logs : logs.filter((line) => line.automationId === automationId);
   const terminal = useRef<HTMLDivElement>(null);
   const atBottom = useRef(true);
   useLayoutEffect(() => {
@@ -22,7 +23,7 @@ export const RunLog = memo(function RunLog({ id, name, active, store }: { id: st
     const node = event.currentTarget;
     atBottom.current = node.scrollHeight - node.clientHeight - node.scrollTop < 8;
   }}>
-    {logs.length ? logs.map((line, index) => <div key={index} className={line.kind}><HighlightedLine text={line.message || "\u00a0"} /></div>) : <div className="placeholder">Iniciando execução...</div>}
+    {visibleLogs.length ? visibleLogs.map((line, index) => <div key={index} className={line.kind}><HighlightedLine text={line.message || "\u00a0"} /></div>) : <div className="placeholder">Nenhuma saída disponível para esta automação.</div>}
     {active && <span className="terminal-cursor" aria-hidden="true" />}
   </div>;
 });

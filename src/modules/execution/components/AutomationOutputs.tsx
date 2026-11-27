@@ -1,0 +1,36 @@
+import { useCallback, useSyncExternalStore } from "react";
+import { Copy, Eraser, Terminal } from "lucide-react";
+import type { Automation } from "../../catalog/domain/models";
+import type { Execution } from "../domain/execution";
+import type { LogStore } from "../domain/logStore";
+import { RunLog } from "./RunLog";
+
+type Props = {
+  automation: Automation;
+  executions: Execution[];
+  store: LogStore;
+  copyLog: (execution: Execution, automationId: number) => Promise<void>;
+  clearOutput: (execution: Execution, automationId: number) => void;
+};
+
+export function AutomationOutputs({ automation, executions, store, copyLog, clearOutput }: Props) {
+  const subscribe = useCallback((listener: () => void) => store.subscribeAutomation(automation.id, listener), [automation.id, store]);
+  const getSnapshot = useCallback(() => store.getAutomationRuns(automation.id), [automation.id, store]);
+  const runIds = useSyncExternalStore(subscribe, getSnapshot);
+  const related = executions.filter((execution) => runIds.includes(execution.id));
+
+  if (!related.length) return null;
+
+  return <section className="automation-outputs" aria-label={`Saídas de ${automation.name}`}>
+    {related.map((execution) => <div className="automation-output" key={execution.id}>
+      <div className="automation-output-heading">
+        <Terminal size={15} aria-hidden="true" /><span>Saída</span><strong>{execution.name}</strong><span>#{execution.id.slice(0, 8)}</span>
+        <div className="automation-output-actions">
+          <button type="button" className="icon-button" aria-label={`Copiar saída de ${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} title="Copiar saída" onClick={() => void copyLog(execution, automation.id)}><Copy size={15} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label={`Limpar saída de ${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} title="Limpar saída" onClick={() => clearOutput(execution, automation.id)}><Eraser size={15} aria-hidden="true" /></button>
+        </div>
+      </div>
+      <RunLog id={execution.id} name={`${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} active={Object.values(execution.activeSteps).includes(automation.id)} store={store} automationId={automation.id} />
+    </div>)}
+  </section>;
+}

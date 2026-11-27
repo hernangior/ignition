@@ -26,3 +26,10 @@ test("terminal events clear active steps and background does not cancel stopping
   assert.equal(isActive(finished), false);
   assert.equal(isActive(stopping), true);
 });
+
+test("attributed output does not change the active step state", () => {
+  const active = { ...execution("one"), activeSteps: { 0: 7 } };
+  const output = applyRunEvent(active, { run_id: "one", kind: "stdout", message: "output", automation_id: 8, step_index: 1 });
+  assert.deepEqual(output.activeSteps, { 0: 7 });
+  assert.equal(output.status, "running");
+});

@@ -86,10 +86,10 @@ Editar uma automação altera o comando em todos os botões que a utilizam. Para
 - 📌 **Prioridade inteligente:** botões em execução aparecem primeiro; depois vêm os mais iniciados, com desempate por nome. A contagem começa após a atualização e fica salva no banco local.
 - 🗂️ **Biblioteca agrupada:** automações permanecem agrupadas por botão. Grupos com automações em execução aparecem em destaque e primeiro; dentro deles, as ativas vêm antes das demais, ordenadas por frequência. Compartilhadas aparecem em cada botão associado e as não vinculadas ficam em grupo próprio.
 - 🪟 **Dois modos de execução por etapa:** aguarde o comando ou execute em segundo plano e continue, com a saída dos dois modos no painel.
-- 📟 **Saída em tempo real:** acompanhe `stdout`, erros e estado das etapas no painel abaixo da biblioteca. Ao iniciar uma execução, o aplicativo leva você à saída; use **Ver saídas** para voltar ao painel quando quiser.
+- 📟 **Saída em tempo real:** acompanhe `stdout` e erros abaixo de cada automação na biblioteca, separados por botão e execução. Ao iniciar uma execução, o aplicativo leva você à biblioteca; use **Ver saídas** para voltar quando quiser.
 - ⏹️ **Interrupção por execução:** pare uma sequência e os processos associados sem interromper outros botões.
 - 🔌 **Conflitos de portas TCP:** cadastre as portas na automação que inicia o servidor. O painel identifica processos que estão escutando e oferece **Encerrar e iniciar**, após confirmação e nova verificação; também é possível encerrá-los individualmente. Sem portas cadastradas, o painel alerta antes de executar, pois não consegue detectar conflitos. A verificação ocorre ao abrir o painel, periodicamente e novamente ao iniciar.
-- 📋 **Copiar saída:** copie as linhas atualmente mantidas no painel de execução para a área de transferência.
+- 📋 **Copiar e limpar saída:** copie ou limpe as linhas de cada automação e execução sem afetar as demais.
 - ⚡ **Execução paralela:** botões diferentes podem rodar ao mesmo tempo; o mesmo botão não pode iniciar outra execução enquanto estiver ativo.
 - 🎨 **Ícones personalizados:** para workspaces, automações e botões, selecione um ícone integrado ou uma imagem PNG, JPEG ou WebP de até 500 KB.
 - ⌨️ **Fechamento de diálogos:** use Esc ou Alt+F4 para fechar o diálogo aberto; sem diálogo, Alt+F4 fecha o aplicativo. Durante um salvamento, aguarde sua conclusão.
@@ -205,7 +205,7 @@ O comando compila a aplicação nativa e abre a janela do Ignition maximizada. N
 
 3. Salve a automação e selecione **Novo botão de ação**.
 4. Dê um nome ao botão, escolha um ícone, adicione a automação e salve.
-5. Selecione **Executar**. A mensagem `Ignition funcionando` deve aparecer em **Saídas das execuções**.
+5. Selecione **Executar**. A mensagem `Ignition funcionando` deve aparecer abaixo da automação na biblioteca.
 
 <a id="rotina"></a>
 ## 06 · Rotina de uso
@@ -278,7 +278,7 @@ O Ignition cria o diretório e o banco na inicialização. A primeira migração
 
 - As linhas de saída e os detalhes das execuções ficam apenas na memória do aplicativo; somente os totais de execuções iniciadas por botão e automação são persistidos.
 - Trocar de workspace não interrompe execuções: volte ao espaço original para acompanhar a saída ou parar seus processos.
-- Cada painel de saída mantém no máximo as **500 linhas mais recentes**; execuções finalizadas podem ser removidas da tela.
+- Cada execução mantém no máximo as **500 linhas mais recentes**. É possível limpar a saída de uma automação sem afetar as outras; durante a execução, novas linhas continuam aparecendo.
 - Fechar o Ignition elimina as saídas e estados de execução exibidos, mas não apaga as automações ou os botões salvos no banco.
 - A preferência de tema manual vale apenas durante a sessão aberta; por padrão, o tema acompanha a preferência atual do Windows.
 

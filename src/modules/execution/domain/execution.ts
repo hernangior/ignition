@@ -1,6 +1,8 @@
+type OutputKind = "stdout" | "stderr" | "background" | "finished" | "failed" | "stopped";
+type StepKind = "step_started" | "step_finished";
 export type RunEvent = { run_id: string } & (
-  | { kind: "stdout" | "stderr" | "background" | "finished" | "failed" | "stopped"; message: string }
-  | { kind: "step_started" | "step_finished"; automation_id: number; step_index: number; run_count?: number }
+  | { [K in OutputKind]: { kind: K; message: string; automation_id?: number; step_index?: number } }[OutputKind]
+  | { [K in StepKind]: { kind: K; automation_id: number; step_index: number; run_count?: number } }[StepKind]
 );
 
 export type Execution = {
@@ -18,7 +20,7 @@ export function isActive(execution: Execution) {
 
 export function applyRunEvent(execution: Execution, event: RunEvent): Execution {
   if (execution.id !== event.run_id) return execution;
-  if ("automation_id" in event) {
+  if (event.kind === "step_started" || event.kind === "step_finished") {
     if (!isActive(execution)) return execution;
     const activeSteps = { ...execution.activeSteps };
     if (event.kind === "step_started") activeSteps[event.step_index] = event.automation_id;
