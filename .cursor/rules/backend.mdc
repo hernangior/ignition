@@ -1,0 +1,15 @@
+---
+description: Comandos Tauri, SQLite, processos e mensagens do backend
+globs: src-tauri/**/*.rs
+alwaysApply: false
+---
+
+# Backend
+
+Siga `docs/padroes/backend.md`.
+
+- Comando novo é uma função `#[tauri::command]` registrada em `invoke_handler`, com o mesmo nome em `tauriApi.ts`. Retorne `Result<T, String>` e mensagem em português.
+- SQL usa parâmetro (`?1` ou `params!`). Validação rejeita entrada vazia, ícone inválido e diretório inexistente antes de gravar.
+- Mudança de esquema só entra em `initialize_database`, num bloco `if version <= N`, e termina com `PRAGMA user_version = N + 1`. O bloco precisa poder rodar de novo sem perder dado já migrado.
+- Processo de automação nasce em `ProcessGroup`. Não abra `Command` solto para comando cadastrado pelo usuário. Encerrar porta continua em `ports::terminate`, com PID, instante de início e porta conferidos de novo.
+- Teste do comportamento fica no `mod tests` do próprio arquivo Rust.

@@ -14,7 +14,7 @@ type Props = {
 
 export function WorkspaceEditor({ form, setForm, busy, error, setError, save }: Props) {
   return <div className="modal-backdrop"><div className="modal" role="dialog" aria-modal="true" aria-labelledby="workspace-title">
-    <div className="modal-header"><div className="heading-content"><div className="heading-icon"><FolderOpen size={24} /></div><div><div className="eyebrow muted">WORKSPACE</div><h2 id="workspace-title">{form.id ? "Editar workspace" : "Novo workspace"}</h2></div></div><button type="button" className="icon-button" aria-label="Fechar" disabled={busy} onClick={() => setForm(null)}><X size={19} /></button></div>
+    <div className="modal-header"><div className="heading-content"><div className="heading-icon"><FolderOpen size={24} aria-hidden="true" /></div><div><div className="eyebrow muted">WORKSPACE</div><h2 id="workspace-title">{form.id ? "Editar workspace" : "Novo workspace"}</h2></div></div><button type="button" className="icon-button" aria-label="Fechar" disabled={busy} onClick={() => setForm(null)}><X size={19} /></button></div>
     <p>Organize suas automações e botões em um espaço próprio.</p>
     <form onSubmit={(event) => void save(event)}>
       <label>Nome do workspace<input required autoFocus maxLength={100} value={form.name} onChange={(event) => setForm({ ...form, name: event.target.value })} /></label>
@@ -22,7 +22,7 @@ export function WorkspaceEditor({ form, setForm, busy, error, setError, save }: 
       <div className="field-title">Ícone</div>
       <IconPicker icon={form.icon} onChange={(icon) => setForm((current) => current ? { ...current, icon } : current)} onError={setError} />
       {error && <div className="form-error" role="alert">{error}</div>}
-      <div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={() => setForm(null)}>Cancelar</button><button type="submit" className="primary" disabled={busy}><Save size={16} /> Salvar workspace</button></div>
+      <div className="modal-actions"><button type="button" className="secondary" disabled={busy} onClick={() => setForm(null)}><X size={16} aria-hidden="true" /> Cancelar</button><button type="submit" className="primary" disabled={busy}><Save size={16} aria-hidden="true" /> Salvar workspace</button></div>
     </form>
   </div></div>;
 }

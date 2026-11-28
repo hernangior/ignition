@@ -1,0 +1,12 @@
+---
+description: Como um agente implementa funcionalidades no Ignition e registra padrões novos
+alwaysApply: true
+---
+
+# Execução no Ignition
+
+Antes de alterar o produto, siga `AGENTS.md` e `docs/padroes/REGISTRO.md`. Reutilize o padrão vigente. Não crie cor, raio, padding, botão ou lista paralelos.
+
+Uma funcionalidade nova inclui o teste da camada alterada (`docs/padroes/testes.md`). Um padrão reutilizável que ainda não existe só fica pronto depois de ganhar um ID no registro e uma seção no documento da família (`VIS`, `UI`, `FE`, `BE`, `QA`, `AG`). Atualize a rule em `.cursor/rules/` quando a regra passar a valer para alterações futuras.
+
+Textos da interface ficam em português. Não versione segredo, banco, caminho local nem dado pessoal.

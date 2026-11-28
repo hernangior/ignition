@@ -46,6 +46,7 @@
 | 07 | [Dados e configuração](#dados) | Banco local, backup e migração |
 | 08 | [Segurança e limitações](#seguranca) | Permissões, comandos e processos |
 | 09 | [Verificações e build](#desenvolvimento) | Testes, compilação e solução de problemas |
+| — | [Guidelines de desenvolvimento](docs/padroes/REGISTRO.md) | Padrões visuais, de interface, de front, de back e de testes para funcionalidades novas |
 | 10 | [Estrutura do projeto](#estrutura) | Onde encontrar cada parte |
 | 11 | [Referências e licença](#referencias) | Documentação oficial e condições de uso |
 | 12 | [Contato](#contato) | E-mail e LinkedIn do mantenedor |
@@ -363,7 +364,7 @@ Os artefatos compilados ficam em `src-tauri\target\release`; os pacotes específ
 
 ### Contribuir
 
-Antes de compartilhar uma alteração, confirme que ela funciona no aplicativo desktop e rode `npm run build` e os testes Rust. Atualize este README quando mudar o fluxo de inicialização, os requisitos, o armazenamento ou os comandos disponíveis. Nunca inclua credenciais ou dados pessoais em código, comandos de exemplo ou no banco de teste.
+Antes de compartilhar uma alteração, confirme que ela funciona no aplicativo desktop e rode `npm run build` e os testes Rust. Funcionalidade nova segue as [guidelines de desenvolvimento](docs/padroes/REGISTRO.md): ícone em botão de ação, ícone ao lado do título do modal, listas e cards na medida já definida, tema claro e escuro pelos tokens, e o padrão reutilizável que ainda não existir registrado no índice. Atualize este README quando mudar o fluxo de inicialização, os requisitos, o armazenamento ou os comandos disponíveis. Nunca inclua credenciais ou dados pessoais em código, comandos de exemplo ou no banco de teste.
 
 ### Antes de publicar no GitHub
 
@@ -380,7 +381,11 @@ Antes de compartilhar uma alteração, confirme que ela funciona no aplicativo d
 ```text
 ignition/
 ├── docs/
+│   ├── padroes/                # Guidelines de desenvolvimento e registro de padrões
 │   └── readme/                 # Banner e ilustrações deste README
+├── .cursor/
+│   └── rules/                  # Regras que agentes de IA aplicam ao editar o projeto
+├── AGENTS.md                   # Ponto de entrada para agentes de IA
 ├── src/
 │   ├── app/                    # Composição principal e estilos
 │   ├── modules/
