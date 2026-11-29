@@ -44,6 +44,10 @@ Excluir automação, excluir botão e encerrar processo pedem confirmação. Use
 
 Fechar com Esc segue `useModalDismiss`. Durante `busy`, os botões do formulário ficam desabilitados e o diálogo espera o salvamento.
 
+## FE-04 · Nomes técnicos em inglês
+
+Arquivos, pastas e pacotes novos usam nomes técnicos em inglês. `catalog`, `execution`, `ports`, `layout`, `workspace` e `shared` são exemplos vigentes. Textos exibidos ao usuário continuam em português.
+
 ## Nome de arquivo
 
 | Tipo | Exemplo |

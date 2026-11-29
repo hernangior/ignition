@@ -6,10 +6,11 @@ alwaysApply: false
 
 # Frontend
 
-Siga `docs/padroes/frontend.md`.
+Siga `docs/patterns/frontend.md`.
 
 - Coloque a funcionalidade no módulo existente (`catalog`, `execution`, `ports`, `layout`, `workspace`) ou em `shared` se dois módulos precisarem dela. Não crie pasta solta em `src/`.
 - Regra pura fica em `domain/` e é testada em `tests/<módulo>/`. Componente em `components/`, estado em `hooks/`.
 - O componente chama o hook. O hook chama `tauriApi`. Não use `invoke` fora de `src/shared/infrastructure/tauriApi.ts`.
 - Nome de arquivo: PascalCase para componente, camelCase para hook, domínio e teste. O teste espelha o módulo.
+- Pastas, pacotes e nomes técnicos novos usam inglês. Textos exibidos continuam em português.
 - Confirmação destrutiva passa por `useConfirmation` e `ConfirmDialog`, que já exigem ícone e rótulos.

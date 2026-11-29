@@ -25,7 +25,7 @@ Não apague um padrão vigente. Quando ele deixar de valer, mude o status para `
 
 ## Identidade visual
 
-Documento: [identidade-visual.md](identidade-visual.md). Código: `src/app/App.css`.
+Documento: [visual-identity.md](visual-identity.md). Código: `src/app/App.css`.
 
 | ID | Padrão | Status |
 |---|---|---|
@@ -58,6 +58,7 @@ Documento: [frontend.md](frontend.md).
 | FE-01 | Módulo por capacidade, com `components`, `hooks` e `domain` | vigente |
 | FE-02 | Regra pura no domínio, efeito no hook, `invoke` só em `tauriApi` | vigente |
 | FE-03 | Confirmação destrutiva pelo diálogo compartilhado | vigente |
+| FE-04 | Pastas e nomes técnicos em inglês, sem transliteração de português | vigente |
 
 ## Backend
 

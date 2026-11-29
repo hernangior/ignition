@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Backend
 
-Siga `docs/padroes/backend.md`.
+Siga `docs/patterns/backend.md`.
 
 - Comando novo é uma função `#[tauri::command]` registrada em `invoke_handler`, com o mesmo nome em `tauriApi.ts`. Retorne `Result<T, String>` e mensagem em português.
 - SQL usa parâmetro (`?1` ou `params!`). Validação rejeita entrada vazia, ícone inválido e diretório inexistente antes de gravar.

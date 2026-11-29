@@ -1,6 +1,6 @@
 # Interface
 
-Estas regras valem para qualquer tela nova. A medida e a cor vêm de [identidade-visual.md](identidade-visual.md). O exemplo citado é o que deve ser copiado.
+Estas regras valem para qualquer tela nova. A medida e a cor vêm de [visual-identity.md](visual-identity.md). O exemplo citado é o que deve ser copiado.
 
 ## UI-01 · Título com ícone
 

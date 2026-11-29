@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Testes
 
-Siga `docs/padroes/testes.md`. Rode só a suíte da camada alterada e, antes de concluir uma funcionalidade, as duas quando front e back mudam juntos.
+Siga `docs/patterns/testes.md`. Rode só a suíte da camada alterada e, antes de concluir uma funcionalidade, as duas quando front e back mudam juntos.
 
 ```powershell
 npm run build

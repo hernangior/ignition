@@ -32,6 +32,8 @@ Ao criar `tests/<módulo>/<assunto>.test.mjs`, inclua o caminho no comando acima
 cargo test --manifest-path .\src-tauri\Cargo.toml
 ```
 
+O Rust usa `edition = "2024"` e `rust-version = "1.89"` em `src-tauri/Cargo.toml`. O rustup usa a stable configurada em `rust-toolchain.toml`; não reduza a versão mínima sem verificar a compilação completa.
+
 O teste mora em `#[cfg(test)] mod tests` no arquivo da função. Banco de teste é `Connection::open_in_memory()`, seguido de `initialize_database`. Não aponte para `ignition.db`.
 
 Cada migração nova ganha um teste que parte do `user_version` anterior, chama a inicialização duas vezes e mostra que contagem, vínculo e workspace continuam lá.
