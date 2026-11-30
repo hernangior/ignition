@@ -107,7 +107,9 @@ svg { flex-shrink: 0; }
 .breadcrumb-current { color: var(--brandtx); }
 .topbar nav strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; color: var(--text); font-weight: 800; }
 .topbar-actions { display: flex; flex-shrink: 0; align-items: center; gap: 10px; }
-.language-select { min-height: 32px; max-width: 190px; padding: 6px 28px 6px 10px; border: 1px solid var(--line); border-radius: 9px; background: var(--panel); color: var(--text); font: 700 12px Manrope, sans-serif; }
+.language-menu { left: auto; right: 0; }
+.language-flag { width: 20px; height: 13px; flex-shrink: 0; border: 1px solid var(--line); border-radius: 3px; }
+.workspace-menu-option > .language-flag { margin-left: 0; }
 .local-badge { display: flex; align-items: center; gap: 7px; padding: 6px 11px; border: 1px solid color-mix(in srgb, var(--brand) 35%, transparent); border-radius: 9px; background: color-mix(in srgb, var(--brand) 14%, transparent); color: var(--brandtx); font-size: 11px; font-weight: 800; letter-spacing: .1em; }
 .local-badge span { width: 6px; height: 6px; background: var(--brandtx); }
 .content { flex: 1; min-height: 0; overflow: auto; padding: 36px 32px 28px; display: flex; flex-direction: column; gap: 38px; }
@@ -356,9 +358,22 @@ svg { flex-shrink: 0; }
   .automation-meta { max-width: 100%; }
   .automation-row .card-actions { margin-left: auto; }
   .topbar nav { font-size: 11px; }
+  .language-trigger > span { display: none; }
+  .language-switcher { position: static; }
+  .language-menu { right: 18px; }
   .local-badge { padding: 6px 8px; }
   .workflow-card .port-conflict { grid-template-columns: minmax(0, 1fr); }
   .workflow-card .port-conflict .workflow-action-button { justify-self: end; }
+}
+@media (max-width: 400px) {
+  .topbar { padding-inline: 10px; }
+  .topbar nav { flex: 1 1 0; }
+  .topbar nav > .workspace-switcher { flex: 0 1 auto; }
+  .topbar nav .workspace-breadcrumb { max-width: 100%; }
+  .topbar nav > svg, .breadcrumb-current { display: none; }
+  .topbar nav .workspace-breadcrumb > span,
+  .topbar nav .workspace-breadcrumb > svg:last-child { display: none; }
+  .topbar-actions { gap: 6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

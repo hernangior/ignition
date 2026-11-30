@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Interface
 
-Consulte `docs/patterns/visual-identity.md` e `docs/patterns/interface.md` antes de criar ou alterar UI. Use só variáveis de `src/app/App.css`. Tema claro e escuro nascem dos mesmos tokens; não duplique cor em componente.
+Consulte `docs/en/patterns/visual-identity.md` e `docs/en/patterns/interface.md` antes de criar ou alterar UI. Use só variáveis de `src/app/App.css`. Tema claro e escuro nascem dos mesmos tokens; não duplique cor em componente.
 
 - Botão com texto (`.primary`, `.secondary`, `.danger`, `.stop-button`) leva um ícone Lucide de 16px, `aria-hidden`, à esquerda do rótulo. Gap de 8px.
 - Botão só de ícone (`.icon-button` ou ação de card, 34×34) tem `aria-label` e `title`. O ícone decorativo do título não substitui esse nome.

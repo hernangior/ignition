@@ -5,7 +5,8 @@ import { ItemIcon } from "../../../shared/components/ItemIcon";
 import type { Workspace } from "../../workspace/domain/workspace";
 import { AppInformationFields } from "./AppInformation";
 import { WorkspaceSwitcher } from "./WorkspaceSwitcher";
-import { setLocale, useLocale, useTranslation } from "../../../shared/i18n";
+import { LanguageSwitcher } from "./LanguageSwitcher";
+import { useTranslation } from "../../../shared/i18n";
 
 const appInfoExpandedQuery = "(min-width: 901px) and (min-height: 500px)";
 
@@ -55,14 +56,10 @@ export function Sidebar({ workspaces, activeId, select, busy, open, showAll, vie
 
 export function Topbar({ theme, toggleTheme, workspaces, activeId, select, busy, showWorkspaces }: WorkspaceNavigationProps & { theme: "light" | "dark"; toggleTheme: () => void; showWorkspaces: boolean }) {
   const t = useTranslation();
-  const locale = useLocale();
   return <header className="topbar">
     <nav aria-label={t("layout.youAreIn")}><WorkspaceSwitcher workspaces={workspaces} activeId={activeId} select={select} busy={busy} /><ChevronRight size={14} aria-hidden="true" /><span className="breadcrumb-item breadcrumb-current"><LayoutDashboard size={16} aria-hidden="true" /><strong>{showWorkspaces ? t("layout.workspaces") : t("layout.actionDashboard")}</strong></span></nav>
     <div className="topbar-actions">
-      <select className="language-select" aria-label={t("app.language")} value={locale} onChange={(event) => setLocale(event.target.value as "en-US" | "pt-BR")}>
-        <option value="en-US">{t("app.languageEnglish")}</option>
-        <option value="pt-BR">{t("app.languagePortuguese")}</option>
-      </select>
+      <LanguageSwitcher />
       <div className="local-badge"><span /> {t("app.local")}</div>
       <button type="button" className="icon-button theme-toggle" aria-label={t("layout.toggleTheme")} title={theme === "dark" ? t("layout.lightTheme") : t("layout.darkTheme")} onClick={toggleTheme}>{theme === "dark" ? <Sun size={18} /> : <Moon size={18} />}</button>
     </div>

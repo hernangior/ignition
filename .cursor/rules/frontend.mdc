@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Frontend
 
-Siga `docs/patterns/frontend.md`.
+Siga `docs/en/patterns/frontend.md`.
 
 - Coloque a funcionalidade no módulo existente (`catalog`, `execution`, `ports`, `layout`, `workspace`) ou em `shared` se dois módulos precisarem dela. Não crie pasta solta em `src/`.
 - Regra pura fica em `domain/` e é testada em `tests/<módulo>/`. Componente em `components/`, estado em `hooks/`.

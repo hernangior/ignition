@@ -1,7 +1,9 @@
+**English** | [Português (Brasil)](README.pt-BR.md)
+
 <a id="top"></a>
 
 <div align="center">
-  <img src="docs/readme/banner.svg" alt="Ignition - local automation dashboard for Windows" width="100%">
+  <img src="docs/assets/readme/banner.svg" alt="Ignition - local automation dashboard for Windows" width="100%">
   <br><br>
   <img src="src-tauri/icons/icon.png" alt="Ignition icon: a flame over a blue start button" width="96">
   <h1>Ignition</h1>
@@ -11,14 +13,14 @@
 
 <div align="center">
 
-[![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/technical/03-requirements-and-installation.md)
+[![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/en/technical/03-requirements-and-installation.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Rust](https://img.shields.io/badge/Rust-2024%20Edition-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![SQLite](https://img.shields.io/badge/SQLite-local-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Version](https://img.shields.io/badge/version-0.1.0-526fd0?style=flat-square)](docs/technical/01-overview.md)
+[![Version](https://img.shields.io/badge/version-0.1.0-526fd0?style=flat-square)](docs/en/technical/01-overview.md)
 [![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 
 </div>
@@ -28,18 +30,18 @@
 
 ## Documentation
 
-The project documentation is available in [`docs`](docs/README.md).
+The project documentation is available in [`docs`](docs/en/README.md).
 
-| | Documento | Para quem |
+| | Document | Audience |
 |---|---|---|
-| Technical | [Architecture, installation, data, tests, and structure](docs/technical/README.md) | Developers and builders |
-| Operations | [Screens, buttons, modals, and workflows in light and dark themes](docs/operations/README.md) | Application users |
-| Patterns | [Guidelines for new features](docs/patterns/REGISTER.md) | Interface and backend contributors |
+| Technical | [Architecture, installation, data, tests, and structure](docs/en/technical/README.md) | Developers and builders |
+| Operations | [Screens, buttons, modals, and workflows in light and dark themes](docs/en/operations/README.md) | Application users |
+| Patterns | [Guidelines for new features](docs/en/patterns/REGISTER.md) | Interface and backend contributors |
 | Portuguese | [Brazilian Portuguese documentation](README.pt-BR.md) | Portuguese readers |
 
 ## First run
 
-In the project directory, after installing the [requirements](docs/technical/03-requirements-and-installation.md):
+In the project directory, after installing the [requirements](docs/en/technical/03-requirements-and-installation.md):
 
 ```powershell
 npm ci
@@ -48,13 +50,17 @@ npm run tauri dev
 
 `npm run dev` only starts the browser interface. Automation and workspace features require `npm run tauri dev`.
 
+## Contributing
+
+See the [contribution guidelines](CONTRIBUTING.md).
+
 ## License
 
 Ignition is available under the [MIT license](LICENSE).
 
 ## Contact
 
-| Canal | Contato |
+| Channel | Contact |
 |---|---|
 | E-mail | [hernangior@gmail.com](mailto:hernangior@gmail.com) |
 | LinkedIn | [linkedin.com/in/hernangior](https://www.linkedin.com/in/hernangior/) |
