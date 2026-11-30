@@ -46,6 +46,15 @@ export class LogStore {
     this.logs.set(id, this.get(id).filter((line) => line.automationId !== automationId));
     this.listeners.get(id)?.forEach((listener) => listener());
   }
+  dismissAutomation(id: string, automationId: number) {
+    this.clearAutomation(id, automationId);
+    const runs = this.getAutomationRuns(automationId);
+    if (!runs.includes(id)) return;
+    const remaining = runs.filter((runId) => runId !== id);
+    if (remaining.length) this.automationRuns.set(automationId, remaining);
+    else this.automationRuns.delete(automationId);
+    this.automationListeners.get(automationId)?.forEach((listener) => listener());
+  }
   remove(id: string) {
     this.logs.delete(id);
     this.listeners.get(id)?.forEach((listener) => listener());

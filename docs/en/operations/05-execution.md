@@ -22,7 +22,7 @@ Copying output confirms that the text is on the clipboard.
 |---|---|
 | ![Copied output in the light theme](../../assets/captures/en-US/light/14-copied-output.png) | ![Copied output in the dark theme](../../assets/captures/en-US/dark/14-copied-output.png) |
 
-⚠️ Use **Stop** to force-stop the processes from an execution; unsaved data may be lost. Use the copy and clear buttons to manage captured output.
+⚠️ Use **Stop** to force-stop the processes from an execution; unsaved data may be lost. Use the copy and clear buttons to manage captured output. **Close output** removes that block after its process has stopped and stays unavailable while the process is running.
 
 | Light theme | Dark theme |
 |---|---|

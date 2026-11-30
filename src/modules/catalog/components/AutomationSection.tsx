@@ -1,10 +1,12 @@
-import { Folder, Link2, Pencil, Plus, Terminal, Trash2 } from "lucide-react";
+import { Folder, Link2, Pencil, Play, Plus, Square, Terminal, Trash2 } from "lucide-react";
 import type { Automation, Workflow } from "../domain/models";
 import { groupAutomations } from "../domain/ordering";
 import { ItemIcon } from "../../../shared/components/ItemIcon";
 import { AutomationOutputs } from "../../execution/components/AutomationOutputs";
-import type { Execution } from "../../execution/domain/execution";
+import { isActive, type Execution } from "../../execution/domain/execution";
 import type { LogStore } from "../../execution/domain/logStore";
+import type { PortConflict } from "../../ports/domain/portCleanup";
+import type { Confirmation } from "../../../shared/components/ConfirmDialog";
 import type { Ref } from "react";
 import { useTranslation } from "../../../shared/i18n";
 
@@ -16,23 +18,39 @@ type Props = {
   logStore: LogStore;
   copyLog: (execution: Execution, automationId: number) => Promise<void>;
   clearOutput: (execution: Execution, automationId: number) => void;
+  closeOutput: (execution: Execution, automationId: number) => void;
   sectionRef: Ref<HTMLElement>;
   openAction: (automation?: Automation) => void;
   remove: (kind: "automation" | "workflow", item: Automation | Workflow) => Promise<void>;
+  portConflicts: PortConflict[] | null;
+  stoppingPort: boolean;
+  setStopId: (id: string | null) => void;
+  runAutomation: (automation: Automation) => Promise<void>;
+  startWithPortCleanup: (owner: { workflowId?: number; automationId?: number }, ports: number[], run: () => Promise<void>) => Promise<void>;
+  confirm: (details: Confirmation) => Promise<boolean>;
 };
 
-export function AutomationSection({ automations, sortedWorkflows, activeAutomationIds, executions, logStore, copyLog, clearOutput, sectionRef, openAction, remove }: Props) {
+export function AutomationSection({ automations, sortedWorkflows, activeAutomationIds, executions, logStore, copyLog, clearOutput, closeOutput, sectionRef, openAction, remove, portConflicts, stoppingPort, setStopId, runAutomation, startWithPortCleanup, confirm }: Props) {
   const t = useTranslation();
   const groupedAutomations = groupAutomations(automations, sortedWorkflows, activeAutomationIds);
   const unlinkedActive = groupedAutomations.unlinked.some((automation) => activeAutomationIds.has(automation.id));
   function automationRow(automation: Automation) {
     const running = activeAutomationIds.has(automation.id);
+    const direct = executions.find((execution) => execution.automationId === automation.id && execution.workflowId === null && isActive(execution));
+    const conflicts = (portConflicts ?? []).filter((item) => automation.ports.includes(item.port));
+    const checking = automation.ports.length > 0 && portConflicts === null;
     const linked = sortedWorkflows.filter((workflow) => workflow.steps.some((step) => step.automation_id === automation.id));
     return <li className={`automation-row${running ? " is-running" : ""}`} key={automation.id}>
       <div className="card-icon automation-icon"><ItemIcon icon={automation.icon} /></div><div className="automation-info"><div className="automation-title"><strong>{automation.name}</strong>{running && <span className="running-badge"><span className="running-dot" /> {t("automation.running")}</span>}</div><code>{automation.command}</code><small><Folder size={13} /> {automation.directory || t("automation.defaultDirectory")}</small></div>
       <div className="automation-meta">{linked.map((workflow) => <span className="link-chip" key={workflow.id}><Link2 size={12} /> {workflow.name}</span>)}</div>
-      <div className="card-actions"><button type="button" title={t("automation.editLabel")} aria-label={`${t("automation.edit")} ${automation.name}`} onClick={() => openAction(automation)}><Pencil size={15} /></button><button type="button" className="delete-icon" title={t("automation.deleteLabel")} aria-label={`${t("automation.deleteLabel")} ${automation.name}`} onClick={() => void remove("automation", automation)}><Trash2 size={15} /></button></div>
-      <AutomationOutputs automation={automation} executions={executions} store={logStore} copyLog={copyLog} clearOutput={clearOutput} />
+      <div className="automation-controls">
+        {direct ? <button type="button" className="stop-button automation-run" disabled={direct.status === "starting" || direct.status === "stopping"} aria-label={`${t("button.stop")} ${automation.name}`} onClick={() => setStopId(direct.id)}><Square size={13} fill="currentColor" aria-hidden="true" /> {t("button.stop")}</button> : <button type="button" className="primary small automation-run" disabled={running || stoppingPort || checking} title={running ? t("automation.alreadyRunning") : conflicts.length ? t("button.stopAndStart") : t("button.execute")} aria-label={`${conflicts.length ? t("button.stopAndStart") : t("button.execute")} ${automation.name}`} onClick={async () => {
+          if (automation.ports.length && conflicts.length) void startWithPortCleanup({ automationId: automation.id }, automation.ports, () => runAutomation(automation));
+          else if (automation.ports.length || await confirm({ eyebrow: t("app.port"), title: t("button.noPortsConfirmTitle"), description: t("button.noPortsConfirmDescription"), confirmLabel: t("button.execute"), icon: Play })) void runAutomation(automation);
+        }}><Play size={13} fill="currentColor" aria-hidden="true" /> {conflicts.length ? t("button.stopAndStart") : t("button.execute")}</button>}
+        <div className="card-actions"><button type="button" title={t("automation.editLabel")} aria-label={`${t("automation.edit")} ${automation.name}`} onClick={() => openAction(automation)}><Pencil size={15} /></button><button type="button" className="delete-icon" title={t("automation.deleteLabel")} aria-label={`${t("automation.deleteLabel")} ${automation.name}`} onClick={() => void remove("automation", automation)}><Trash2 size={15} /></button></div>
+      </div>
+      <AutomationOutputs automation={automation} executions={executions} store={logStore} copyLog={copyLog} clearOutput={clearOutput} closeOutput={closeOutput} />
     </li>;
   }
 

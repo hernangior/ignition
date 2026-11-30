@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { test } from "node:test";
-import { applyRunEvent, isActive } from "../../src/modules/execution/domain/execution.ts";
+import { applyRunEvent, canCloseOutput, isActive } from "../../src/modules/execution/domain/execution.ts";
 
 const execution = (id, status = "running") => ({
   id, workflowId: 1, name: "Teste", status, activeSteps: {},
@@ -25,6 +25,19 @@ test("terminal events clear active steps and background does not cancel stopping
   assert.deepEqual(finished.activeSteps, {});
   assert.equal(isActive(finished), false);
   assert.equal(isActive(stopping), true);
+});
+
+test("an output closes only after its process leaves the active steps", () => {
+  const starting = execution("one", "starting");
+  assert.equal(canCloseOutput(starting, 7), false);
+  const running = { ...execution("one"), activeSteps: { 0: 7, 1: 8 } };
+  assert.equal(canCloseOutput(running, 7), false);
+  assert.equal(canCloseOutput(running, 9), true);
+  const stepDone = { ...running, activeSteps: { 1: 8 } };
+  assert.equal(canCloseOutput(stepDone, 7), true);
+  assert.equal(canCloseOutput(stepDone, 8), false);
+  assert.equal(canCloseOutput({ ...execution("one", "finished"), activeSteps: {} }, 7), true);
+  assert.equal(canCloseOutput({ ...execution("one", "stopping"), activeSteps: { 0: 7 } }, 7), false);
 });
 
 test("attributed output does not change the active step state", () => {

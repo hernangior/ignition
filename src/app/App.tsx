@@ -10,7 +10,7 @@ import { StopDialog } from "../modules/execution/components/StopDialog";
 import { CopyResultDialog } from "../modules/execution/components/CopyResultDialog";
 import { isActive } from "../modules/execution/domain/execution";
 import { sortWorkflows } from "../modules/catalog/domain/ordering";
-import type { Workflow } from "../modules/catalog/domain/models";
+import type { Automation, Workflow } from "../modules/catalog/domain/models";
 import { useCatalog } from "../modules/catalog/hooks/useCatalog";
 import { useEditors } from "../modules/catalog/hooks/useEditors";
 import { useExecutions } from "../modules/execution/hooks/useExecutions";
@@ -46,7 +46,7 @@ function App() {
   const { theme, toggleTheme } = useTheme();
   const executions = runs.executions.filter((item) => item.workspaceId === workspace.activeId);
   const activeCount = executions.filter(isActive).length;
-  const activeWorkflowIds = new Set(runs.executions.filter(isActive).map((execution) => execution.workflowId));
+  const activeWorkflowIds = new Set(runs.executions.filter(isActive).flatMap((execution) => execution.workflowId === null ? [] : [execution.workflowId]));
   const activeAutomationIds = new Set(runs.executions.filter(isActive).flatMap((execution) => Object.values(execution.activeSteps)));
   const sortedWorkflows = sortWorkflows(workflows, activeWorkflowIds);
   useLayoutEffect(() => { contentRef.current?.scrollTo(0, 0); }, [showWorkspaces, workspace.activeId]);
@@ -56,6 +56,13 @@ function App() {
     const execution = runs.run(workflow);
     requestAnimationFrame(() => {
       if (!currentView.current.showWorkspaces && currentView.current.activeId === workflow.workspace_id) showOutput();
+    });
+    await execution;
+  }
+  async function runAutomation(automation: Automation) {
+    const execution = runs.runAutomation(automation);
+    requestAnimationFrame(() => {
+      if (!currentView.current.showWorkspaces && currentView.current.activeId === automation.workspace_id) showOutput();
     });
     await execution;
   }
@@ -90,7 +97,7 @@ function App() {
           <Hero workspace={workspace.active} openWorkflow={editors.openWorkflow} editWorkspace={() => workspace.open(workspace.active)} />
           <Overview workflowCount={workflows.length} automationCount={automations.length} activeCount={activeCount} />
           <WorkflowSection automations={automations} workflows={workflows} sortedWorkflows={sortedWorkflows} executions={executions} portConflicts={ports.portConflicts} portError={ports.portError} stoppingPort={ports.stoppingPort} openWorkflow={editors.openWorkflow} openAction={editors.openAction} remove={remove} stopPort={ports.stopPort} refreshPorts={ports.refreshPorts} setStopId={runs.setStopId} run={runWorkflow} startWithPortCleanup={ports.startWithPortCleanup} showOutput={showOutput} confirm={confirmation.confirm} />
-          <AutomationSection automations={automations} sortedWorkflows={sortedWorkflows} activeAutomationIds={activeAutomationIds} executions={executions} logStore={runs.logStore} copyLog={runs.copyLog} clearOutput={runs.clearOutput} sectionRef={outputRef} openAction={editors.openAction} remove={remove} />
+          <AutomationSection automations={automations} sortedWorkflows={sortedWorkflows} activeAutomationIds={activeAutomationIds} executions={executions} logStore={runs.logStore} copyLog={runs.copyLog} clearOutput={runs.clearOutput} closeOutput={runs.closeOutput} sectionRef={outputRef} openAction={editors.openAction} remove={remove} portConflicts={ports.portConflicts} stoppingPort={ports.stoppingPort} setStopId={runs.setStopId} runAutomation={runAutomation} startWithPortCleanup={ports.startWithPortCleanup} confirm={confirmation.confirm} />
           </>}
         </div>
         <footer className="app-footer"><span>{t("app.footer")}</span><span>IGNITION</span></footer>

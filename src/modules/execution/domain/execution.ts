@@ -7,7 +7,8 @@ export type RunEvent = { run_id: string } & (
 
 export type Execution = {
   id: string;
-  workflowId: number;
+  workflowId: number | null;
+  automationId: number | null;
   workspaceId: number;
   name: string;
   status: "starting" | "running" | "background" | "stopping" | "finished" | "failed" | "stopped";
@@ -16,6 +17,11 @@ export type Execution = {
 
 export function isActive(execution: Execution) {
   return ["starting", "running", "background", "stopping"].includes(execution.status);
+}
+
+export function canCloseOutput(execution: Execution, automationId: number) {
+  if (execution.status === "starting") return false;
+  return !Object.values(execution.activeSteps).includes(automationId);
 }
 
 export function applyRunEvent(execution: Execution, event: RunEvent): Execution {

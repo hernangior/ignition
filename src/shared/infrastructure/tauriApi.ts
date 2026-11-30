@@ -29,10 +29,11 @@ export const tauriApi = {
   deleteAutomation: (id: number) => invokeLocalized<void>("delete_automation", { id }),
   deleteWorkflow: (id: number) => invokeLocalized<void>("delete_workflow", { id }),
   runWorkflow: (id: number, runId: string) => invokeLocalized<number>("run_workflow", { id, runId }),
+  runAutomation: (id: number, runId: string) => invokeLocalized<void>("run_automation", { id, runId }),
   stopWorkflow: (runId: string) => invokeLocalized<void>("stop_workflow", { runId }),
   checkPorts: (ports: number[]) => invokeLocalized<PortConflict[]>("check_ports", { ports }),
-  stopPortProcess: (workflowId: number, conflict: PortConflict) =>
-    invokeLocalized<void>("stop_port_process", { workflowId, port: conflict.port, pid: conflict.pid, started: conflict.started }),
+  stopPortProcess: (owner: { workflowId?: number; automationId?: number }, conflict: PortConflict) =>
+    invokeLocalized<void>("stop_port_process", { workflowId: owner.workflowId ?? null, automationId: owner.automationId ?? null, port: conflict.port, pid: conflict.pid, started: conflict.started }),
   copyOutput: (text: string) => invokeLocalized<void>("copy_output", { text }),
   listenOutput: (callback: (event: RunEvent) => void) =>
     listen<RunEvent>("automation-output", ({ payload }) => callback(payload)),

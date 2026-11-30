@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Square } from "lucide-react";
-import type { Automation, Workflow } from "../../catalog/domain/models";
+import type { Automation } from "../../catalog/domain/models";
 import { preparePortCleanup, type PortConflict } from "../domain/portCleanup";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
 import type { Confirmation } from "../../../shared/components/ConfirmDialog";
@@ -35,7 +35,7 @@ export function usePorts(automations: Automation[], setError: (message: string) 
     return () => { disposed = true; window.clearInterval(timer); };
   }, [portKey, portRefresh]);
 
-  async function startWithPortCleanup(workflow: Workflow, workflowPorts: number[], run: (workflow: Workflow) => Promise<void>) {
+  async function startWithPortCleanup(owner: { workflowId?: number; automationId?: number }, workflowPorts: number[], run: () => Promise<void>) {
     setStoppingPort(true);
     setError("");
     try {
@@ -45,13 +45,13 @@ export function usePorts(automations: Automation[], setError: (message: string) 
           setPortConflicts((previous) => [...(previous ?? []).filter((item) => !workflowPorts.includes(item.port)), ...current]);
           return current;
         },
-        (item) => tauriApi.stopPortProcess(workflow.id, item),
+        (item) => tauriApi.stopPortProcess(owner, item),
         (current) => {
           const description = current.map((item) => `${item.addresses.join(", ")}:${item.port} — ${item.name} (PID ${item.pid})`).join("\n");
           return confirm({ eyebrow: translate("app.port"), title: translate("ports.stopAndStartTitle"), description: translate("ports.stopAndStartDescription", { description }), confirmLabel: translate("ports.stopAndStartLabel"), icon: Square, danger: true });
         },
       );
-      if (ready) await run(workflow);
+      if (ready) await run();
     } catch (reason) {
       setError(`${translate("error.prepareExecution")} ${String(reason)}`);
     } finally {
@@ -60,13 +60,13 @@ export function usePorts(automations: Automation[], setError: (message: string) 
     }
   }
 
-  async function stopPort(workflow: Workflow, conflict: PortConflict) {
+  async function stopPort(owner: { workflowId?: number; automationId?: number }, conflict: PortConflict) {
     if (!conflict.started) return;
     if (!await confirm({ eyebrow: translate("app.port"), title: translate("ports.stopProcessTitle"), description: translate("ports.stopProcessDescription", { port: conflict.port, addresses: conflict.addresses.join(", "), name: conflict.name, pid: conflict.pid }), confirmLabel: translate("ports.stopProcessLabel"), icon: Square, danger: true })) return;
     setStoppingPort(true);
     setError("");
     try {
-      await tauriApi.stopPortProcess(workflow.id, conflict);
+      await tauriApi.stopPortProcess(owner, conflict);
     } catch (reason) {
       setError(`${translate("error.stopProcess")} ${String(reason)}`);
     } finally {

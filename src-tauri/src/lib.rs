@@ -25,9 +25,15 @@ struct AppState {
     running: Mutex<Running>,
 }
 
+struct ActiveRun {
+    workflow_id: Option<i64>,
+    automation_ids: Vec<i64>,
+    group: Arc<Mutex<ProcessGroup>>,
+}
+
 #[derive(Default)]
 struct Running {
-    runs: HashMap<String, (i64, Arc<Mutex<ProcessGroup>>)>,
+    runs: HashMap<String, ActiveRun>,
     reserved_ports: HashMap<String, Vec<u16>>,
 }
 
@@ -35,7 +41,8 @@ impl Running {
     fn start(
         &mut self,
         run_id: &str,
-        workflow_id: i64,
+        workflow_id: Option<i64>,
+        automation_ids: &[i64],
     ) -> Result<Arc<Mutex<ProcessGroup>>, String> {
         if run_id.is_empty()
             || run_id.len() > 64
@@ -46,15 +53,30 @@ impl Running {
         {
             return Err("Identificador de execução inválido ou já em uso.".into());
         }
-        if self.contains_workflow(workflow_id) {
-            return Err("Este botão já está em execução.".into());
+        if let Some(id) = workflow_id {
+            if self.contains_workflow(id) {
+                return Err("Este botão já está em execução.".into());
+            }
+        }
+        if automation_ids.iter().any(|id| self.contains_automation(*id)) {
+            return Err(if workflow_id.is_some() {
+                "Uma automação deste botão já está em execução.".into()
+            } else {
+                "Esta automação já está em execução.".into()
+            });
         }
         let group =
             Arc::new(Mutex::new(ProcessGroup::new(run_id).map_err(|e| {
                 format!("Não foi possível criar o grupo de processos: {e}")
             })?));
-        self.runs
-            .insert(run_id.into(), (workflow_id, group.clone()));
+        self.runs.insert(
+            run_id.into(),
+            ActiveRun {
+                workflow_id,
+                automation_ids: automation_ids.to_vec(),
+                group: group.clone(),
+            },
+        );
         Ok(group)
     }
 
@@ -64,7 +86,15 @@ impl Running {
     }
 
     fn contains_workflow(&self, workflow_id: i64) -> bool {
-        self.runs.values().any(|(id, _)| *id == workflow_id)
+        self.runs
+            .values()
+            .any(|run| run.workflow_id == Some(workflow_id))
+    }
+
+    fn contains_automation(&self, automation_id: i64) -> bool {
+        self.runs
+            .values()
+            .any(|run| run.automation_ids.contains(&automation_id))
     }
 }
 
@@ -143,6 +173,11 @@ fn save_automation(state: State<'_, AppState>, input: AutomationInput) -> Result
 
 #[tauri::command]
 fn delete_automation(state: State<'_, AppState>, id: i64) -> Result<(), String> {
+    let running = state.running.lock().map_err(|e| e.to_string())?;
+    if running.contains_automation(id) {
+        return Err("Esta automação está em execução.".into());
+    }
+    drop(running);
     let db = state.db.lock().map_err(|e| e.to_string())?;
     let uses: i64 = db
         .query_row(
@@ -460,72 +495,37 @@ where
     Ok(())
 }
 
-fn start_counted_run(
-    running: &mut Running,
-    db: &Connection,
-    run_id: &str,
-    workflow_id: i64,
-) -> Result<(Arc<Mutex<ProcessGroup>>, i64), String> {
-    let group = running.start(run_id, workflow_id)?;
-    let count = db
-        .query_row(
-            "UPDATE workflows SET run_count = run_count + 1 WHERE id = ?1 RETURNING run_count",
-            [workflow_id],
-            |row| row.get(0),
-        )
-        .map_err(|error| format!("Não foi possível registrar a execução: {error}"));
-    match count {
-        Ok(count) => Ok((group, count)),
-        Err(error) => {
-            running.finish(run_id);
-            Err(error)
-        }
+fn ensure_ports_available(running: &Running, ports: &[u16]) -> Result<(), String> {
+    if let Some(port) = ports.iter().find(|port| {
+        running
+            .reserved_ports
+            .values()
+            .any(|reserved| reserved.contains(port))
+    }) {
+        return Err(format!(
+            "A porta {port} está reservada por outra execução do Ignition."
+        ));
     }
+    let occupied = ports::conflicts(ports)?;
+    if !occupied.is_empty() {
+        let details = occupied
+            .iter()
+            .map(|item| format!("{} ({}; PID {})", item.port, item.name, item.pid))
+            .collect::<Vec<_>>()
+            .join(", ");
+        return Err(format!(
+            "Porta TCP em uso: {details}. Encerre o processo antes de executar."
+        ));
+    }
+    Ok(())
 }
 
-#[tauri::command]
-async fn run_workflow(
+fn spawn_sequence(
     app: tauri::AppHandle,
-    state: State<'_, AppState>,
-    id: i64,
     run_id: String,
-) -> Result<i64, String> {
-    let mut running = state.running.lock().map_err(|e| e.to_string())?;
-    let db = state.db.lock().map_err(|e| e.to_string())?;
-    let workflows = list_workflows_from_db(&db)?;
-    let workflow = workflows
-        .into_iter()
-        .find(|workflow| workflow.id == id)
-        .ok_or("Botão não encontrado.")?;
-    if workflow.steps.is_empty() {
-        return Err("O botão não possui automações.".into());
-    }
-    let actions = list_from_db(&db)?;
-    let steps = workflow
-        .steps
-        .into_iter()
-        .map(|step| {
-            let action = actions
-                .iter()
-                .find(|action| action.id == step.automation_id)
-                .cloned()
-                .ok_or("Automação vinculada não encontrada.")?;
-            Ok((action, step.mode))
-        })
-        .collect::<Result<Vec<_>, String>>()?;
-    let ports: Vec<u16> = steps.iter().flat_map(|(action, _)| action.ports.iter().copied()).collect();
-    if let Some(port) = ports.iter().find(|port| running.reserved_ports.values().any(|reserved| reserved.contains(port))) {
-        return Err(format!("A porta {port} está reservada por outra execução do Ignition."));
-    }
-    let occupied = ports::conflicts(&ports)?;
-    if !occupied.is_empty() {
-        let details = occupied.iter().map(|item| format!("{} ({}; PID {})", item.port, item.name, item.pid)).collect::<Vec<_>>().join(", ");
-        return Err(format!("Porta TCP em uso: {details}. Encerre o processo antes de executar."));
-    }
-    let (group, run_count) = start_counted_run(&mut running, &db, &run_id, id)?;
-    running.reserved_ports.insert(run_id.clone(), ports);
-    drop(db);
-    drop(running);
+    steps: Vec<(Automation, String)>,
+    group: Arc<Mutex<ProcessGroup>>,
+) {
     thread::spawn(move || {
         let mut monitors = Vec::new();
         let mut failed_step = None;
@@ -607,16 +607,105 @@ async fn run_workflow(
         }
         emit(&app, &run_id, final_result.0, final_result.1);
     });
+}
+
+fn start_counted_run(
+    running: &mut Running,
+    db: &Connection,
+    run_id: &str,
+    workflow_id: i64,
+    automation_ids: &[i64],
+) -> Result<(Arc<Mutex<ProcessGroup>>, i64), String> {
+    let group = running.start(run_id, Some(workflow_id), automation_ids)?;
+    let count = db
+        .query_row(
+            "UPDATE workflows SET run_count = run_count + 1 WHERE id = ?1 RETURNING run_count",
+            [workflow_id],
+            |row| row.get(0),
+        )
+        .map_err(|error| format!("Não foi possível registrar a execução: {error}"));
+    match count {
+        Ok(count) => Ok((group, count)),
+        Err(error) => {
+            running.finish(run_id);
+            Err(error)
+        }
+    }
+}
+
+#[tauri::command]
+async fn run_workflow(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    id: i64,
+    run_id: String,
+) -> Result<i64, String> {
+    let mut running = state.running.lock().map_err(|e| e.to_string())?;
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    let workflows = list_workflows_from_db(&db)?;
+    let workflow = workflows
+        .into_iter()
+        .find(|workflow| workflow.id == id)
+        .ok_or("Botão não encontrado.")?;
+    if workflow.steps.is_empty() {
+        return Err("O botão não possui automações.".into());
+    }
+    let actions = list_from_db(&db)?;
+    let steps = workflow
+        .steps
+        .into_iter()
+        .map(|step| {
+            let action = actions
+                .iter()
+                .find(|action| action.id == step.automation_id)
+                .cloned()
+                .ok_or("Automação vinculada não encontrada.")?;
+            Ok((action, step.mode))
+        })
+        .collect::<Result<Vec<_>, String>>()?;
+    let ports: Vec<u16> = steps.iter().flat_map(|(action, _)| action.ports.iter().copied()).collect();
+    ensure_ports_available(&running, &ports)?;
+    let automation_ids: Vec<i64> = steps.iter().map(|(action, _)| action.id).collect();
+    let (group, run_count) = start_counted_run(&mut running, &db, &run_id, id, &automation_ids)?;
+    running.reserved_ports.insert(run_id.clone(), ports);
+    drop(db);
+    drop(running);
+    spawn_sequence(app, run_id, steps, group);
     Ok(run_count)
+}
+
+#[tauri::command]
+async fn run_automation(
+    app: tauri::AppHandle,
+    state: State<'_, AppState>,
+    id: i64,
+    run_id: String,
+) -> Result<(), String> {
+    let mut running = state.running.lock().map_err(|e| e.to_string())?;
+    let db = state.db.lock().map_err(|e| e.to_string())?;
+    let automation = list_from_db(&db)?
+        .into_iter()
+        .find(|item| item.id == id)
+        .ok_or("Automação não encontrada.")?;
+    ensure_ports_available(&running, &automation.ports)?;
+    let group = running.start(&run_id, None, &[automation.id])?;
+    running
+        .reserved_ports
+        .insert(run_id.clone(), automation.ports.clone());
+    drop(db);
+    drop(running);
+    spawn_sequence(app, run_id, vec![(automation, "wait".into())], group);
+    Ok(())
 }
 
 #[tauri::command]
 fn stop_workflow(state: State<'_, AppState>, run_id: String) -> Result<(), String> {
     let running = state.running.lock().map_err(|e| e.to_string())?;
-    let (_, group) = running
+    let group = &running
         .runs
         .get(&run_id)
-        .ok_or("Execução não encontrada ou já finalizada.")?;
+        .ok_or("Execução não encontrada ou já finalizada.")?
+        .group;
     let result = group
         .lock()
         .map_err(|e| e.to_string())?
@@ -634,13 +723,22 @@ async fn check_ports(ports: Vec<u16>) -> Result<Vec<ports::PortConflict>, String
 }
 
 #[tauri::command]
-async fn stop_port_process(state: State<'_, AppState>, workflow_id: i64, port: u16, pid: u32, started: String) -> Result<(), String> {
+async fn stop_port_process(state: State<'_, AppState>, workflow_id: Option<i64>, automation_id: Option<i64>, port: u16, pid: u32, started: String) -> Result<(), String> {
     let db = state.db.lock().map_err(|e| e.to_string())?;
-    let workflow = list_workflows_from_db(&db)?.into_iter().find(|item| item.id == workflow_id)
-        .ok_or("Botão não encontrado.")?;
-    let actions = list_from_db(&db)?;
-    if !workflow.steps.iter().any(|step| actions.iter().any(|action| action.id == step.automation_id && action.ports.contains(&port))) {
-        return Err("A porta não está configurada neste botão.".into());
+    if let Some(automation_id) = automation_id {
+        let automation = list_from_db(&db)?.into_iter().find(|item| item.id == automation_id)
+            .ok_or("Automação não encontrada.")?;
+        if !automation.ports.contains(&port) {
+            return Err("A porta não está configurada nesta automação.".into());
+        }
+    } else {
+        let workflow_id = workflow_id.ok_or("Botão não encontrado.")?;
+        let workflow = list_workflows_from_db(&db)?.into_iter().find(|item| item.id == workflow_id)
+            .ok_or("Botão não encontrado.")?;
+        let actions = list_from_db(&db)?;
+        if !workflow.steps.iter().any(|step| actions.iter().any(|action| action.id == step.automation_id && action.ports.contains(&port))) {
+            return Err("A porta não está configurada neste botão.".into());
+        }
     }
     drop(db);
     ports::terminate(port, pid, &started)
@@ -673,6 +771,7 @@ pub fn run() {
             save_workflow,
             delete_workflow,
             run_workflow,
+            run_automation,
             stop_workflow,
             check_ports,
             stop_port_process,
@@ -838,17 +937,17 @@ mod tests {
         assert_eq!(list_from_db(&db).unwrap()[0].run_count, 2);
         let mut running = Running::default();
         assert_eq!(
-            start_counted_run(&mut running, &db, "first", 3).unwrap().1,
+            start_counted_run(&mut running, &db, "first", 3, &[7]).unwrap().1,
             1
         );
-        assert!(start_counted_run(&mut running, &db, "second", 3).is_err());
+        assert!(start_counted_run(&mut running, &db, "second", 3, &[7]).is_err());
         running.finish("first");
         assert_eq!(
-            start_counted_run(&mut running, &db, "second", 3).unwrap().1,
+            start_counted_run(&mut running, &db, "second", 3, &[7]).unwrap().1,
             2
         );
         assert_eq!(list_workflows_from_db(&db).unwrap()[0].run_count, 2);
-        assert!(start_counted_run(&mut running, &db, "missing", 999).is_err());
+        assert!(start_counted_run(&mut running, &db, "missing", 999, &[]).is_err());
         assert!(!running.runs.contains_key("missing"));
     }
 
@@ -913,20 +1012,31 @@ mod tests {
     #[test]
     fn tracks_parallel_runs_independently() {
         let mut running = Running::default();
-        running.start("first", 1).unwrap();
-        running.start("second", 2).unwrap();
-        assert!(running.start("third", 1).is_err());
-        assert!(running.start("first", 2).is_err());
-        assert!(running.start("", 3).is_err());
+        running.start("first", Some(1), &[]).unwrap();
+        running.start("second", Some(2), &[]).unwrap();
+        assert!(running.start("third", Some(1), &[]).is_err());
+        assert!(running.start("first", Some(2), &[]).is_err());
+        assert!(running.start("", Some(3), &[]).is_err());
         running.finish("first");
         assert!(!running.contains_workflow(1));
         assert!(running.contains_workflow(2));
-        running.start("third", 1).unwrap();
+        running.start("third", Some(1), &[]).unwrap();
         assert!(running.contains_workflow(1));
         running.finish("third");
         assert!(running.contains_workflow(2));
         running.finish("second");
         assert!(!running.contains_workflow(2));
+    }
+
+    #[test]
+    fn direct_automation_run_blocks_only_that_automation() {
+        let mut running = Running::default();
+        running.start("solo", None, &[7]).unwrap();
+        assert!(running.start("button", Some(2), &[7]).is_err());
+        assert!(running.start("other", None, &[8]).is_ok());
+        assert!(!running.contains_workflow(2));
+        running.finish("solo");
+        assert!(running.start("button", Some(2), &[7]).is_ok());
     }
 
     #[cfg(windows)]

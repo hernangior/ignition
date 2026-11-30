@@ -34,7 +34,7 @@ Se o nome ou o comando ficarem em branco, o campo obrigatório impede o envio. D
 
 ## Como a lista se organiza
 
-Cada linha mostra ícone, nome, o comando, a pasta e os botões que a usam. O lápis edita. A lixeira pede confirmação.
+Cada linha mostra ícone, nome, o comando, a pasta e os botões que a usam. **Executar** roda só aquela automação, com a mesma verificação de portas de um botão. **Parar** encerra essa execução. Se a automação já estiver em execução dentro de um botão, **Executar** fica indisponível. O lápis edita. A lixeira pede confirmação.
 
 As linhas se agrupam pelo botão. O grupo de um botão em execução sobe e ganha a marca **Em execução**. Dentro do grupo, as automações ativas vêm primeiro. Uma automação usada em dois botões aparece nos dois grupos. As que não estão em botão nenhum ficam em **Sem botão vinculado**.
 

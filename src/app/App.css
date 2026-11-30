@@ -60,7 +60,8 @@ svg { flex-shrink: 0; }
 .workspace-select .nav-text { overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
 .workspace-icon { display: grid; place-items: center; flex-shrink: 0; width: 24px; height: 24px; overflow: hidden; border-radius: 6px; color: var(--brandtx); }
 .workspace-icon svg { width: 20px; height: 20px; }
-.workspace-icon img, .workspace-hero-icon img, .automation-icon img { width: 100%; height: 100%; object-fit: cover; }
+.workspace-icon img { width: 100%; height: 100%; object-fit: cover; }
+.workspace-hero-icon img, .automation-icon img, .workflow-icon img { width: 100%; height: 100%; border: 0; object-fit: contain; }
 .workspace-title { display: flex; align-items: center; gap: 12px; }
 .workspace-title h1 { min-width: 0; overflow-wrap: anywhere; }
 .workspace-title .icon-button { flex-shrink: 0; }
@@ -79,7 +80,7 @@ svg { flex-shrink: 0; }
 .workspace-menu-option.selected { border-color: color-mix(in srgb, var(--brand) 35%, transparent); background: color-mix(in srgb, var(--brand) 14%, var(--panel)); }
 .workspace-menu-option > svg { margin-left: auto; color: var(--brandtx); }
 .workspace-menu-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.workspace-hero-icon, .automation-icon { overflow: hidden; }
+.workspace-hero-icon, .automation-icon { overflow: visible; border: 0; background: transparent; border-radius: 0; }
 .automation-icon svg { width: 20px; height: 20px; }
 .sidebar-bottom { margin-top: auto; padding-top: 14px; border-top: 1px solid var(--line); }
 .app-info { position: relative; margin-bottom: 14px; }
@@ -120,7 +121,8 @@ svg { flex-shrink: 0; }
 .hero-row { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; }
 .hero-intro, .heading-content { display: flex; align-items: center; gap: 14px; min-width: 0; }
 .heading-icon { display: grid; place-items: center; flex-shrink: 0; width: 52px; height: 52px; border: 1px solid color-mix(in srgb, var(--brand) 28%, transparent); border-radius: 15px; background: color-mix(in srgb, var(--brand) 14%, var(--panel2)); color: var(--brandtx); }
-.hero-icon { width: 62px; height: 62px; border-radius: 18px; }
+.hero-icon { width: 62px; height: 62px; }
+.workspace-hero-icon { border: 0; background: transparent; border-radius: 0; }
 .hero h1 { margin: 12px 0 0; font-size: clamp(30px, 4.2vw, 46px); font-weight: 800; letter-spacing: -.035em; line-height: 1.05; }
 .hero h1 em { color: var(--brandtx); font-style: normal; }
 .hero p { margin: 10px 0 0; color: var(--muted); font-size: 14.5px; line-height: 1.6; }
@@ -187,9 +189,10 @@ svg { flex-shrink: 0; }
 .card-top, .card-footer { justify-content: space-between; gap: 10px; }
 .card-top { display: grid; grid-template-columns: var(--workflow-icon-size) minmax(0, 1fr) auto; gap: var(--workflow-gap); min-width: 0; height: var(--workflow-header-height); }
 .card-actions { gap: 6px; flex-shrink: 0; }
-.workflow-icon, .chosen-image { display: grid; place-items: center; overflow: hidden; color: var(--brandtx); background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 22%, var(--panel2)), var(--panel2)); }
-.workflow-icon { display: grid; place-items: center; width: var(--workflow-icon-size); height: var(--workflow-icon-size); border-radius: 17px; font-size: 28px; flex-shrink: 0; }
-.workflow-icon img, .chosen-image img { width: 100%; height: 100%; object-fit: cover; }
+.workflow-icon, .chosen-image { display: grid; place-items: center; color: var(--brandtx); }
+.chosen-image { overflow: hidden; background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 22%, var(--panel2)), var(--panel2)); }
+.workflow-icon { display: grid; place-items: center; width: var(--workflow-icon-size); height: var(--workflow-icon-size); border: 0; border-radius: 0; background: transparent; font-size: 28px; flex-shrink: 0; overflow: visible; }
+.chosen-image img { width: 100%; height: 100%; object-fit: cover; }
 .workflow-icon svg { width: 30px; height: 30px; }
 .workflow-icon span { max-width: 100%; overflow: hidden; font-size: 28px; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
 .card-actions button, .icon-button, .alert button { display: grid; place-items: center; width: 34px; height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 10px; background: var(--panel); color: var(--muted); }
@@ -252,6 +255,8 @@ svg { flex-shrink: 0; }
 .automation-row:hover, .automation-row.is-running { background: color-mix(in srgb, var(--brand) 4%, var(--panel)); }
 .automation-row.is-running { box-shadow: inset 3px 0 var(--brandtx); }
 .card-icon { width: 44px; height: 44px; border-radius: 13px; }
+.automation-icon { border: 0; background: transparent; border-radius: 0; overflow: visible; }
+.automation-controls { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
 .automation-info { flex: 1; min-width: 0; }
 .automation-title { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .automation-title strong { font-size: 15px; font-weight: 800; overflow-wrap: anywhere; }

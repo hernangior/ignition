@@ -17,11 +17,11 @@ type Props = {
   openWorkflow: (workflow?: Workflow) => void;
   openAction: (automation?: Automation) => void;
   remove: (kind: "automation" | "workflow", item: Automation | Workflow) => Promise<void>;
-  stopPort: (workflow: Workflow, conflict: PortConflict) => Promise<void>;
+  stopPort: (owner: { workflowId?: number; automationId?: number }, conflict: PortConflict) => Promise<void>;
   refreshPorts: () => void;
   setStopId: (id: string | null) => void;
   run: (workflow: Workflow) => Promise<void>;
-  startWithPortCleanup: (workflow: Workflow, ports: number[], run: (workflow: Workflow) => Promise<void>) => Promise<void>;
+  startWithPortCleanup: (owner: { workflowId?: number; automationId?: number }, ports: number[], run: () => Promise<void>) => Promise<void>;
   showOutput: () => void;
   confirm: (details: Confirmation) => Promise<boolean>;
 };
@@ -160,7 +160,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                                       ? t("button.inaccessible")
                                       : t("button.stopPort")
                                   }
-                                  onClick={() => void stopPort(workflow, conflict)}
+                                  onClick={() => void stopPort({ workflowId: workflow.id }, conflict)}
                                 >
                                   <Square size={13} /> {t("button.stopProcess")}
                                 </button>
@@ -227,7 +227,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                       }
                       onClick={async () => {
                         if (workflowPorts.length && conflicts.length)
-                          void startWithPortCleanup(workflow, workflowPorts, run);
+                          void startWithPortCleanup({ workflowId: workflow.id }, workflowPorts, () => run(workflow));
                         else if (
                           workflowPorts.length ||
                           await confirm({ eyebrow: t("app.port"), title: t("button.noPortsConfirmTitle"), description: t("button.noPortsConfirmDescription"), confirmLabel: t("button.execute"), icon: Play })

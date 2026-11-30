@@ -62,3 +62,22 @@ test("clears only the selected automation and keeps collecting output while acti
   assert.equal(store.hasAutomationOutputs("missing"), false);
   unsubscribe();
 });
+
+test("dismissing an output removes only that automation block and keeps the other runs", () => {
+  const store = new LogStore();
+  store.append("one", { kind: "stdout", message: "first", automationId: 7 });
+  store.append("one", { kind: "stdout", message: "other", automationId: 8 });
+  store.append("two", { kind: "stdout", message: "second", automationId: 7 });
+  let changes = 0;
+  const unsubscribe = store.subscribeAutomation(7, () => changes++);
+  store.dismissAutomation("one", 7);
+  assert.deepEqual(store.get("one").map((line) => line.message), ["other"]);
+  assert.deepEqual(store.getAutomationRuns(7), ["two"]);
+  assert.deepEqual(store.getAutomationRuns(8), ["one"]);
+  assert.equal(store.hasAutomationOutputs("one"), true);
+  assert.equal(changes, 1);
+  store.dismissAutomation("one", 8);
+  assert.equal(store.hasAutomationOutputs("one"), false);
+  assert.deepEqual(store.getAutomationRuns(8), []);
+  unsubscribe();
+});

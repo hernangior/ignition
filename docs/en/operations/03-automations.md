@@ -2,7 +2,7 @@
 
 **English** | [Português (Brasil)](../../pt-BR/operations/03-automations.md)
 
-An automation is one reusable PowerShell command. Register its name, icon, working directory, and optional TCP ports.
+An automation is one reusable PowerShell command. Register its name, icon, working directory, and optional TCP ports. **Run** on a library row starts that automation alone, with the same port check used by an action button. **Stop** ends that run. **Run** stays unavailable while the automation is already running inside a button.
 
 | Light theme | Dark theme |
 |---|---|

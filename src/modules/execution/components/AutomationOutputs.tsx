@@ -1,7 +1,7 @@
 import { useCallback, useSyncExternalStore } from "react";
-import { Copy, Eraser, Terminal } from "lucide-react";
+import { Copy, Eraser, Terminal, X } from "lucide-react";
 import type { Automation } from "../../catalog/domain/models";
-import type { Execution } from "../domain/execution";
+import { canCloseOutput, type Execution } from "../domain/execution";
 import type { LogStore } from "../domain/logStore";
 import { RunLog } from "./RunLog";
 import { useTranslation } from "../../../shared/i18n";
@@ -12,9 +12,10 @@ type Props = {
   store: LogStore;
   copyLog: (execution: Execution, automationId: number) => Promise<void>;
   clearOutput: (execution: Execution, automationId: number) => void;
+  closeOutput: (execution: Execution, automationId: number) => void;
 };
 
-export function AutomationOutputs({ automation, executions, store, copyLog, clearOutput }: Props) {
+export function AutomationOutputs({ automation, executions, store, copyLog, clearOutput, closeOutput }: Props) {
   const t = useTranslation();
   const subscribe = useCallback((listener: () => void) => store.subscribeAutomation(automation.id, listener), [automation.id, store]);
   const getSnapshot = useCallback(() => store.getAutomationRuns(automation.id), [automation.id, store]);
@@ -30,6 +31,7 @@ export function AutomationOutputs({ automation, executions, store, copyLog, clea
         <div className="automation-output-actions">
           <button type="button" className="icon-button" aria-label={`${t("execution.copy")} ${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} title={t("execution.copy")} onClick={() => void copyLog(execution, automation.id)}><Copy size={15} aria-hidden="true" /></button>
           <button type="button" className="icon-button" aria-label={`${t("execution.clear")} ${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} title={t("execution.clear")} onClick={() => clearOutput(execution, automation.id)}><Eraser size={15} aria-hidden="true" /></button>
+          <button type="button" className="icon-button" aria-label={`${canCloseOutput(execution, automation.id) ? t("execution.close") : t("execution.closeRunning")} ${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} title={canCloseOutput(execution, automation.id) ? t("execution.close") : t("execution.closeRunning")} disabled={!canCloseOutput(execution, automation.id)} onClick={() => closeOutput(execution, automation.id)}><X size={15} aria-hidden="true" /></button>
         </div>
       </div>
       <RunLog id={execution.id} name={`${automation.name} — ${execution.name} #${execution.id.slice(0, 8)}`} active={Object.values(execution.activeSteps).includes(automation.id)} store={store} automationId={automation.id} />

@@ -35,6 +35,7 @@ Em cada bloco de saída:
 
 - **Copiar** manda o texto para a área de transferência e abre o resultado.
 - **Limpar** some com as linhas daquela automação naquela execução. As outras permanecem. Linhas novas continuam entrando se o processo ainda estiver vivo.
+- **Fechar saída** remove o bloco daquela execução depois que o processo terminou. Enquanto o processo está em execução, o botão fica indisponível.
 
 | Saída copiada no tema claro | Saída copiada no tema escuro |
 |---|---|

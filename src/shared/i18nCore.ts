@@ -34,6 +34,8 @@ export function translateBackendError(message: string) {
       [/Não foi possível criar o grupo de processos/g, "Could not create the process group"],
       [/Identificador de execução inválido ou já em uso/g, "Invalid or already-used execution identifier"],
       [/Este botão já está em execução/g, "This button is already running"],
+      [/Uma automação deste botão já está em execução/g, "An automation in this button is already running"],
+      [/Esta automação já está em execução/g, "This automation is already running"],
       [/Informe um nome e um comando/g, "Enter a name and command"],
       [/O diretório de trabalho não existe ou não é uma pasta/g, "The working directory does not exist or is not a folder"],
       [/Automação não encontrada/g, "Automation not found"],
@@ -49,6 +51,7 @@ export function translateBackendError(message: string) {
       [/Não foi possível interromper a execução/g, "Could not stop the execution"],
       [/Porta TCP inválida/g, "Invalid TCP port"],
       [/A porta não está configurada neste botão/g, "The port is not configured for this button"],
+      [/A porta não está configurada nesta automação/g, "The port is not configured for this automation"],
     ];
     let result = message;
     for (const [pattern, replacement] of translations) result = result.replace(pattern, replacement);
