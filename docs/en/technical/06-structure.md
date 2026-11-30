@@ -2,6 +2,8 @@
 
 **English** | [Português (Brasil)](../../pt-BR/technical/06-structure.md)
 
+<img src="../../assets/readme/sections/en-US/structure.svg" alt="Project structure: interface, Rust backend, and Tauri resources" width="100%">
+
 - `src/app`: application composition and global styles
 - `src/modules`: feature modules
 - `src/shared`: shared components, hooks, infrastructure, and localization

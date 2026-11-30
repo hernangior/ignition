@@ -11,3 +11,5 @@ cargo test --manifest-path .\src-tauri\Cargo.toml
 ```
 
 Frontend domain tests use Node.js and do not use a DOM or Tauri. Rust tests use in-memory SQLite and test migrations repeatedly to verify data preservation.
+
+⚠️ Use an in-memory test database; do not point tests at the user's database.

@@ -27,7 +27,7 @@ Sem nenhuma automação, a seção mostra o aviso **Nenhuma automação cadastra
 3. Escolha o ícone.
 4. **Diretório de trabalho** é opcional. Se preencher, a pasta precisa existir. O comando roda a partir dela. Vazio usa o diretório padrão do processo.
 5. **Portas TCP** é opcional. Separe os números por vírgula, por exemplo `8787, 3000`. Essas portas passam a ser verificadas antes de executar um botão que use esta automação. O detalhe está em [Portas](06-ports.md).
-6. Leia o aviso do formulário: o comando roda de verdade, e a edição vale para todos os botões que usam esta automação.
+6. ⚠️ Leia o aviso do formulário: o comando roda de verdade, e a edição vale para todos os botões que usam esta automação.
 7. **Salvar automação** grava. **Cancelar**, **Fechar** ou Esc descartam.
 
 Se o nome ou o comando ficarem em branco, o campo obrigatório impede o envio. Diretório inexistente, porta inválida ou imagem grande demais aparecem em vermelho dentro do modal.

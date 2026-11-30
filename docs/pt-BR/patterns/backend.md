@@ -37,7 +37,7 @@ Comando cadastrado pelo usuário só inicia por `ProcessGroup::spawn`. O grupo u
 
 Modo `wait` segura a sequência até o sucesso. Modo `terminal` segue para a próxima etapa e continua capturando a saída. Falha no modo espera interrompe a sequência. Parar chama `ProcessGroup::stop` daquela execução apenas.
 
-Não há sandbox. O processo herda a conta que abriu o Ignition. Não eleve privilégio.
+⚠️ Não há sandbox. O processo herda a conta que abriu o Ignition. Não eleve privilégio.
 
 ## BE-04 · Porta
 

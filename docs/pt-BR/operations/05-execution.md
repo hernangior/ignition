@@ -48,7 +48,7 @@ Se a cópia falhar, o mesmo modal abre com o título **Erro ao copiar saída** e
 |---|---|
 | ![Parar execução no tema claro](../../assets/captures/light/15-stop-modal.png) | ![Parar execução no tema escuro](../../assets/captures/dark/15-stop-modal.png) |
 
-**Parar** abre **Parar execução?**. O texto avisa que os processos daquele botão serão encerrados à força e que dados não salvos podem se perder. **Parar execução** confirma. **Cancelar** deixa o fluxo seguir. Outros botões em execução não são afetados.
+⚠️ **Parar** abre **Parar execução?**. O texto avisa que os processos daquele botão serão encerrados à força e que dados não salvos podem se perder. **Parar execução** confirma. **Cancelar** deixa o fluxo seguir. Outros botões em execução não são afetados.
 
 Fechar o Ignition também encerra os processos que ainda estiverem no grupo gerenciado. Processo que o comando tenha solto para fora desse grupo pode continuar. A saída some da tela. O cadastro do botão permanece.
 

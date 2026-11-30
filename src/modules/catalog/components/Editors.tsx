@@ -68,7 +68,7 @@ export function WorkflowEditor({ workflowForm, setWorkflowForm, automations, bus
               </select></div>
             <div className="card-actions"><button type="button" aria-label={`${t("workflow.editStep")} ${index + 1}`} title={t("automation.edit")} disabled={!automation || busy} onClick={() => { if (automation) openAction(automation); }}><Pencil size={15} /></button><button type="button" aria-label={`${t("workflow.moveUp")} ${index + 1}`} disabled={index === 0} onClick={() => moveStep(index, -1)}><ArrowUp size={15} /></button><button type="button" aria-label={`${t("workflow.moveDown")} ${index + 1}`} disabled={index === workflowForm.steps.length - 1} onClick={() => moveStep(index, 1)}><ArrowDown size={15} /></button><button type="button" aria-label={`${t("workflow.removeStep")} ${index + 1}`} onClick={() => setWorkflowForm({ ...workflowForm, steps: workflowForm.steps.filter((_, i) => i !== index) })}><X size={15} /></button></div>
           </div>; })}</div>
-          <label>Adicionar automação<select value="" onChange={(event) => {
+          <label>{t("workflow.addAutomation")}<select value="" onChange={(event) => {
             const id = Number(event.target.value);
             if (id) setWorkflowForm({ ...workflowForm, steps: [...workflowForm.steps, { automation_id: id, mode: "wait" }] });
           }}><option value="">{automations.length ? t("workflow.selectAutomation") : t("workflow.registerFirst")}</option>{automations.map((item) => <option value={item.id} key={item.id}>{item.name}</option>)}</select></label>

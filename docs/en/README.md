@@ -4,7 +4,7 @@
 
 The documentation is organized for readers and contributors.
 
-The existing Portuguese manuals contain details not yet incorporated into the English documents. Their content and translation parity are under review.
+💡 The existing Portuguese manuals contain details not yet incorporated into the English documents. Their content and translation parity are under review.
 
 | Section | Audience | Content |
 |---|---|---|

@@ -38,7 +38,7 @@ npm run tauri dev
 
 `npm ci` vale na primeira vez e de novo quando `package-lock.json` mudar. `npm run tauri dev` compila o nativo e abre a janela maximizada. A primeira compilação Rust pode levar alguns minutos. Mantenha o terminal aberto. Feche a janela ou pressione `Ctrl+C` para encerrar.
 
-`npm run dev` sobe só o Vite. Cadastro, banco e automações dependem da janela Tauri. No navegador comum essas ações não funcionam.
+💡 `npm run dev` sobe só o Vite. Cadastro, banco e automações dependem da janela Tauri. No navegador comum essas ações não funcionam.
 
 Para conferir o ambiente, cadastre uma automação com o comando abaixo, coloque-a num botão e execute. A saída deve mostrar o texto.
 

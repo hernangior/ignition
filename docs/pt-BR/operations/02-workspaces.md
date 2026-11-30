@@ -40,6 +40,6 @@ Enquanto o salvamento acontece, os botões do modal ficam desabilitados.
 
 ## O que a troca não faz
 
-Mudar de workspace não interrompe uma execução que ficou no espaço anterior. Volte àquele espaço para ver a saída ou parar o fluxo. Cada espaço tem a própria biblioteca: um botão de um workspace não enxerga automação de outro.
+⚠️ Mudar de workspace não interrompe uma execução que ficou no espaço anterior. Volte àquele espaço para ver a saída ou parar o fluxo. Cada espaço tem a própria biblioteca: um botão de um workspace não enxerga automação de outro.
 
 [Índice do manual](README.md)

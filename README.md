@@ -3,7 +3,7 @@
 <a id="top"></a>
 
 <div align="center">
-  <img src="docs/assets/readme/banner.svg" alt="Ignition - local automation dashboard for Windows" width="100%">
+  <img src="docs/assets/readme/en-US/banner.svg" alt="Ignition - local automation dashboard for Windows" width="100%">
   <br><br>
   <img src="src-tauri/icons/icon.png" alt="Ignition icon: a flame over a blue start button" width="96">
   <h1>Ignition</h1>

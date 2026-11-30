@@ -35,7 +35,7 @@ O Ignition consulta quem está escutando ao abrir o painel, de tempos em tempos 
 
 ## Encerrar
 
-Os dois caminhos pedem confirmação, porque o processo pode ser de outro programa e encerrá-lo à força pode perder dados.
+⚠️ Os dois caminhos pedem confirmação, porque o processo pode ser de outro programa e encerrá-lo à força pode perder dados.
 
 | Encerrar e iniciar no tema claro | Encerrar e iniciar no tema escuro |
 |---|---|

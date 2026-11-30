@@ -43,6 +43,7 @@ export function translateBackendError(message: string) {
       [/Botão não encontrado/g, "Button not found"],
       [/O botão está em execução/g, "The button is running"],
       [/Esta automação está vinculada a um botão/g, "This automation is linked to a button"],
+      [/Remova-a dos botões antes de excluir\.?/g, "Remove it from the buttons before deleting."],
       [/Porta TCP em uso/g, "TCP port in use"],
       [/Execução não encontrada ou já finalizada/g, "Execution not found or already finished"],
       [/Não foi possível interromper a execução/g, "Could not stop the execution"],

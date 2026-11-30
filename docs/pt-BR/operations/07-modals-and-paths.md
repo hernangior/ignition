@@ -58,6 +58,6 @@ Diretório que não existe, porta fora de 1 a 65535, nome vazio demais para o li
 
 ## O que fechar o aplicativo faz
 
-Some a saída e o estado em execução da tela. Permanecem workspaces, automações, botões, ícones e contagens. O tema manual não permanece. Processos ainda presos ao grupo da execução são encerrados.
+⚠️ Some a saída e o estado em execução da tela. Permanecem workspaces, automações, botões, ícones e contagens. O tema manual não permanece. Processos ainda presos ao grupo da execução são encerrados.
 
 [Índice do manual](README.md)

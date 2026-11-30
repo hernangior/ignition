@@ -31,7 +31,7 @@ Há também o cartão tracejado **Novo botão de ação** no fim da grade.
 5. A seta para cima e a seta para baixo mudam a ordem. O lápis abre a automação daquela etapa sem perder o que ainda não foi salvo neste botão. O **X** tira a etapa da sequência e não apaga a automação.
 6. É obrigatório manter ao menos uma etapa. **Salvar botão** grava. **Cancelar** descarta o rascunho do botão. Uma automação salva a partir do lápis da etapa permanece salva mesmo se o botão for cancelado.
 
-A mesma automação pode entrar mais de uma vez. Automação de outro workspace não aparece na lista.
+💡 A mesma automação pode entrar mais de uma vez. Automação de outro workspace não aparece na lista.
 
 ## O cartão
 

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Overview — a local control center</title>
+  <rect width="1200" height="132" rx="20" fill="#edf8f5"/>
+  <circle cx="1080" cy="66" r="115" fill="#cfefe4"/>
+  <path d="M1080 22h23l-18 37h27l-49 53 12-43h-25z" fill="#178d78"/>
+  <text x="44" y="58" fill="#153b39" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">A local control center</text>
+  <text x="46" y="91" fill="#496d68" font-family="Segoe UI,Arial,sans-serif" font-size="17">Organize reusable commands into sequences and run them with one click.</text>
+</svg>

@@ -36,7 +36,7 @@ Na primeira abertura de um banco antigo, automações legadas viram botões de u
 
 <img src="../../assets/readme/sections/security.svg" alt="Aviso: os comandos executam com as permissões do usuário local" width="100%">
 
-Uma automação executa PowerShell de verdade. Cadastre só comandos compreendidos e confiáveis.
+⚠️ Uma automação executa PowerShell de verdade. Cadastre só comandos compreendidos e confiáveis.
 
 - Os processos herdam a conta que abriu o Ignition. O aplicativo não eleva privilégio e não isola o comando num sandbox.
 - Comando e parâmetros ficam em texto simples no banco local. Não coloque senha, token nem chave privada no comando.

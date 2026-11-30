@@ -54,6 +54,6 @@ O executável fica em `src-tauri\target\release`. Os pacotes, como instaladores,
 
 Confirme o fluxo na janela desktop e rode `npm run build` e os testes da camada alterada. Funcionalidade nova segue o [registro de padrões](../patterns/REGISTER.md). Atualize a documentação técnica ou o manual quando mudar instalação, armazenamento, comandos ou um caminho da interface.
 
-Não inclua credencial, banco, log nem caminho pessoal. Remover um arquivo da versão atual não o tira dos commits antigos. Se uma credencial chegou a um commit, revogue-a. Confira também o e-mail de autoria dos commits.
+⚠️ Não inclua credencial, banco, log nem caminho pessoal. Remover um arquivo da versão atual não o tira dos commits antigos. Se uma credencial chegou a um commit, revogue-a. Confira também o e-mail de autoria dos commits.
 
 [Índice técnico](README.md)

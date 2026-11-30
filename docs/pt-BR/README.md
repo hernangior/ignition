@@ -6,7 +6,7 @@
 
 A documentação está dividida em duas leituras. Cada uma tem o próprio índice e arquivos curtos.
 
-Os manuais em português já existentes contêm detalhes que ainda não foram incorporados aos documentos em inglês. O conteúdo e a equivalência das traduções estão em revisão.
+💡 Os manuais em português já existentes contêm detalhes que ainda não foram incorporados aos documentos em inglês. O conteúdo e a equivalência das traduções estão em revisão.
 
 | Leitura | Para quem | Conteúdo |
 |---|---|---|

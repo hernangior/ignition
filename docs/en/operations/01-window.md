@@ -8,7 +8,7 @@ When Ignition opens, it restores the last workspace used. On first launch, that 
 
 | Light theme | Dark theme |
 |---|---|
-| ![Dashboard in the light theme](../../assets/captures/light/01-panel.png) | ![Dashboard in the dark theme](../../assets/captures/dark/01-panel.png) |
+| ![Dashboard in the light theme](../../assets/captures/en-US/light/01-panel.png) | ![Dashboard in the dark theme](../../assets/captures/en-US/dark/01-panel.png) |
 
 The window has four fixed areas and a scrollable main area.
 
@@ -33,7 +33,7 @@ Below 900 px wide, the sidebar collapses to icons. Names are hidden, but actions
 
 | Open selector, light theme | Open selector, dark theme |
 |---|---|
-| ![Workspace selector in the light theme](../../assets/captures/light/02-selector.png) | ![Workspace selector in the dark theme](../../assets/captures/dark/02-selector.png) |
+| ![Workspace selector in the light theme](../../assets/captures/en-US/light/02-selector.png) | ![Workspace selector in the dark theme](../../assets/captures/en-US/dark/02-selector.png) |
 
 ## Main area
 
@@ -50,7 +50,7 @@ The footer contains the supporting phrase and the word IGNITION.
 
 | Dialog in the light theme | Dialog in the dark theme |
 |---|---|
-| ![Information in the light theme](../../assets/captures/light/03-information.png) | ![Information in the dark theme](../../assets/captures/dark/03-information.png) |
+| ![Information in the light theme](../../assets/captures/en-US/light/03-information.png) | ![Information in the dark theme](../../assets/captures/en-US/dark/03-information.png) |
 
 The dialog repeats the four sidebar details. **Close**, Esc, or Alt+F4 dismisses it. Without an open dialog, Alt+F4 closes the application.
 

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="132" viewBox="0 0 1200 132" role="img" aria-labelledby="title">
+  <title id="title">Routine — development commands and daily use</title>
+  <rect width="1200" height="132" rx="20" fill="#edf5fb"/>
+  <circle cx="1080" cy="66" r="115" fill="#d7eaf6"/>
+  <rect x="1021" y="29" width="117" height="74" rx="12" fill="#2c6e91"/>
+  <path d="m1041 54 12 11-12 11m25 1h34" fill="none" stroke="#e9f8ff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="44" y="58" fill="#224457" font-family="Segoe UI,Arial,sans-serif" font-size="30" font-weight="700">Development and daily use</text>
+  <text x="46" y="91" fill="#59798a" font-family="Segoe UI,Arial,sans-serif" font-size="17">Start the app, run your workflow, follow the logs, and stop safely.</text>
+</svg>

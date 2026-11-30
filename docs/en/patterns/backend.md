@@ -8,5 +8,5 @@ The backend is the Rust crate in `src-tauri`.
 - Do not include internal SQL or raw Win32 details in user-facing errors.
 - Parameterize SQLite operations.
 - Create processes through `ProcessGroup`.
-- Never elevate privileges.
+- ⚠️ Never elevate privileges.
 - Recheck process identity, start time, and port ownership before termination.

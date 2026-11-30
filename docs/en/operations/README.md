@@ -16,4 +16,4 @@ Developers should start with the [technical documentation](../technical/README.m
 | 06 | [Ports](06-ports.md) | Check, conflict detection, and process stop |
 | 07 | [Modals and workflows](07-modals-and-paths.md) | Dialog behavior and decisions |
 
-Screenshots are in `docs/assets/captures/light/` and `docs/assets/captures/dark/`. Portuguese documentation is available under `docs/pt-BR/`.
+Screenshots in this manual are in `docs/assets/captures/en-US/light/` and `docs/assets/captures/en-US/dark/`. Portuguese documentation is available under `docs/pt-BR/`.
