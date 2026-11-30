@@ -11,6 +11,10 @@
   <p>Build reusable PowerShell command sequences, run them from a local desktop application, and follow activity in real time.</p>
 </div>
 
+<p align="center">
+  <img src="docs/assets/readme/flow.gif" alt="Ignition in action, dark theme first and then light: the dashboard, run confirmation, execution, and copied output" width="100%">
+</p>
+
 <div align="center">
 
 [![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/en/technical/03-requirements-and-installation.md)

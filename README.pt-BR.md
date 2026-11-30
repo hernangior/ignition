@@ -13,6 +13,10 @@
   <p>Monte sequências de comandos PowerShell reutilizáveis, execute-as em um aplicativo desktop local e acompanhe o que está acontecendo em tempo real.</p>
 </div>
 
+<p align="center">
+  <img src="docs/assets/readme/flow.gif" alt="Ignition em ação, primeiro no tema escuro e depois no claro: painel, confirmação para executar, execução e saída copiada" width="100%">
+</p>
+
 <div align="center">
 
 [![Windows](https://img.shields.io/badge/Plataforma-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/pt-BR/technical/03-requirements-and-installation.md)
