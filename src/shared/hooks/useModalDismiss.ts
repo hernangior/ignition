@@ -1,6 +1,7 @@
 import { useEffect, useRef } from "react";
 import { isTauri } from "@tauri-apps/api/core";
 import { getCurrentWindow } from "@tauri-apps/api/window";
+import { translate } from "../i18n";
 
 export function useModalDismiss(closeModal: (() => void) | null, setError: (message: string) => void) {
   const current = useRef(closeModal);
@@ -27,7 +28,7 @@ export function useModalDismiss(closeModal: (() => void) | null, setError: (mess
         if (disposed) stop();
         else unlisten = stop;
       }).catch((reason) => {
-        if (!disposed) setError(`Não foi possível configurar o fechamento da janela: ${String(reason)}`);
+        if (!disposed) setError(`${translate("error.modalDismiss")} ${String(reason)}`);
       });
     }
     return () => {

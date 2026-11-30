@@ -53,15 +53,15 @@ test("terminates processes after asynchronous confirmation is accepted", async (
 
 test("blocks inaccessible processes and newly occupied ports", async () => {
   let stopped = false;
-  await assert.rejects(preparePortCleanup(async () => [{ ...conflict(10), started: null }], async () => { stopped = true; }, () => true), /inacessíveis/);
+  await assert.rejects(preparePortCleanup(async () => [{ ...conflict(10), started: null }], async () => { stopped = true; }, () => true), /inaccessible/);
   assert.equal(stopped, false);
   let checks = 0;
-  await assert.rejects(preparePortCleanup(async () => ++checks === 1 ? [conflict(10)] : [conflict(20)], async () => {}, () => true), /Ainda há processos/);
+  await assert.rejects(preparePortCleanup(async () => ++checks === 1 ? [conflict(10)] : [conflict(20)], async () => {}, () => true), /Processes are still/);
 });
 
 test("blocks changed identity and stop failures", async () => {
   let stopped = false;
-  await assert.rejects(preparePortCleanup(async () => [conflict(10), { ...conflict(10, 3000), started: "different" }], async () => { stopped = true; }, () => true), /identidade/);
+  await assert.rejects(preparePortCleanup(async () => [conflict(10), { ...conflict(10, 3000), started: "different" }], async () => { stopped = true; }, () => true), /identity/);
   assert.equal(stopped, false);
   let checks = 0;
   await assert.rejects(preparePortCleanup(async () => { checks++; return [conflict(10)]; }, async () => { throw new Error("falhou"); }, () => true), /falhou/);

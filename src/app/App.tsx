@@ -23,9 +23,11 @@ import { AppInformationDialog } from "../modules/layout/components/AppInformatio
 import { useModalDismiss } from "../shared/hooks/useModalDismiss";
 import { useConfirmation } from "../shared/hooks/useConfirmation";
 import { ConfirmDialog } from "../shared/components/ConfirmDialog";
+import { useTranslation } from "../shared/i18n";
 import "./App.css";
 
 function App() {
+  const t = useTranslation();
   const [error, setError] = useState("");
   const [showWorkspaces, setShowWorkspaces] = useState(false);
   const [showInfo, setShowInfo] = useState(false);
@@ -83,7 +85,7 @@ function App() {
       <main className="main">
         <Topbar {...navigation} theme={theme} toggleTheme={toggleTheme} showWorkspaces={showWorkspaces} />
         <div className="content" ref={contentRef}>
-          {error && !editors.actionForm && !editors.workflowForm && !workspace.form && <div className="alert" role="alert">{error}<button type="button" aria-label="Dispensar erro" onClick={() => setError("")}><X size={16} /></button></div>}
+          {error && !editors.actionForm && !editors.workflowForm && !workspace.form && <div className="alert" role="alert">{error}<button type="button" aria-label={t("app.dismissError")} onClick={() => setError("")}><X size={16} /></button></div>}
           {showWorkspaces ? <WorkspaceList workspaces={workspace.workspaces} activeId={workspace.activeId} busy={workspace.busy} select={selectWorkspace} back={() => setShowWorkspaces(false)} /> : workspace.active && <>
           <Hero workspace={workspace.active} openWorkflow={editors.openWorkflow} editWorkspace={() => workspace.open(workspace.active)} />
           <Overview workflowCount={workflows.length} automationCount={automations.length} activeCount={activeCount} />
@@ -91,7 +93,7 @@ function App() {
           <AutomationSection automations={automations} sortedWorkflows={sortedWorkflows} activeAutomationIds={activeAutomationIds} executions={executions} logStore={runs.logStore} copyLog={runs.copyLog} clearOutput={runs.clearOutput} sectionRef={outputRef} openAction={editors.openAction} remove={remove} />
           </>}
         </div>
-        <footer className="app-footer"><span>Feito para simplificar sua rotina.</span><span>IGNITION</span></footer>
+        <footer className="app-footer"><span>{t("app.footer")}</span><span>IGNITION</span></footer>
       </main>
       {runs.stopId && runs.stopExecution && <StopDialog stopExecution={runs.stopExecution} setStopId={runs.setStopId} stop={runs.stop} />}
       {showInfo && <AppInformationDialog close={() => setShowInfo(false)} />}

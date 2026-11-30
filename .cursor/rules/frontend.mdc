@@ -12,5 +12,5 @@ Siga `docs/patterns/frontend.md`.
 - Regra pura fica em `domain/` e é testada em `tests/<módulo>/`. Componente em `components/`, estado em `hooks/`.
 - O componente chama o hook. O hook chama `tauriApi`. Não use `invoke` fora de `src/shared/infrastructure/tauriApi.ts`.
 - Nome de arquivo: PascalCase para componente, camelCase para hook, domínio e teste. O teste espelha o módulo.
-- Pastas, pacotes e nomes técnicos novos usam inglês. Textos exibidos continuam em português.
+- Pastas, pacotes e nomes técnicos novos usam inglês. Textos exibidos usam o catálogo `src/shared/i18n.ts`: inglês dos Estados Unidos como padrão e português do Brasil como opção persistida.
 - Confirmação destrutiva passa por `useConfirmation` e `ConfirmDialog`, que já exigem ícone e rótulos.

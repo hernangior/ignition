@@ -1,13 +1,13 @@
 import { Code2, Database, FolderOpen, Globe, Rocket, Terminal, Zap } from "lucide-react";
 
 export const icons = [
-  { name: "rocket", label: "Foguete", Icon: Rocket },
-  { name: "code", label: "Código", Icon: Code2 },
-  { name: "terminal", label: "Terminal", Icon: Terminal },
-  { name: "folder", label: "Pasta", Icon: FolderOpen },
-  { name: "database", label: "Banco de dados", Icon: Database },
-  { name: "globe", label: "Web", Icon: Globe },
-  { name: "zap", label: "Raio", Icon: Zap },
+  { name: "rocket", labelKey: "icon.rocket", Icon: Rocket },
+  { name: "code", labelKey: "icon.code", Icon: Code2 },
+  { name: "terminal", labelKey: "icon.terminal", Icon: Terminal },
+  { name: "folder", labelKey: "icon.folder", Icon: FolderOpen },
+  { name: "database", labelKey: "icon.database", Icon: Database },
+  { name: "globe", labelKey: "icon.globe", Icon: Globe },
+  { name: "zap", labelKey: "icon.zap", Icon: Zap },
 ];
 
 export function ItemIcon({ icon }: { icon: string }) {

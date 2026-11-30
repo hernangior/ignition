@@ -3,6 +3,7 @@ import { Trash2 } from "lucide-react";
 import type { Automation, Workflow } from "../domain/models";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
 import type { Confirmation } from "../../../shared/components/ConfirmDialog";
+import { translate } from "../../../shared/i18n";
 
 export function useCatalog(setError: (message: string) => void, confirm: (details: Confirmation) => Promise<boolean>) {
   const [automations, setAutomations] = useState<Automation[]>([]);
@@ -22,14 +23,14 @@ export function useCatalog(setError: (message: string) => void, confirm: (detail
   }, []);
 
   async function remove(kind: "automation" | "workflow", item: Automation | Workflow) {
-    const label = kind === "workflow" ? "botão" : "automação";
-    if (!await confirm({ eyebrow: "BIBLIOTECA", title: `Excluir ${label}?`, description: `Deseja excluir ${label} "${item.name}"?`, confirmLabel: "Excluir", icon: Trash2, danger: true })) return;
+    const label = kind === "workflow" ? translate("catalog.button") : translate("catalog.automation");
+    if (!await confirm({ eyebrow: translate("automation.library"), title: translate("catalog.deleteTitle", { kind: label }), description: translate("catalog.deleteDescription", { kind: label, name: item.name }), confirmLabel: translate("app.delete"), icon: Trash2, danger: true })) return;
     setError("");
     try {
       if (kind === "automation") await tauriApi.deleteAutomation(item.id);
       else await tauriApi.deleteWorkflow(item.id);
       await refresh();
-    } catch (reason) { setError(`Não foi possível excluir: ${String(reason)}`); }
+    } catch (reason) { setError(`${translate("error.delete")} ${String(reason)}`); }
   }
 
   return { automations, workflows, setAutomations, setWorkflows, refresh, remove };

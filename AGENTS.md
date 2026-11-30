@@ -26,7 +26,7 @@ Quando a funcionalidade precisar de um comportamento reutilizável que ainda nã
 3. Escreva a regra no documento da família, com o que fazer e onde o código de referência está.
 4. Se a regra for obrigatória para qualquer alteração futura, atualize o arquivo correspondente em `.cursor/rules/`.
 
-A funcionalidade não está pronta enquanto o padrão novo existir só no código.
+A funcionalidade não está pronta enquanto o padrão novo existir só no código. Toda interface usa inglês dos Estados Unidos como padrão e português do Brasil como segunda opção localizada em `src/shared/i18n.ts`.
 
 ## Limites
 

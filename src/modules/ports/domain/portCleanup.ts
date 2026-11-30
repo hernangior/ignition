@@ -1,3 +1,5 @@
+import { translatePure } from "../../../shared/i18nCore.ts";
+
 export type PortConflict = { port: number; pid: number; name: string; started: string | null; addresses: string[] };
 
 export async function preparePortCleanup(
@@ -8,12 +10,12 @@ export async function preparePortCleanup(
   const current = await check();
   if (!current.length) return true;
   if (current.some((item) => !item.started)) {
-    throw new Error("Há processos inacessíveis nas portas configuradas; não é possível encerrá-los com segurança.");
+    throw new Error(translatePure("error.portsAccessible"));
   }
   const identities = new Map<number, string | null>();
   for (const item of current) {
     if (identities.has(item.pid) && identities.get(item.pid) !== item.started) {
-      throw new Error("A identidade de um processo mudou; verifique as portas novamente.");
+      throw new Error(translatePure("error.processIdentityChanged"));
     }
     identities.set(item.pid, item.started);
   }
@@ -28,5 +30,5 @@ export async function preparePortCleanup(
     await new Promise((resolve) => setTimeout(resolve, 400));
     if (!(await check()).length) return true;
   }
-  throw new Error("Ainda há processos nas portas configuradas. A execução não foi iniciada; verifique os processos novamente.");
+  throw new Error(translatePure("error.portsStillInUse"));
 }

@@ -1,57 +1,58 @@
-<a id="topo"></a>
+<a id="top"></a>
 
 <div align="center">
-  <img src="docs/readme/banner.svg" alt="Ignition — painel local de automações para Windows" width="100%">
+  <img src="docs/readme/banner.svg" alt="Ignition - local automation dashboard for Windows" width="100%">
   <br><br>
-  <img src="src-tauri/icons/icon.png" alt="Ícone do Ignition: uma chama sobre um botão de partida azul" width="96">
+  <img src="src-tauri/icons/icon.png" alt="Ignition icon: a flame over a blue start button" width="96">
   <h1>Ignition</h1>
-  <p><strong>Um clique para colocar seu ambiente de trabalho em movimento.</strong></p>
-  <p>Monte sequências de comandos PowerShell reutilizáveis, execute-as em um aplicativo desktop local e acompanhe o que está acontecendo em tempo real.</p>
+  <p><strong>One click to get your work environment moving.</strong></p>
+  <p>Build reusable PowerShell command sequences, run them from a local desktop application, and follow activity in real time.</p>
 </div>
 
 <div align="center">
 
-[![Windows](https://img.shields.io/badge/Plataforma-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/technical/03-requirements-and-installation.md)
+[![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/technical/03-requirements-and-installation.md)
 [![Tauri](https://img.shields.io/badge/Tauri-2-24C8DB?style=flat-square&logo=tauri&logoColor=white)](https://v2.tauri.app/)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react&logoColor=white)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-6-3178C6?style=flat-square&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Rust](https://img.shields.io/badge/Rust-2024%20Edition-000000?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite&logoColor=white)](https://vite.dev/)
 [![SQLite](https://img.shields.io/badge/SQLite-local-003B57?style=flat-square&logo=sqlite&logoColor=white)](https://www.sqlite.org/)
-[![Versão](https://img.shields.io/badge/vers%C3%A3o-0.1.0-526fd0?style=flat-square)](docs/technical/01-overview.md)
-[![License](https://img.shields.io/badge/Licença-MIT-blue?style=flat-square)](#licenca)
+[![Version](https://img.shields.io/badge/version-0.1.0-526fd0?style=flat-square)](docs/technical/01-overview.md)
+[![License](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](#license)
 
 </div>
 
 > [!NOTE]
-> O Ignition foi desenvolvido para **Windows**. A interface e os dados ficam no dispositivo; as automações são executadas pelo PowerShell com as permissões da conta que abriu o aplicativo.
+> Ignition is developed for **Windows**. The interface and data stay on the device; automations run through PowerShell with the permissions of the account that opened the application.
 
-## Documentação
+## Documentation
 
-O detalhe está em [`docs`](docs/README.md), separado para não concentrar tudo neste arquivo.
+The project documentation is available in [`docs`](docs/README.md).
 
 | | Documento | Para quem |
 |---|---|---|
-| Técnica | [Arquitetura, instalação, dados, testes e estrutura](docs/technical/README.md) | Quem desenvolve ou compila |
-| Operacional | [Telas, botões, modais e caminhos, no tema claro e no escuro](docs/operations/README.md) | Quem usa o aplicativo |
-| Padrões | [Guidelines para funcionalidades novas](docs/patterns/REGISTER.md) | Quem altera a interface ou o backend |
+| Technical | [Architecture, installation, data, tests, and structure](docs/technical/README.md) | Developers and builders |
+| Operations | [Screens, buttons, modals, and workflows in light and dark themes](docs/operations/README.md) | Application users |
+| Patterns | [Guidelines for new features](docs/patterns/REGISTER.md) | Interface and backend contributors |
+| Portuguese | [Brazilian Portuguese documentation](README.pt-BR.md) | Portuguese readers |
 
-## Primeira execução
+## First run
 
-Na pasta do projeto, com [os requisitos](docs/technical/03-requirements-and-installation.md) já instalados:
+In the project directory, after installing the [requirements](docs/technical/03-requirements-and-installation.md):
 
 ```powershell
 npm ci
 npm run tauri dev
 ```
 
-`npm run dev` sozinho não abre o aplicativo de verdade: o cadastro e as automações dependem da janela Tauri.
+`npm run dev` only starts the browser interface. Automation and workspace features require `npm run tauri dev`.
 
-## Licença
+## License
 
-O Ignition é disponibilizado sob a [licença MIT](LICENSE).
+Ignition is available under the [MIT license](LICENSE).
 
-## Contato
+## Contact
 
 | Canal | Contato |
 |---|---|

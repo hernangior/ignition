@@ -9,6 +9,6 @@ test("parses empty and valid port lists", () => {
 
 test("rejects malformed or out-of-range ports", () => {
   for (const ports of ["0", "65536", "1,", "-1", "1.5", "abc"]) {
-    assert.throws(() => parsePorts(ports), /portas TCP/);
+    assert.throws(() => parsePorts(ports), /TCP ports/);
   }
 });

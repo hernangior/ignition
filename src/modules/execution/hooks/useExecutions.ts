@@ -3,6 +3,7 @@ import type { Automation, Workflow } from "../../catalog/domain/models";
 import { applyRunEvent, isActive, type Execution } from "../domain/execution";
 import { LogStore } from "../domain/logStore";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
+import { translate } from "../../../shared/i18n";
 
 type Options = {
   refresh: (isDisposed?: () => boolean) => Promise<void>;
@@ -30,10 +31,10 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
             if (payload.automation_id !== undefined) {
               logStore.append(payload.run_id, { kind: payload.kind, message: payload.message, automationId: payload.automation_id });
             } else if (payload.kind === "stderr") {
-              setError(`Erro na execução: ${payload.message}`);
+              setError(`${translate("error.executionError")} ${payload.message}`);
             }
             if (payload.kind === "stdout" || payload.kind === "stderr") return;
-            if (payload.kind === "failed") setError(`A execução falhou: ${payload.message}`);
+            if (payload.kind === "failed") setError(`${translate("error.executionFailed")} ${payload.message}`);
             if (payload.kind === "finished" || payload.kind === "failed" || payload.kind === "stopped") {
               knownRuns.current.delete(payload.run_id);
               if (!logStore.hasAutomationOutputs(payload.run_id)) {
@@ -53,7 +54,7 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
         unlisten = stop;
         await refresh(() => disposed);
       } catch (reason) {
-        if (!disposed) setError(`Não foi possível iniciar o painel: ${String(reason)}`);
+        if (!disposed) setError(`${translate("error.executionStartPanel")} ${String(reason)}`);
       }
     }
     void initialize();
@@ -70,7 +71,7 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
       setWorkflows((previous) => previous.map((item) => item.id === workflow.id ? { ...item, run_count: Math.max(item.run_count, count) } : item));
       setExecutions((previous) => previous.map((execution) => execution.id === id && execution.status === "starting" ? { ...execution, status: "running" } : execution));
     } catch (reason) {
-      setError(`Não foi possível executar "${workflow.name}": ${String(reason)}`);
+      setError(`${translate("error.executionRun")} "${workflow.name}": ${String(reason)}`);
       knownRuns.current.delete(id);
       logStore.remove(id);
       setExecutions((previous) => previous.filter((execution) => execution.id !== id));
@@ -85,7 +86,7 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
     try {
       await tauriApi.stopWorkflow(execution.id);
     } catch (reason) {
-      setError(`Não foi possível parar "${execution.name}": ${String(reason)}`);
+      setError(`${translate("error.executionStop")} "${execution.name}": ${String(reason)}`);
       setExecutions((previous) => previous.map((item) => item.id === execution.id && item.status === "stopping" ? { ...item, status: execution.status } : item));
     }
   }
@@ -94,9 +95,9 @@ export function useExecutions({ refresh, refreshPorts, setError, setAutomations,
     try {
       const lines = logStore.get(execution.id).filter((line) => line.automationId === automationId);
       await tauriApi.copyOutput(lines.map((line) => line.message).join("\n"));
-      setCopyResult({ success: true, message: "A saída foi copiada para a área de transferência." });
+      setCopyResult({ success: true, message: translate("error.outputCopied") });
     } catch (reason) {
-      setCopyResult({ success: false, message: `Não foi possível copiar a saída para a área de transferência: ${String(reason)}` });
+      setCopyResult({ success: false, message: `${translate("error.outputCopy")} ${String(reason)}` });
     }
   }
 

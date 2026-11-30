@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { X, type LucideIcon } from "lucide-react";
+import { useTranslation } from "../i18n";
 
 export type Confirmation = {
   eyebrow: string;
@@ -16,6 +17,7 @@ type Props = {
 };
 
 export function ConfirmDialog({ confirmation, respond }: Props) {
+  const t = useTranslation();
   const dialog = useRef<HTMLDialogElement>(null);
   const cancelButton = useRef<HTMLButtonElement>(null);
   const Icon = confirmation.icon;
@@ -34,11 +36,11 @@ export function ConfirmDialog({ confirmation, respond }: Props) {
           <div className="heading-icon"><Icon size={24} aria-hidden="true" /></div>
           <div><div className="eyebrow muted">{confirmation.eyebrow}</div><h2 id="confirm-title">{confirmation.title}</h2></div>
         </div>
-        <button type="button" className="icon-button" aria-label="Fechar" onClick={() => respond(false)}><X size={19} /></button>
+        <button type="button" className="icon-button" aria-label={t("confirm.close")} onClick={() => respond(false)}><X size={19} /></button>
       </div>
       <p id="confirm-description" className="confirmation-description">{confirmation.description}</p>
       <div className="modal-actions">
-        <button ref={cancelButton} type="button" className="secondary" onClick={() => respond(false)}><X size={16} aria-hidden="true" /> Cancelar</button>
+        <button ref={cancelButton} type="button" className="secondary" onClick={() => respond(false)}><X size={16} aria-hidden="true" /> {t("confirm.defaultCancel")}</button>
         <button type="button" className={confirmation.danger ? "danger" : "primary"} onClick={() => respond(true)}><Icon size={16} aria-hidden="true" /> {confirmation.confirmLabel}</button>
       </div>
     </dialog>

@@ -1,17 +1,17 @@
-# Manual operacional
+# Operations Manual
 
-Este manual descreve o uso do Ignition: cada região da janela, cada botão, cada modal e os caminhos que a pessoa pode seguir. As capturas foram feitas no tema claro e no tema escuro, com dados de exemplo. Comandos, pastas e bancos reais de quem usa o aplicativo não aparecem aqui.
+This manual describes Ignition's window areas, buttons, modals, and workflows. Screenshots use example data and are available in light and dark themes. Real commands, directories, and databases are not shown.
 
-Quem vai compilar ou alterar o código começa pela [documentação técnica](../technical/README.md).
+Developers should start with the [technical documentation](../technical/README.md).
 
-| | Arquivo | Conteúdo |
+| | File | Content |
 |---|---|---|
-| 01 | [A janela](01-window.md) | Lateral, barra, resumo, tema e informações |
-| 02 | [Workspaces](02-workspaces.md) | Criar, editar, buscar e trocar de espaço |
-| 03 | [Automações](03-automations.md) | Cadastro, edição, vínculos e exclusão |
-| 04 | [Botões de ação](04-action-buttons.md) | Sequência, ordem, modos e o card |
-| 05 | [Execução e saída](05-execution.md) | Iniciar, acompanhar, copiar, limpar e parar |
-| 06 | [Portas](06-ports.md) | Verificação, conflito e encerramento |
-| 07 | [Modais e caminhos](07-modals-and-paths.md) | Todos os diálogos e o que cada um decide |
+| 01 | [Window](01-window.md) | Sidebar, top bar, summary, theme, and information |
+| 02 | [Workspaces](02-workspaces.md) | Create, edit, search, and switch workspaces |
+| 03 | [Automations](03-automations.md) | Register, edit, link, and delete commands |
+| 04 | [Action buttons](04-action-buttons.md) | Sequence, order, modes, and button cards |
+| 05 | [Execution and output](05-execution.md) | Start, follow, copy, clear, and stop |
+| 06 | [Ports](06-ports.md) | Check, conflict detection, and process stop |
+| 07 | [Modals and workflows](07-modals-and-paths.md) | Dialog behavior and decisions |
 
-As imagens ficam em `captures/light/` e `captures/dark/`. O mesmo nome existe nos dois temas.
+Screenshots are in `captures/light/` and `captures/dark/`. Portuguese copies use the `.pt-BR.md` suffix.

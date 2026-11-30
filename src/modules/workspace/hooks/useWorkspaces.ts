@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
 import type { Workspace, WorkspaceForm } from "../domain/workspace";
+import { translate } from "../../../shared/i18n";
 
 export function useWorkspaces(setError: (message: string) => void) {
   const [workspaces, setWorkspaces] = useState<Workspace[]>([]);
@@ -14,10 +15,10 @@ export function useWorkspaces(setError: (message: string) => void) {
     async function initialize() {
       try {
         const [items, selected] = await Promise.all([tauriApi.listWorkspaces(), tauriApi.activeWorkspace()]);
-        if (!items.some((item) => item.id === selected)) throw new Error("Workspace selecionado não encontrado.");
+        if (!items.some((item) => item.id === selected)) throw new Error(translate("error.selectedWorkspaceNotFound"));
         if (!disposed) { setWorkspaces(items); setActiveId(selected); }
       } catch (reason) {
-        if (!disposed) setError(`Não foi possível carregar os workspaces: ${String(reason)}`);
+        if (!disposed) setError(`${translate("error.loadWorkspaces")} ${String(reason)}`);
       } finally {
         if (!disposed) { locked.current = false; setBusy(false); }
       }
@@ -35,7 +36,7 @@ export function useWorkspaces(setError: (message: string) => void) {
       await tauriApi.selectWorkspace(id);
       setActiveId(id);
       return true;
-    } catch (reason) { setError(`Não foi possível abrir o workspace: ${String(reason)}`); return false; }
+    } catch (reason) { setError(`${translate("error.openWorkspace")} ${String(reason)}`); return false; }
     finally { locked.current = false; setBusy(false); }
   }
 
@@ -57,7 +58,7 @@ export function useWorkspaces(setError: (message: string) => void) {
       if (!form.id) setActiveId(id);
       setForm(null);
       return true;
-    } catch (reason) { setError(`Não foi possível salvar o workspace: ${String(reason)}`); return false; }
+    } catch (reason) { setError(`${translate("error.saveWorkspace")} ${String(reason)}`); return false; }
     finally { locked.current = false; setBusy(false); }
   }
 

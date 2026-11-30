@@ -4,6 +4,7 @@ import { isActive, type Execution } from "../../execution/domain/execution";
 import type { PortConflict } from "../../ports/domain/portCleanup";
 import { ItemIcon } from "../../../shared/components/ItemIcon";
 import type { Confirmation } from "../../../shared/components/ConfirmDialog";
+import { useTranslation } from "../../../shared/i18n";
 
 type Props = {
   automations: Automation[];
@@ -26,6 +27,7 @@ type Props = {
 };
 
 export function WorkflowSection({ automations, workflows, sortedWorkflows, executions, portConflicts, portError, stoppingPort, openWorkflow, openAction, remove, stopPort, refreshPorts, setStopId, run, startWithPortCleanup, showOutput, confirm }: Props) {
+  const t = useTranslation();
   return (
     <section className="section" aria-labelledby="buttons-title">
       <div className="section-heading">
@@ -34,13 +36,13 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
             <Boxes size={24} aria-hidden="true" />
           </div>
           <div>
-            <div className="eyebrow muted">PAINEL</div>
-            <h2 id="buttons-title">Seus botões <span>{workflows.length}</span></h2>
-            <p>Inicie uma sequência com um clique.</p>
+            <div className="eyebrow muted">{t("button.panel")}</div>
+            <h2 id="buttons-title">{t("button.title")} <span>{workflows.length}</span></h2>
+            <p>{t("button.emptyDescription")}</p>
           </div>
         </div>
         <button type="button" className="secondary" onClick={showOutput}>
-          <Terminal size={16} aria-hidden="true" /> Ver saídas
+          <Terminal size={16} aria-hidden="true" /> {t("button.viewOutput")}
         </button>
       </div>
 
@@ -49,10 +51,10 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
           <div className="empty-icon">
             <Rocket size={24} />
           </div>
-          <h3>Crie seu primeiro botão</h3>
-          <p>Cadastre automações na biblioteca abaixo e reúna quantas quiser em um botão de ação.</p>
+          <h3>{t("button.emptyTitle")}</h3>
+          <p>{t("button.emptyDescription")}</p>
           <button type="button" className="secondary" onClick={() => openWorkflow()}>
-            <Plus size={16} /> Criar botão
+            <Plus size={16} /> {t("button.create")}
           </button>
         </div>
       )}
@@ -69,14 +71,14 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
             const conflicts = (portConflicts ?? []).filter((item) => workflowPorts.includes(item.port));
 
             const status = running
-              ? "Em execução"
+              ? t("button.running")
               : conflicts.length
-                ? "Porta ocupada"
+                ? t("button.occupied")
                 : workflowPorts.length > 0 && portError
-                  ? "Verificação indisponível"
+                  ? t("button.checkUnavailable")
                   : workflowPorts.length > 0 && portConflicts === null
-                    ? "Verificando"
-                    : "Parado";
+                    ? t("button.checking")
+                    : t("button.stopped");
 
             return (
               <article
@@ -93,8 +95,8 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                   <div className="card-actions">
                     <button
                       type="button"
-                      aria-label={`Editar ${workflow.name}`}
-                      title="Editar"
+                      aria-label={`${t("button.edit")} ${workflow.name}`}
+                        title={t("button.edit")}
                       onClick={() => openWorkflow(workflow)}
                     >
                       <Pencil size={15} />
@@ -102,8 +104,8 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                     <button
                       type="button"
                       className="delete-icon"
-                      aria-label={`Excluir ${workflow.name}`}
-                      title="Excluir"
+                      aria-label={`${t("button.delete")} ${workflow.name}`}
+                      title={t("button.delete")}
                       disabled={running}
                       onClick={() => void remove("workflow", workflow)}
                     >
@@ -115,29 +117,29 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                 <div className="card-meta">
                   <p
                     className="card-description"
-                    title={`${workflow.steps.length} ${workflow.steps.length === 1 ? "automação vinculada" : "automações vinculadas"}`}
+                    title={`${workflow.steps.length} ${workflow.steps.length === 1 ? t("button.linkedOne") : t("button.linkedMany")}`}
                   >
                     <ListOrdered size={16} aria-hidden="true" />
                     <span>
                       {workflow.steps.length}{" "}
                       {workflow.steps.length === 1
-                        ? "automação vinculada"
-                        : "automações vinculadas"}
+                        ? t("button.linkedOne")
+                        : t("button.linkedMany")}
                     </span>
                   </p>
                 </div>
 
-                <section className="port-status" aria-label="Diagnóstico de portas">
+                <section className="port-status" aria-label={t("button.portDiagnosis")}>
                   <div className="port-status-content">
                     {workflowPorts.length > 0 ? (
                       <>
-                        <strong>Portas TCP: {workflowPorts.join(", ")}</strong>
+                        <strong>{t("button.portList")} {workflowPorts.join(", ")}</strong>
                         {portError ? (
-                          <p role="alert">Não foi possível verificar: {portError}</p>
+                          <p role="alert">{t("button.checkFailed")} {portError}</p>
                         ) : portConflicts === null ? (
-                          <p>Verificando portas...</p>
+                          <p>{t("button.checkingPorts")}</p>
                         ) : conflicts.length === 0 ? (
-                          <p>Portas disponíveis na última verificação.</p>
+                          <p>{t("button.available")}</p>
                         ) : (
                           conflicts.map((conflict) => (
                             <div
@@ -155,12 +157,12 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                                   disabled={!conflict.started || stoppingPort}
                                   title={
                                     !conflict.started
-                                      ? "Processo inacessível"
-                                      : "Encerrar processo que usa esta porta"
+                                      ? t("button.inaccessible")
+                                      : t("button.stopPort")
                                   }
                                   onClick={() => void stopPort(workflow, conflict)}
                                 >
-                                  <Square size={13} /> Encerrar processo
+                                  <Square size={13} /> {t("button.stopProcess")}
                                 </button>
                               )}
                             </div>
@@ -169,13 +171,10 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                       </>
                     ) : (
                       <>
-                        <strong>Portas não configuradas</strong>
-                        <p>
-                          O Ignition não pode verificar conflitos antes de iniciar. Configure as
-                          portas na automação que inicia o servidor.
-                        </p>
+                        <strong>{t("button.noPorts")}</strong>
+                        <p>{t("button.noPortsDescription")}</p>
                         <details>
-                          <summary>Configurar portas</summary>
+                          <summary>{t("button.configurePorts")}</summary>
                           {workflowAutomations.map((automation) => (
                             <button
                               key={automation.id}
@@ -196,7 +195,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                       className="port-refresh workflow-secondary-button"
                       onClick={() => refreshPorts()}
                     >
-                      <RefreshCw size={13} aria-hidden="true" /> Verificar novamente
+                      <RefreshCw size={13} aria-hidden="true" /> {t("button.checkAgain")}
                     </button>
                   )}
                 </section>
@@ -217,7 +216,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                       disabled={execution.status === "starting" || execution.status === "stopping"}
                       onClick={() => setStopId(execution.id)}
                     >
-                      <Square size={13} fill="currentColor" /> Parar
+                      <Square size={13} fill="currentColor" /> {t("button.stop")}
                     </button>
                   ) : (
                     <button
@@ -231,13 +230,13 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
                           void startWithPortCleanup(workflow, workflowPorts, run);
                         else if (
                           workflowPorts.length ||
-                          await confirm({ eyebrow: "PORTAS", title: "Iniciar sem verificar portas?", description: "Este botão não tem portas TCP configuradas. Não é possível verificar se já existe um servidor em execução.", confirmLabel: "Iniciar", icon: Play })
+                          await confirm({ eyebrow: t("app.port"), title: t("button.noPortsConfirmTitle"), description: t("button.noPortsConfirmDescription"), confirmLabel: t("button.execute"), icon: Play })
                         )
                           void run(workflow);
                       }}
                     >
                       <Play size={13} fill="currentColor" />
-                      <span>{conflicts.length ? "Encerrar e iniciar" : "Executar"}</span>
+                      <span>{conflicts.length ? t("button.stopAndStart") : t("button.execute")}</span>
                     </button>
                   )}
                 </footer>
@@ -248,7 +247,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
             <span>
               <Plus size={20} />
             </span>
-            Novo botão de ação
+            {t("layout.newActionButton")}
           </button>
         </div>
       )}

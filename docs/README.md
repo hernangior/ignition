@@ -1,11 +1,11 @@
-# Documentação do Ignition
+# Ignition Documentation
 
-A documentação está dividida em duas leituras. Cada uma tem o próprio índice e arquivos curtos.
+The documentation is organized for readers and contributors.
 
-| Leitura | Para quem | Conteúdo |
+| Section | Audience | Content |
 |---|---|---|
-| [Documentação técnica](technical/README.md) | Quem desenvolve, compila ou revisa o código | Tecnologias, arquitetura, instalação, dados, segurança, testes e estrutura |
-| [Manual operacional](operations/README.md) | Quem usa o aplicativo | Telas, botões, modais e caminhos, com capturas no tema claro e no escuro |
-| [Padrões de desenvolvimento](patterns/REGISTER.md) | Quem adiciona uma funcionalidade | Identidade visual, interface, frontend, backend e testes |
+| [Technical documentation](technical/README.md) | Developers, builders, and reviewers | Technologies, architecture, installation, data, security, tests, and structure |
+| [Operations manual](operations/README.md) | Application users | Screens, buttons, modals, and workflows with light and dark screenshots |
+| [Development patterns](patterns/REGISTER.md) | Feature contributors | Visual identity, interface, frontend, backend, and tests |
 
-As ilustrações de seção usadas na documentação técnica ficam em `docs/readme/sections/`. As capturas do manual ficam em `docs/operations/captures/`.
+Section illustrations are stored in `docs/readme/sections/`. Manual screenshots are stored in `docs/operations/captures/`. Brazilian Portuguese copies use the `.pt-BR.md` suffix beside their English counterparts.

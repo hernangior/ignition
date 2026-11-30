@@ -2,6 +2,7 @@ import { useEffect, useId, useRef, useState, type KeyboardEvent } from "react";
 import { Check, ChevronDown, FolderOpen } from "lucide-react";
 import { ItemIcon } from "../../../shared/components/ItemIcon";
 import type { Workspace } from "../../workspace/domain/workspace";
+import { useLocale, useTranslation } from "../../../shared/i18n";
 
 type Props = {
   workspaces: Workspace[];
@@ -11,6 +12,8 @@ type Props = {
 };
 
 export function WorkspaceSwitcher({ workspaces, activeId, select, busy }: Props) {
+  const t = useTranslation();
+  const locale = useLocale();
   const [open, setOpen] = useState(false);
   const [highlighted, setHighlighted] = useState<number | null>(null);
   const root = useRef<HTMLDivElement>(null);
@@ -84,7 +87,7 @@ export function WorkspaceSwitcher({ workspaces, activeId, select, busy }: Props)
       const now = Date.now();
       search.current = now - searchTime.current < 700 ? search.current + event.key : event.key;
       searchTime.current = now;
-      const match = workspaces.find((workspace) => workspace.name.toLocaleLowerCase("pt-BR").startsWith(search.current.toLocaleLowerCase("pt-BR")));
+      const match = workspaces.find((workspace) => workspace.name.toLocaleLowerCase(locale).startsWith(search.current.toLocaleLowerCase(locale)));
       if (match) setHighlighted(match.id);
       if (!open) setOpen(true);
     }
@@ -93,8 +96,8 @@ export function WorkspaceSwitcher({ workspaces, activeId, select, busy }: Props)
   return <div ref={root} className="workspace-switcher" onBlur={(event) => {
     if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false);
   }}>
-    <button type="button" className="workspace-breadcrumb" role="combobox" aria-label={`Selecionar workspace: ${active?.name ?? "Carregando"}`} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? listId : undefined} aria-activedescendant={open && highlighted !== null ? `${listId}-${highlighted}` : undefined} disabled={busy || activeId === null} onClick={() => open ? setOpen(false) : show()} onKeyDown={onKeyDown}>
-      <FolderOpen size={16} aria-hidden="true" /><span title={active?.name}>{active?.name ?? "Carregando..."}</span><ChevronDown size={15} aria-hidden="true" />
+    <button type="button" className="workspace-breadcrumb" role="combobox" aria-label={`${t("layout.selectWorkspace")}: ${active?.name ?? t("app.loading")}`} aria-haspopup="listbox" aria-expanded={open} aria-controls={open ? listId : undefined} aria-activedescendant={open && highlighted !== null ? `${listId}-${highlighted}` : undefined} disabled={busy || activeId === null} onClick={() => open ? setOpen(false) : show()} onKeyDown={onKeyDown}>
+      <FolderOpen size={16} aria-hidden="true" /><span title={active?.name}>{active?.name ?? t("layout.loading")}</span><ChevronDown size={15} aria-hidden="true" />
     </button>
     {open && <div className="workspace-menu">
       <div className="workspace-menu-label">WORKSPACES</div>

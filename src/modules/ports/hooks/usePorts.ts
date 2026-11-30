@@ -4,6 +4,7 @@ import type { Automation, Workflow } from "../../catalog/domain/models";
 import { preparePortCleanup, type PortConflict } from "../domain/portCleanup";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
 import type { Confirmation } from "../../../shared/components/ConfirmDialog";
+import { translate } from "../../../shared/i18n";
 
 export function usePorts(automations: Automation[], setError: (message: string) => void, confirm: (details: Confirmation) => Promise<boolean>) {
   const [portConflicts, setPortConflicts] = useState<PortConflict[] | null>(null);
@@ -47,12 +48,12 @@ export function usePorts(automations: Automation[], setError: (message: string) 
         (item) => tauriApi.stopPortProcess(workflow.id, item),
         (current) => {
           const description = current.map((item) => `${item.addresses.join(", ")}:${item.port} — ${item.name} (PID ${item.pid})`).join("\n");
-          return confirm({ eyebrow: "PORTAS", title: "Encerrar processos e iniciar?", description: `Os processos abaixo estão usando portas configuradas neste botão:\n\n${description}\n\nEles podem pertencer a outros programas. Encerrá-los à força pode causar perda de dados.`, confirmLabel: "Encerrar e iniciar", icon: Square, danger: true });
+          return confirm({ eyebrow: translate("app.port"), title: translate("ports.stopAndStartTitle"), description: translate("ports.stopAndStartDescription", { description }), confirmLabel: translate("ports.stopAndStartLabel"), icon: Square, danger: true });
         },
       );
       if (ready) await run(workflow);
     } catch (reason) {
-      setError(`Não foi possível preparar a execução: ${String(reason)}`);
+      setError(`${translate("error.prepareExecution")} ${String(reason)}`);
     } finally {
       setStoppingPort(false);
       refreshPorts();
@@ -61,13 +62,13 @@ export function usePorts(automations: Automation[], setError: (message: string) 
 
   async function stopPort(workflow: Workflow, conflict: PortConflict) {
     if (!conflict.started) return;
-    if (!await confirm({ eyebrow: "PORTAS", title: "Encerrar processo?", description: `A porta TCP ${conflict.port} (${conflict.addresses.join(", ")}) está em uso por ${conflict.name} (PID ${conflict.pid}).\n\nEsse processo pode pertencer a outro programa. Encerrá-lo à força pode causar perda de dados.`, confirmLabel: "Encerrar processo", icon: Square, danger: true })) return;
+    if (!await confirm({ eyebrow: translate("app.port"), title: translate("ports.stopProcessTitle"), description: translate("ports.stopProcessDescription", { port: conflict.port, addresses: conflict.addresses.join(", "), name: conflict.name, pid: conflict.pid }), confirmLabel: translate("ports.stopProcessLabel"), icon: Square, danger: true })) return;
     setStoppingPort(true);
     setError("");
     try {
       await tauriApi.stopPortProcess(workflow.id, conflict);
     } catch (reason) {
-      setError(`Não foi possível encerrar o processo: ${String(reason)}`);
+      setError(`${translate("error.stopProcess")} ${String(reason)}`);
     } finally {
       setStoppingPort(false);
       refreshPorts();

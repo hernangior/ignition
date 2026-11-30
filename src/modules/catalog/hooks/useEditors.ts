@@ -2,6 +2,7 @@ import { useState, type FormEvent } from "react";
 import type { Automation, Step, Workflow } from "../domain/models";
 import { parsePorts, type ActionForm, type WorkflowForm } from "../domain/forms";
 import { tauriApi } from "../../../shared/infrastructure/tauriApi";
+import { translate } from "../../../shared/i18n";
 
 export function useEditors(refresh: () => Promise<void>, setError: (message: string) => void, workspaceId: number) {
   const [actionForm, setActionForm] = useState<ActionForm | null>(null);
@@ -32,21 +33,21 @@ export function useEditors(refresh: () => Promise<void>, setError: (message: str
       await refresh();
       setActionForm(null);
     } catch (reason) {
-      setError(`Não foi possível salvar: ${String(reason)}`);
+      setError(`${translate("error.save")} ${String(reason)}`);
     } finally { setBusy(false); }
   }
 
   async function saveWorkflow(event: FormEvent) {
     event.preventDefault();
     if (!workflowForm) return;
-    if (!workflowForm.steps.length) { setError("Adicione pelo menos uma automação ao botão."); return; }
+    if (!workflowForm.steps.length) { setError(translate("error.addAutomation")); return; }
     setBusy(true); setError("");
     try {
       await tauriApi.saveWorkflow(workflowForm);
       await refresh();
       setWorkflowForm(null);
     } catch (reason) {
-      setError(`Não foi possível salvar: ${String(reason)}`);
+      setError(`${translate("error.save")} ${String(reason)}`);
     } finally { setBusy(false); }
   }
 

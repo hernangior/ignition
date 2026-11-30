@@ -1,4 +1,5 @@
 import type { ChangeEvent } from "react";
+import { useTranslation } from "../i18n";
 import { icons, ItemIcon } from "./ItemIcon";
 
 type Props = {
@@ -8,12 +9,13 @@ type Props = {
 };
 
 export function IconPicker({ icon, onChange, onError }: Props) {
+  const t = useTranslation();
   function chooseImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
     if (!file) return;
     if (!["image/png", "image/jpeg", "image/webp"].includes(file.type) || file.size > 512_000) {
-      onError("Escolha uma imagem PNG, JPEG ou WebP de até 500 KB.");
+      onError(t("icon.invalidType"));
       return;
     }
     const reader = new FileReader();
@@ -23,13 +25,13 @@ export function IconPicker({ icon, onChange, onError }: Props) {
         onError("");
       }
     };
-    reader.onerror = () => onError("Não foi possível ler a imagem selecionada.");
+    reader.onerror = () => onError(t("icon.readError"));
     reader.readAsDataURL(file);
   }
 
   return <div className="icon-picker">
-    {icons.map(({ name, label, Icon }) => <button key={name} type="button" aria-label={label} title={label} aria-pressed={icon === name} className={icon === name ? "picked" : ""} onClick={() => onChange(name)}><Icon size={19} /></button>)}
+    {icons.map(({ name, labelKey, Icon }) => { const label = t(labelKey); return <button key={name} type="button" aria-label={label} title={label} aria-pressed={icon === name} className={icon === name ? "picked" : ""} onClick={() => onChange(name)}><Icon size={19} /></button>; })}
     {icon.startsWith("data:") && <div className="chosen-image"><ItemIcon icon={icon} /></div>}
-    <label className="upload-button">Usar imagem<input type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseImage} /></label>
+    <label className="upload-button">{t("icon.useImage")}<input type="file" accept="image/png,image/jpeg,image/webp" onChange={chooseImage} /></label>
   </div>;
 }

@@ -4,27 +4,36 @@ import type { Automation, Step, Workflow } from "../../modules/catalog/domain/mo
 import type { PortConflict } from "../../modules/ports/domain/portCleanup";
 import type { RunEvent } from "../../modules/execution/domain/execution";
 import type { Workspace, WorkspaceForm } from "../../modules/workspace/domain/workspace";
+import { translateBackendError } from "../i18nCore.ts";
+
+async function invokeLocalized<T>(command: string, args?: Record<string, unknown>) {
+  try {
+    return await invoke<T>(command, args);
+  } catch (reason) {
+    throw new Error(translateBackendError(String(reason)));
+  }
+}
 
 type AutomationInput = { id: number | null; name: string; command: string; directory: string; ports: number[]; icon: string; workspace_id: number };
 type WorkflowInput = { id: number | null; name: string; icon: string; steps: Step[]; workspace_id: number };
 
 export const tauriApi = {
-  listWorkspaces: () => invoke<Workspace[]>("list_workspaces"),
-  activeWorkspace: () => invoke<number>("active_workspace"),
-  selectWorkspace: (id: number) => invoke<void>("select_workspace", { id }),
-  saveWorkspace: (input: WorkspaceForm) => invoke<number>("save_workspace", { input }),
-  listAutomations: () => invoke<Automation[]>("list_automations"),
-  listWorkflows: () => invoke<Workflow[]>("list_workflows"),
-  saveAutomation: (input: AutomationInput) => invoke<void>("save_automation", { input }),
-  saveWorkflow: (input: WorkflowInput) => invoke<void>("save_workflow", { input }),
-  deleteAutomation: (id: number) => invoke<void>("delete_automation", { id }),
-  deleteWorkflow: (id: number) => invoke<void>("delete_workflow", { id }),
-  runWorkflow: (id: number, runId: string) => invoke<number>("run_workflow", { id, runId }),
-  stopWorkflow: (runId: string) => invoke<void>("stop_workflow", { runId }),
-  checkPorts: (ports: number[]) => invoke<PortConflict[]>("check_ports", { ports }),
+  listWorkspaces: () => invokeLocalized<Workspace[]>("list_workspaces"),
+  activeWorkspace: () => invokeLocalized<number>("active_workspace"),
+  selectWorkspace: (id: number) => invokeLocalized<void>("select_workspace", { id }),
+  saveWorkspace: (input: WorkspaceForm) => invokeLocalized<number>("save_workspace", { input }),
+  listAutomations: () => invokeLocalized<Automation[]>("list_automations"),
+  listWorkflows: () => invokeLocalized<Workflow[]>("list_workflows"),
+  saveAutomation: (input: AutomationInput) => invokeLocalized<void>("save_automation", { input }),
+  saveWorkflow: (input: WorkflowInput) => invokeLocalized<void>("save_workflow", { input }),
+  deleteAutomation: (id: number) => invokeLocalized<void>("delete_automation", { id }),
+  deleteWorkflow: (id: number) => invokeLocalized<void>("delete_workflow", { id }),
+  runWorkflow: (id: number, runId: string) => invokeLocalized<number>("run_workflow", { id, runId }),
+  stopWorkflow: (runId: string) => invokeLocalized<void>("stop_workflow", { runId }),
+  checkPorts: (ports: number[]) => invokeLocalized<PortConflict[]>("check_ports", { ports }),
   stopPortProcess: (workflowId: number, conflict: PortConflict) =>
-    invoke<void>("stop_port_process", { workflowId, port: conflict.port, pid: conflict.pid, started: conflict.started }),
-  copyOutput: (text: string) => invoke<void>("copy_output", { text }),
+    invokeLocalized<void>("stop_port_process", { workflowId, port: conflict.port, pid: conflict.pid, started: conflict.started }),
+  copyOutput: (text: string) => invokeLocalized<void>("copy_output", { text }),
   listenOutput: (callback: (event: RunEvent) => void) =>
     listen<RunEvent>("automation-output", ({ payload }) => callback(payload)),
 };
