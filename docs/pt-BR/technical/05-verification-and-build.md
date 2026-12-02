@@ -10,7 +10,7 @@ Na raiz do repositório:
 
 ```powershell
 npm run build
-node --experimental-strip-types --test tests\catalog\forms.test.mjs tests\catalog\ordering.test.mjs tests\execution\execution.test.mjs tests\execution\logStore.test.mjs tests\ports\portCleanup.test.mjs
+node --experimental-strip-types --test tests\catalog\compactView.test.mjs tests\catalog\forms.test.mjs tests\catalog\ordering.test.mjs tests\execution\execution.test.mjs tests\execution\logStore.test.mjs tests\ports\portCleanup.test.mjs
 cargo test --manifest-path .\src-tauri\Cargo.toml
 ```
 

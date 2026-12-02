@@ -13,3 +13,4 @@ Consulte `docs/en/patterns/visual-identity.md` e `docs/en/patterns/interface.md`
 - Modal: `.heading-content` > `.heading-icon` (Lucide 24, `aria-hidden`) + eyebrow + `h2` com id. Fechar é `.icon-button` com X de 19px e `aria-label="Fechar"`. Ações ficam em `.modal-actions`.
 - Título de seção usa o mesmo bloco de ícone 52×52. Listas e cards do mesmo tipo compartilham padding, raio e altura já definidos; texto que não cabe é cortado com reticências, não estica o item.
 - Abaixo de 900px a lateral fica compacta; abaixo de 560px a ação principal da hero ocupa a largura. Movimento usa as durações existentes e desaparece em `prefers-reduced-motion`.
+- Visão compacta da biblioteca e do painel segue UI-10: grupo e automação usam o botão de ícone 34×34; o painel usa um `.secondary` que recolhe todos os cards. O título do grupo fica dentro do mesmo card da lista, com `.workflow-icon` de 56px. Não crie um segundo controle de recolher.

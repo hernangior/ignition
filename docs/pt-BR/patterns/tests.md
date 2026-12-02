@@ -21,7 +21,7 @@ Isso checa o TypeScript e gera `dist`. `dist` não é versionado. Para abrir o a
 Node.js 22.12 ou superior:
 
 ```powershell
-node --experimental-strip-types --test tests\catalog\forms.test.mjs tests\catalog\ordering.test.mjs tests\execution\execution.test.mjs tests\execution\logStore.test.mjs tests\ports\portCleanup.test.mjs
+node --experimental-strip-types --test tests\catalog\compactView.test.mjs tests\catalog\forms.test.mjs tests\catalog\ordering.test.mjs tests\execution\execution.test.mjs tests\execution\logStore.test.mjs tests\ports\portCleanup.test.mjs
 ```
 
 O arquivo importa a função de `src/modules/<módulo>/domain/*.ts` com `node:test` e `node:assert/strict`. O nome do `test()` descreve o comportamento: o que entra e o que tem de sair. Cubra o vazio, o valor válido e o rejeitado.

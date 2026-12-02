@@ -53,6 +53,7 @@ Documento: [interface.md](interface.md).
 | UI-07 | Movimento curto e desligamento por redução de movimento | vigente |
 | UI-08 | Vazio, alerta e estado em execução | vigente |
 | UI-09 | Seletores da barra superior reutilizam o padrão visual e de teclado do seletor de workspace | vigente |
+| UI-10 | Grupos da biblioteca, linhas de automação e o painel de botões recolhem para uma visão compacta | vigente |
 
 ## Frontend
 

@@ -10,6 +10,16 @@ Estas regras valem para qualquer tela nova. A medida e a cor vêm de [visual-ide
 
 Reutilize as classes de gatilho e menu do seletor de workspace em `src/app/App.css`, incluindo estados destacado e selecionado, navegação por teclado e fechamento. Referências: `WorkspaceSwitcher.tsx` e `LanguageSwitcher.tsx`.
 
+## UI-10 · Visão compacta
+
+Grupos da biblioteca, linhas de automação e o painel de botões podem ser recolhidos para uma leitura mais curta. A escolha fica em `localStorage` (`ignition.compact.library` e `ignition.compact.panel`). A regra pura está em `src/modules/catalog/domain/compactView.ts`.
+
+- Grupo (`.automation-group`): um único card contém a lista. O título fica dentro desse card, com `.workflow-icon` de 56px e nome em 18px, separado das linhas por 1px e com o mesmo padding `16px 18px` da linha. O controle de 34×34 usa ChevronUp ou ChevronDown de 15px, com `aria-expanded` e `aria-controls`. Recolhido, o card fica só com esse título.
+- Linha (`.automation-row.is-compact`): o mesmo botão de ícone nas ações do card, antes de editar. Comando, diretório, vínculos e saída ficam ocultos. O padding vertical passa a 10px; ícone, nome e ações permanecem.
+- Painel (`.cards.is-compact`): botão `.secondary` no cabeçalho da seção, com ChevronsDownUp ou ChevronsUpDown de 16px e `aria-pressed`. Todos os cards ficam só com cabeçalho e rodapé. Descrição e diagnóstico de porta ficam ocultos, e a altura da grade acompanha esse conteúdo. `.new-card` mantém 18px de padding e a mesma altura mínima de um card compacto.
+
+Referência: `AutomationSection.tsx`, `WorkflowSection.tsx` e `useCompactSelection.ts`.
+
 ## UI-01 · Título com ícone
 
 Seção, hero e página de workspaces abrem com `.heading-content`: um `.heading-icon` e, ao lado, eyebrow, título e uma linha de apoio.

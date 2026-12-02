@@ -146,6 +146,7 @@ svg { flex-shrink: 0; }
 .stat-tile span { margin-top: 5px; font-size: 13.5px; font-weight: 700; }
 .stat-tile p { margin: 4px 0 0; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 18px; }
+.section-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .eyebrow.muted { color: var(--muted); }
 .section-heading h2 { margin: 8px 0 5px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
 .workspace-page .section-heading h1 { margin: 8px 0 5px; font-size: 24px; font-weight: 800; letter-spacing: -.02em; }
@@ -191,7 +192,7 @@ svg { flex-shrink: 0; }
 .card-actions { gap: 6px; flex-shrink: 0; }
 .workflow-icon, .chosen-image { display: grid; place-items: center; color: var(--brandtx); }
 .chosen-image { overflow: hidden; background: linear-gradient(145deg, color-mix(in srgb, var(--brand) 22%, var(--panel2)), var(--panel2)); }
-.workflow-icon { display: grid; place-items: center; width: var(--workflow-icon-size); height: var(--workflow-icon-size); border: 0; border-radius: 0; background: transparent; font-size: 28px; flex-shrink: 0; overflow: visible; }
+.workflow-icon { --workflow-icon-size: 56px; display: grid; place-items: center; width: var(--workflow-icon-size); height: var(--workflow-icon-size); border: 0; border-radius: 0; background: transparent; font-size: 28px; flex-shrink: 0; overflow: visible; }
 .chosen-image img { width: 100%; height: 100%; object-fit: cover; }
 .workflow-icon svg { width: 30px; height: 30px; }
 .workflow-icon span { max-width: 100%; overflow: hidden; font-size: 28px; line-height: 1; text-overflow: ellipsis; white-space: nowrap; }
@@ -245,10 +246,28 @@ svg { flex-shrink: 0; }
 .new-card { width: 100%; height: 100%; min-width: 0; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; border: 1.5px dashed var(--line); border-radius: 22px; background: transparent; color: var(--muted); font-size: 14px; font-weight: 700; }
 .new-card span { width: 44px; height: 44px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 14px; background: var(--panel2); }
 .new-card:hover { border-color: var(--brandtx); color: var(--brandtx); background: color-mix(in srgb, var(--brand) 6%, transparent); }
+.cards.is-compact { grid-auto-rows: auto; }
+.cards.is-compact .workflow-card { grid-template-rows: var(--workflow-header-height) var(--workflow-footer-height); height: auto; }
+.cards.is-compact .card-meta, .cards.is-compact .port-status { display: none; }
+.cards.is-compact .new-card { height: auto; min-height: calc(var(--workflow-header-height) + var(--workflow-footer-height) + var(--workflow-gap) + 36px); padding: 18px; }
 .automation-groups { display: flex; flex-direction: column; gap: 20px; }
-.automation-group h3 { margin: 0 0 10px; color: var(--muted); font-size: 13px; font-weight: 800; overflow-wrap: anywhere; }
+.automation-group { overflow: hidden; border: 1px solid var(--line); border-radius: 22px; background: var(--panel); box-shadow: var(--shadow); }
+.automation-group.is-running { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.automation-group-heading { display: flex; align-items: center; gap: 12px; margin: 0; padding: 16px 18px; }
+.automation-group:not(.is-compact) .automation-group-heading { border-bottom: 1px solid var(--line); }
+.automation-group.is-running:not(.is-compact) .automation-group-heading { border-bottom-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.automation-group-heading .icon-button { flex-shrink: 0; margin-left: auto; }
+.automation-group h3 { display: flex; align-items: center; flex: 1; flex-wrap: wrap; gap: 8px; margin: 0; min-width: 0; color: var(--text); font-size: 18px; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
 .automation-group.is-running h3 { color: var(--brandtx); }
-.automation-group.is-running .automation-list { border-color: color-mix(in srgb, var(--brand) 55%, var(--line)); }
+.automation-group .automation-list { border: 0; border-radius: 0; background: transparent; box-shadow: none; }
+.automation-row.is-compact { padding-block: 10px; }
+.automation-row.is-compact .automation-info code,
+.automation-row.is-compact .automation-info small,
+.automation-row.is-compact .automation-meta,
+.automation-row.is-compact .automation-outputs { display: none; }
+.automation-row.is-compact .automation-title { flex-wrap: nowrap; min-width: 0; }
+.automation-row.is-compact .automation-title strong { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.automation-list[hidden] { display: none; }
 .automation-list { margin: 0; padding: 0; list-style: none; overflow: hidden; border-radius: 22px; }
 .automation-row { display: flex; flex-wrap: wrap; align-items: center; gap: 16px; min-width: 0; padding: 16px 18px; }
 .automation-row + .automation-row { border-top: 1px solid var(--line); }
@@ -359,6 +378,7 @@ svg { flex-shrink: 0; }
 @media (max-width: 560px) {
   .hero-row .primary { width: 100%; }
   .automation-row { flex-wrap: wrap; }
+  .automation-row.is-compact .automation-info { flex-basis: calc(100% - 76px); }
   .automation-info { flex-basis: calc(100% - 60px); }
   .automation-meta { max-width: 100%; }
   .automation-row .card-actions { margin-left: auto; }

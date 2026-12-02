@@ -1,5 +1,7 @@
-import { Boxes, ListOrdered, Pencil, Play, Plus, RefreshCw, Rocket, Square, Terminal, Trash2 } from "lucide-react";
+import { Boxes, ChevronsDownUp, ChevronsUpDown, ListOrdered, Pencil, Play, Plus, RefreshCw, Rocket, Square, Terminal, Trash2 } from "lucide-react";
 import type { Automation, Workflow } from "../domain/models";
+import { PANEL_COMPACT_KEY } from "../domain/compactView";
+import { useCompactSelection } from "../hooks/useCompactSelection";
 import { isActive, type Execution } from "../../execution/domain/execution";
 import type { PortConflict } from "../../ports/domain/portCleanup";
 import { ItemIcon } from "../../../shared/components/ItemIcon";
@@ -28,6 +30,8 @@ type Props = {
 
 export function WorkflowSection({ automations, workflows, sortedWorkflows, executions, portConflicts, portError, stoppingPort, openWorkflow, openAction, remove, stopPort, refreshPorts, setStopId, run, startWithPortCleanup, showOutput, confirm }: Props) {
   const t = useTranslation();
+  const { selection, togglePanel } = useCompactSelection(PANEL_COMPACT_KEY);
+  const panelCompact = selection.panel;
   return (
     <section className="section" aria-labelledby="buttons-title">
       <div className="section-heading">
@@ -41,9 +45,17 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
             <p>{t("button.emptyDescription")}</p>
           </div>
         </div>
-        <button type="button" className="secondary" onClick={showOutput}>
-          <Terminal size={16} aria-hidden="true" /> {t("button.viewOutput")}
-        </button>
+        <div className="section-actions">
+          {workflows.length > 0 && (
+            <button type="button" className="secondary" aria-pressed={panelCompact} onClick={togglePanel}>
+              {panelCompact ? <ChevronsUpDown size={16} aria-hidden="true" /> : <ChevronsDownUp size={16} aria-hidden="true" />}
+              {panelCompact ? t("button.expandAll") : t("button.minimizeAll")}
+            </button>
+          )}
+          <button type="button" className="secondary" onClick={showOutput}>
+            <Terminal size={16} aria-hidden="true" /> {t("button.viewOutput")}
+          </button>
+        </div>
       </div>
 
       {workflows.length === 0 && (
@@ -60,7 +72,7 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
       )}
 
       {workflows.length > 0 && (
-        <div className="cards">
+        <div className={`cards${panelCompact ? " is-compact" : ""}`}>
           {sortedWorkflows.map((workflow) => {
             const execution = executions.find((item) => item.workflowId === workflow.id && isActive(item));
             const running = Boolean(execution);
