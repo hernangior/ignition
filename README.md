@@ -19,10 +19,6 @@
   <sub><strong>Before</strong> — one terminal for every command &nbsp;&nbsp;·&nbsp;&nbsp; <strong>After</strong> — one click runs the sequence</sub>
 </p>
 
-<p align="center">
-  <img src="docs/assets/readme/flow.gif" alt="Ignition flow, dark theme first and then light: control center, workspaces, a reusable PowerShell automation, an action-button sequence, run confirmation, live execution, copied output, a port conflict, and the stop confirmation" width="100%">
-</p>
-
 <div align="center">
 
 [![Windows](https://img.shields.io/badge/Platform-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/en/technical/03-requirements-and-installation.md)
@@ -39,6 +35,10 @@
 
 > [!NOTE]
 > Ignition is developed for **Windows**. The interface and data stay on the device; automations run through PowerShell with the permissions of the account that opened the application.
+
+<p align="center">
+  <img src="docs/assets/readme/flow.gif" alt="Ignition flow, dark theme first and then light: control center, workspaces, a reusable PowerShell automation, an action-button sequence, run confirmation, live execution, copied output, a port conflict, and the stop confirmation" width="100%">
+</p>
 
 ## Documentation
 

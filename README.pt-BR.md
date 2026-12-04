@@ -21,10 +21,6 @@
   <sub><strong>Antes</strong> — um terminal para cada comando &nbsp;&nbsp;·&nbsp;&nbsp; <strong>Depois</strong> — um clique roda a sequência</sub>
 </p>
 
-<p align="center">
-  <img src="docs/assets/readme/flow.gif" alt="Fluxo do Ignition, primeiro no tema escuro e depois no claro: painel, workspaces, automação PowerShell reutilizável, sequência de um botão, confirmação para executar, execução ao vivo, saída copiada, conflito de porta e confirmação para encerrar o processo" width="100%">
-</p>
-
 <div align="center">
 
 [![Windows](https://img.shields.io/badge/Plataforma-Windows-0078D4?style=flat-square&logo=windows&logoColor=white)](docs/pt-BR/technical/03-requirements-and-installation.md)
@@ -41,6 +37,10 @@
 
 > [!NOTE]
 > O Ignition foi desenvolvido para **Windows**. A interface e os dados ficam no dispositivo; as automações são executadas pelo PowerShell com as permissões da conta que abriu o aplicativo.
+
+<p align="center">
+  <img src="docs/assets/readme/flow.gif" alt="Fluxo do Ignition, primeiro no tema escuro e depois no claro: painel, workspaces, automação PowerShell reutilizável, sequência de um botão, confirmação para executar, execução ao vivo, saída copiada, conflito de porta e confirmação para encerrar o processo" width="100%">
+</p>
 
 ## Documentação
 
