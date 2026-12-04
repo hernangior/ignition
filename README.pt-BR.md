@@ -14,7 +14,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/assets/readme/flow.gif" alt="Ignition em ação, primeiro no tema escuro e depois no claro: painel, confirmação para executar, execução e saída copiada" width="100%">
+  <img src="docs/assets/readme/flow.gif" alt="Fluxo do Ignition, primeiro no tema escuro e depois no claro: painel, workspaces, automação PowerShell reutilizável, sequência de um botão, confirmação para executar, execução ao vivo, saída copiada, conflito de porta e confirmação para encerrar o processo" width="100%">
 </p>
 
 <div align="center">

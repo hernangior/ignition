@@ -12,7 +12,7 @@
 </div>
 
 <p align="center">
-  <img src="docs/assets/readme/flow.gif" alt="Ignition in action, dark theme first and then light: the dashboard, run confirmation, execution, and copied output" width="100%">
+  <img src="docs/assets/readme/flow.gif" alt="Ignition flow, dark theme first and then light: control center, workspaces, a reusable PowerShell automation, an action-button sequence, run confirmation, live execution, copied output, a port conflict, and the stop confirmation" width="100%">
 </p>
 
 <div align="center">
