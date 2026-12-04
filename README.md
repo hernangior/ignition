@@ -1,4 +1,4 @@
-**English** | [Português (Brasil)](README.pt-BR.md)
+🇺🇸 **English** | 🇧🇷 [Português (Brasil)](README.pt-BR.md)
 
 <a id="top"></a>
 
@@ -10,6 +10,14 @@
   <p><strong>One click to get your work environment moving.</strong></p>
   <p>Build reusable PowerShell command sequences, run them from a local desktop application, and follow activity in real time.</p>
 </div>
+
+<p align="center">
+  <img src="docs/assets/readme/before.gif" alt="Before: PowerShell windows open side by side and each one keeps scrolling" width="49%">
+  <img src="docs/assets/readme/after.gif" alt="After: those windows fold into Ignition, where one click runs the sequence and one screen follows it" width="49%">
+</p>
+<p align="center">
+  <sub><strong>Before</strong> — one terminal for every command &nbsp;&nbsp;·&nbsp;&nbsp; <strong>After</strong> — one click runs the sequence</sub>
+</p>
 
 <p align="center">
   <img src="docs/assets/readme/flow.gif" alt="Ignition flow, dark theme first and then light: control center, workspaces, a reusable PowerShell automation, an action-button sequence, run confirmation, live execution, copied output, a port conflict, and the stop confirmation" width="100%">

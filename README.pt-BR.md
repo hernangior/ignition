@@ -1,4 +1,4 @@
-[English](README.md) | **Português (Brasil)**
+🇺🇸 [English](README.md) | 🇧🇷 **Português (Brasil)**
 
 > Referência em inglês: `README.md` (último commit: `4203e9b`). Em caso de divergência, a versão em inglês prevalece; a equivalência integral do conteúdo ainda precisa ser revisada.
 
@@ -12,6 +12,14 @@
   <p><strong>Um clique para colocar seu ambiente de trabalho em movimento.</strong></p>
   <p>Monte sequências de comandos PowerShell reutilizáveis, execute-as em um aplicativo desktop local e acompanhe o que está acontecendo em tempo real.</p>
 </div>
+
+<p align="center">
+  <img src="docs/assets/readme/before.gif" alt="Antes: janelas do PowerShell abertas lado a lado, cada uma rolando o próprio comando" width="49%">
+  <img src="docs/assets/readme/after.gif" alt="Depois: essas janelas entram no Ignition, onde um clique executa a sequência e uma só tela acompanha cada passo" width="49%">
+</p>
+<p align="center">
+  <sub><strong>Antes</strong> — um terminal para cada comando &nbsp;&nbsp;·&nbsp;&nbsp; <strong>Depois</strong> — um clique roda a sequência</sub>
+</p>
 
 <p align="center">
   <img src="docs/assets/readme/flow.gif" alt="Fluxo do Ignition, primeiro no tema escuro e depois no claro: painel, workspaces, automação PowerShell reutilizável, sequência de um botão, confirmação para executar, execução ao vivo, saída copiada, conflito de porta e confirmação para encerrar o processo" width="100%">
