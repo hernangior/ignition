@@ -80,9 +80,9 @@ Borda padrão: `1px solid var(--line)`. Separador de rodapé de card e estado va
 | Botão só de ícone | 10px | 0 | 34×34 |
 | Campo de modal | 9px | `11px 12px` | — |
 | Chip de status | 999px | `6px 12px` | — |
-| Linha de automação | — | `16px 18px` | ícone 44×44, raio 13px |
+| Linha de automação | — | bloco `16px`, direita `18px`; no grupo, mais `28px` à esquerda | ícone 44×44, raio 13px |
 | Card de botão | 22px | 18px | largura mínima 344px, altura 416px, ícone 56px raio 17px |
-| Ação interna do card | 10px | `0 8px` | 146×36 |
+| Ação interna do card | 10px | `0 8px` | 146×36. A biblioteca reutiliza essa caixa em Running, Parar e Executar. |
 
 Gap interno de grupos: 16px na grade de cards, 14px nos tiles, 20px entre grupos da biblioteca, 7px entre etapas do editor, 9px entre ações do modal.
 

@@ -47,11 +47,13 @@ function AutomationGroup({ groupKey, title, icon, active, compact, onToggle, chi
   return (
     <div className={`automation-group${active ? " is-running" : ""}${compact ? " is-compact" : ""}`}>
       <div className="automation-group-heading">
-        {icon && <div className="workflow-icon" aria-hidden="true"><ItemIcon icon={icon} /></div>}
-        <h3>
-          {title}
+        <div className="automation-group-identity">
+          {icon && <div className="workflow-icon" aria-hidden="true"><ItemIcon icon={icon} /></div>}
+          <h3>{title}</h3>
+        </div>
+        <div className="automation-status">
           {active && <span className="running-badge"><span className="running-dot" /> {t("automation.running")}</span>}
-        </h3>
+        </div>
         <button
           type="button"
           className="icon-button"
@@ -85,17 +87,21 @@ export function AutomationSection({ automations, sortedWorkflows, activeAutomati
     const compactLabel = compact ? t("automation.expand") : t("automation.minimize");
     return (
       <li className={`automation-row${running ? " is-running" : ""}${compact ? " is-compact" : ""}`} key={automation.id}>
-        <div className="card-icon automation-icon"><ItemIcon icon={automation.icon} /></div>
-        <div className="automation-info">
-          <div className="automation-title">
-            <strong>{automation.name}</strong>
-            {running && <span className="running-badge"><span className="running-dot" /> {t("automation.running")}</span>}
+        <div className="automation-identity">
+          <div className="card-icon automation-icon"><ItemIcon icon={automation.icon} /></div>
+          <div className="automation-info">
+            <div className="automation-title">
+              <strong>{automation.name}</strong>
+            </div>
+            <code>{automation.command}</code>
+            <small><Folder size={13} /> {automation.directory || t("automation.defaultDirectory")}</small>
           </div>
-          <code>{automation.command}</code>
-          <small><Folder size={13} /> {automation.directory || t("automation.defaultDirectory")}</small>
+          <div className="automation-meta">
+            {linked.map((workflow) => <span className="link-chip" key={workflow.id}><Link2 size={12} /> {workflow.name}</span>)}
+          </div>
         </div>
-        <div className="automation-meta">
-          {linked.map((workflow) => <span className="link-chip" key={workflow.id}><Link2 size={12} /> {workflow.name}</span>)}
+        <div className="automation-status">
+          {running && <span className="running-badge"><span className="running-dot" /> {t("automation.running")}</span>}
         </div>
         <div className="automation-controls">
           {direct ? (

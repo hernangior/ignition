@@ -14,7 +14,8 @@ Reutilize as classes de gatilho e menu do seletor de workspace em `src/app/App.c
 
 Grupos da biblioteca, linhas de automação e o painel de botões podem ser recolhidos para uma leitura mais curta. A escolha fica em `localStorage` (`ignition.compact.library` e `ignition.compact.panel`). A regra pura está em `src/modules/catalog/domain/compactView.ts`.
 
-- Grupo (`.automation-group`): um único card contém a lista. O título fica dentro desse card, com `.workflow-icon` de 56px e nome em 18px, separado das linhas por 1px e com o mesmo padding `16px 18px` da linha. O controle de 34×34 usa ChevronUp ou ChevronDown de 15px, com `aria-expanded` e `aria-controls`. Recolhido, o card fica só com esse título.
+- Grupo (`.automation-group`): um único card contém a lista. O título fica dentro desse card, com `.workflow-icon` de 56px e nome em 18px, separado das linhas por 1px. O cabeçalho mantém padding de bloco de 16px e inset lateral de 18px. Cada linha mantém esse padding de bloco (10px quando compacta) e os 18px à direita. `.automation-identity` soma 28px à esquerda, para a lista recuar em relação ao cabeçalho sem perder o alinhamento entre as linhas. O controle de 34×34 usa ChevronUp ou ChevronDown de 15px, com `aria-expanded` e `aria-controls`. Recolhido, o card fica só com esse título.
+- Selo de execução: `.running-badge` fica em `.automation-status`, coluna compartilhada pelo cabeçalho e por cada linha. Os selos formam uma linha vertical ao lado do ícone e do texto. Um grupo ocioso não reserva essa coluna. Na biblioteca, esse selo e `.automation-run` (Executar e Parar) usam a mesma caixa de 146×36, raio 10px. Running mantém o tom da marca, Parar mantém o perigo, e Executar mantém o preenchimento da marca.
 - Linha (`.automation-row.is-compact`): o mesmo botão de ícone nas ações do card, antes de editar. Comando, diretório, vínculos e saída ficam ocultos. O padding vertical passa a 10px; ícone, nome e ações permanecem.
 - Painel (`.cards.is-compact`): botão `.secondary` no cabeçalho da seção, com ChevronsDownUp ou ChevronsUpDown de 16px e `aria-pressed`. Todos os cards ficam só com cabeçalho e rodapé. Descrição e diagnóstico de porta ficam ocultos, e a altura da grade acompanha esse conteúdo. `.new-card` mantém 18px de padding e a mesma altura mínima de um card compacto.
 
@@ -96,7 +97,7 @@ Itens do mesmo tipo têm o mesmo tamanho. O texto longo não aumenta o card: ele
 | Tipo | Classe | O que permanece igual |
 |---|---|---|
 | Botão de ação | `.cards` > `.card.workflow-card` | Grade com largura mínima 344px e altura fixa 416px. Cabeçalho 64px, meta 58px, rodapé 48px. Ação 146×36. |
-| Automação | `.automation-list` > `.automation-row` | Padding `16px 18px`, ícone 44px, divisor de 1px entre linhas, grupos com gap 20px. |
+| Automação | `.automation-list` > `.automation-row` | Bloco `16px`, direita `18px`, mais `28px` à esquerda dentro do grupo. Ícone 44px, divisor de 1px entre linhas, grupos com gap 20px. |
 | Workspace | `.workspace-option` | Padding 14px, raio 12px, ícone 42px, nome e descrição em uma linha. |
 | Workspace na lateral | `.workspace-row` | Raio 12px, ícone 24px. O ativo usa borda e fundo da marca a 35% e 14%. |
 | Resumo | `.stat-tile` | Três colunas, padding 18px, ícone 58px. O número não quebra a linha. |
@@ -104,7 +105,7 @@ Itens do mesmo tipo têm o mesmo tamanho. O texto longo não aumenta o card: ele
 
 Card em execução ganha `.is-running`. Linha de automação em execução ganha a faixa lateral `inset 3px 0 var(--brandtx)`. Grupo com algo ativo usa `.automation-group.is-running`.
 
-Estado de card (`.workflow-status`) ocupa a mesma caixa de 146×36 do botão de executar, para a grade não pular quando o status muda.
+Estado de card (`.workflow-status`) ocupa a mesma caixa de 146×36 do botão de executar, para a grade não pular quando o status muda. Na biblioteca, Running, Parar e Executar usam essa mesma caixa, cada um com a sua cor.
 
 ## UI-06 · Responsivo
 
