@@ -12,12 +12,15 @@ Reutilize as classes de gatilho e menu do seletor de workspace em `src/app/App.c
 
 ## UI-10 · Visão compacta
 
-Grupos da biblioteca, linhas de automação e o painel de botões podem ser recolhidos para uma leitura mais curta. A escolha fica em `localStorage` (`ignition.compact.library` e `ignition.compact.panel`). A regra pura está em `src/modules/catalog/domain/compactView.ts`.
+Grupos da biblioteca, linhas de automação, a biblioteca e o painel de botões podem ser recolhidos para uma leitura mais curta. A escolha fica em `localStorage` (`ignition.compact.library` e `ignition.compact.panel`). O painel e a biblioteca começam na visão compacta. A regra pura está em `src/modules/catalog/domain/compactView.ts`.
 
 - Grupo (`.automation-group`): um único card contém a lista. O título fica dentro desse card, com `.workflow-icon` de 56px e nome em 18px, separado das linhas por 1px. O cabeçalho mantém padding de bloco de 16px e inset lateral de 18px. Cada linha mantém esse padding de bloco (10px quando compacta) e os 18px à direita. `.automation-identity` soma 28px à esquerda, para a lista recuar em relação ao cabeçalho sem perder o alinhamento entre as linhas. O controle de 34×34 usa ChevronUp ou ChevronDown de 15px, com `aria-expanded` e `aria-controls`. Recolhido, o card fica só com esse título.
 - Selo de execução: `.running-badge` fica em `.automation-status`, coluna compartilhada pelo cabeçalho e por cada linha. Os selos formam uma linha vertical ao lado do ícone e do texto. Um grupo ocioso não reserva essa coluna. Na biblioteca, esse selo e `.automation-run` (Executar e Parar) usam a mesma caixa de 146×36, raio 10px. Running mantém o tom da marca, Parar mantém o perigo, e Executar mantém o preenchimento da marca.
+- Linha (`.automation-row`): o cabeçalho mantém ícone, nome do comando e ações na mesma linha, recolhida ou expandida. Expandir não move nem redimensiona Executar, o controle 34×34, editar ou excluir. O controle expandido usa `aria-expanded="true"`, fundo `--panel2` e chevron girado 180°. Comando, diretório e chips de vínculo ficam em `.automation-details` abaixo do cabeçalho, da borda esquerda do nome até a borda direita do botão excluir. O diretório fica à esquerda dessa linha; os chips, à direita.
 - Linha (`.automation-row.is-compact`): o mesmo botão de ícone nas ações do card, antes de editar. Comando, diretório, vínculos e saída ficam ocultos. O padding vertical passa a 10px; ícone, nome e ações permanecem.
+- Em 640px ou menos, as ações da linha descem para baixo do nome, Executar ocupa o espaço restante, os detalhes usam a largura inteira e um diretório longo quebra a linha.
 - Painel (`.cards.is-compact`): botão `.secondary` no cabeçalho da seção, com ChevronsDownUp ou ChevronsUpDown de 16px e `aria-pressed`. Todos os cards ficam só com cabeçalho e rodapé. Descrição e diagnóstico de porta ficam ocultos, e a altura da grade acompanha esse conteúdo. `.new-card` mantém 18px de padding e a mesma altura mínima de um card compacto.
+- Biblioteca (`.automation-groups.is-compact`): o mesmo botão `.secondary` no cabeçalho da biblioteca recolhe todas as linhas. Expandir uma linha com a biblioteca compacta expande a biblioteca.
 
 Referência: `AutomationSection.tsx`, `WorkflowSection.tsx` e `useCompactSelection.ts`.
 
@@ -84,7 +87,7 @@ Estrutura obrigatória do cabeçalho:
 3. `h2` com `id`, e esse id em `aria-labelledby`.
 4. Botão fechar alinhado ao topo do cabeçalho.
 
-O texto de apoio fica no `<p>` logo abaixo do cabeçalho. O `id` desse texto entra em `aria-describedby` quando o diálogo é um alerta. Erro de formulário usa `.form-error` e `role="alert"`. Ações ficam à direita em `.modal-actions`, cancelar antes de confirmar. O foco inicial de uma confirmação é o cancelar.
+O texto de apoio fica no `<p>` logo abaixo do cabeçalho. O `id` desse texto entra em `aria-describedby` quando o diálogo é um alerta. Erro de formulário usa `.form-error` e `role="alert"`. Ações ficam em `.modal-actions`, cancelar antes de confirmar. Cada botão do rodapé divide a largura da linha por igual, inclusive quando há só Fechar. Cancelar e Fechar usam o fundo `--panel2` já existente, para a divisão igual continuar visível sobre o modal. O foco inicial de uma confirmação é o cancelar.
 
 `ConfirmDialog` é o caminho para exclusão e outras confirmações. O chamador informa `eyebrow`, `title`, `description`, `confirmLabel` e `icon`. Ação destrutiva marca `danger`.
 
@@ -105,7 +108,7 @@ Itens do mesmo tipo têm o mesmo tamanho. O texto longo não aumenta o card: ele
 
 Card em execução ganha `.is-running`. Linha de automação em execução ganha a faixa lateral `inset 3px 0 var(--brandtx)`. Grupo com algo ativo usa `.automation-group.is-running`.
 
-Estado de card (`.workflow-status`) ocupa a mesma caixa de 146×36 do botão de executar, para a grade não pular quando o status muda. Na biblioteca, Running, Parar e Executar usam essa mesma caixa, cada um com a sua cor.
+No rodapé do card, o estado (`.workflow-status`) e Executar ou Parar dividem a linha por igual, com altura 36px e raio 10px. Na biblioteca, Running, Parar e Executar usam a caixa de 146×36, cada um com a sua cor.
 
 ## UI-06 · Responsivo
 
@@ -113,6 +116,7 @@ Estado de card (`.workflow-status`) ocupa a mesma caixa de 146×36 do botão de 
 |---|---|
 | Acima de 900px | Lateral de 248px com nome. Informações do aplicativo abertas se a altura também for de pelo menos 500px. |
 | Até 900px | Lateral de 72px. Some texto de marca, nome de workspace e rótulo. Informações do aplicativo viram botão que abre o modal. Resumo empilha em uma coluna. Conteúdo e barra usam 18px nas laterais. |
+| Até 640px | Ações da linha de automação descem para baixo do nome. Executar ocupa o espaço restante. Os detalhes da linha usam a largura inteira. |
 | Até 560px | Botão primário da hero ocupa 100% da largura. Conflito de porta deixa de ficar lado a lado e a ação vai para o fim da linha. Metadado da automação pode quebrar a linha. |
 
 Não introduza outro breakpoint sem registrar um padrão novo. Toque e compactação escondem texto, não a ação: o `aria-label` continua presente.

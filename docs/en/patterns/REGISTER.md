@@ -6,8 +6,10 @@ Use an existing pattern before creating a new one. Reusable behavior must be reg
 
 ## Interface
 
+- UI-04: modal footer actions share the full row width equally.
+- UI-05: workflow card footer actions share the row equally and use the same radius.
 - UI-09: top-bar selectors reuse the workspace switcher's trigger, menu, selection, and keyboard interaction styles.
-- UI-10: library groups, automation rows, and the button panel collapse to a compact view with the existing icon button or a secondary action.
+- UI-10: library groups, automation rows, the automation library, and the button panel collapse to a compact view with the existing icon button or a secondary action. The panel and the library start compact.
 
 ## Frontend
 

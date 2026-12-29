@@ -1,4 +1,4 @@
-import { ChevronDown, ChevronUp, Folder, Link2, Pencil, Play, Plus, Square, Terminal, Trash2 } from "lucide-react";
+import { ChevronDown, ChevronUp, ChevronsDownUp, ChevronsUpDown, Folder, Link2, Pencil, Play, Plus, Square, Terminal, Trash2 } from "lucide-react";
 import type { ReactNode, Ref } from "react";
 import type { Automation, Workflow } from "../domain/models";
 import { LIBRARY_COMPACT_KEY, UNLINKED_GROUP_KEY, workflowGroupKey } from "../domain/compactView";
@@ -73,13 +73,14 @@ function AutomationGroup({ groupKey, title, icon, active, compact, onToggle, chi
 
 export function AutomationSection({ automations, sortedWorkflows, activeAutomationIds, executions, logStore, copyLog, clearOutput, closeOutput, sectionRef, openAction, remove, portConflicts, stoppingPort, setStopId, runAutomation, startWithPortCleanup, confirm }: Props) {
   const t = useTranslation();
-  const { selection, toggleGroup, toggleAutomation } = useCompactSelection(LIBRARY_COMPACT_KEY);
+  const { selection, toggleGroup, toggleAutomation, toggleLibrary } = useCompactSelection(LIBRARY_COMPACT_KEY);
+  const libraryCompact = selection.library;
   const groupedAutomations = groupAutomations(automations, sortedWorkflows, activeAutomationIds);
   const unlinkedActive = groupedAutomations.unlinked.some((automation) => activeAutomationIds.has(automation.id));
 
   function automationRow(automation: Automation) {
     const running = activeAutomationIds.has(automation.id);
-    const compact = selection.automations.includes(automation.id);
+    const compact = libraryCompact || selection.automations.includes(automation.id);
     const direct = executions.find((execution) => execution.automationId === automation.id && execution.workflowId === null && isActive(execution));
     const conflicts = (portConflicts ?? []).filter((item) => automation.ports.includes(item.port));
     const checking = automation.ports.length > 0 && portConflicts === null;
@@ -93,11 +94,6 @@ export function AutomationSection({ automations, sortedWorkflows, activeAutomati
             <div className="automation-title">
               <strong>{automation.name}</strong>
             </div>
-            <code>{automation.command}</code>
-            <small><Folder size={13} /> {automation.directory || t("automation.defaultDirectory")}</small>
-          </div>
-          <div className="automation-meta">
-            {linked.map((workflow) => <span className="link-chip" key={workflow.id}><Link2 size={12} /> {workflow.name}</span>)}
           </div>
         </div>
         <div className="automation-status">
@@ -124,11 +120,18 @@ export function AutomationSection({ automations, sortedWorkflows, activeAutomati
             </button>
           )}
           <div className="card-actions">
-            <button type="button" aria-expanded={!compact} title={compactLabel} aria-label={`${compactLabel} ${automation.name}`} onClick={() => toggleAutomation(automation.id)}>
-              {compact ? <ChevronDown size={15} aria-hidden="true" /> : <ChevronUp size={15} aria-hidden="true" />}
+            <button type="button" className="automation-toggle" aria-expanded={!compact} title={compactLabel} aria-label={`${compactLabel} ${automation.name}`} onClick={() => { if (libraryCompact) toggleLibrary(); else toggleAutomation(automation.id); }}>
+              <ChevronDown size={15} aria-hidden="true" />
             </button>
             <button type="button" title={t("automation.editLabel")} aria-label={`${t("automation.edit")} ${automation.name}`} onClick={() => openAction(automation)}><Pencil size={15} /></button>
             <button type="button" className="delete-icon" title={t("automation.deleteLabel")} aria-label={`${t("automation.deleteLabel")} ${automation.name}`} onClick={() => void remove("automation", automation)}><Trash2 size={15} /></button>
+          </div>
+        </div>
+        <div className="automation-details">
+          <code>{automation.command}</code>
+          <div className="automation-meta">
+            <small><Folder size={13} /> {automation.directory || t("automation.defaultDirectory")}</small>
+            {linked.map((workflow) => <span className="link-chip" key={workflow.id}><Link2 size={12} /> {workflow.name}</span>)}
           </div>
         </div>
         <AutomationOutputs automation={automation} executions={executions} store={logStore} copyLog={copyLog} clearOutput={clearOutput} closeOutput={closeOutput} />
@@ -161,10 +164,18 @@ export function AutomationSection({ automations, sortedWorkflows, activeAutomati
             <p>{t("automation.libraryDescription")}</p>
           </div>
         </div>
-        <button type="button" className="secondary" onClick={() => openAction()}><Plus size={16} /> {t("automation.newButton")}</button>
+        <div className="section-actions">
+          {automations.length > 0 && (
+            <button type="button" className="secondary" aria-pressed={libraryCompact} onClick={toggleLibrary}>
+              {libraryCompact ? <ChevronsUpDown size={16} aria-hidden="true" /> : <ChevronsDownUp size={16} aria-hidden="true" />}
+              {libraryCompact ? t("automation.expandAll") : t("automation.minimizeAll")}
+            </button>
+          )}
+          <button type="button" className="secondary" onClick={() => openAction()}><Plus size={16} /> {t("automation.newButton")}</button>
+        </div>
       </div>
       {automations.length === 0 ? <div className="library-empty">{t("automation.none")}</div> : (
-        <div className="automation-groups">
+        <div className={`automation-groups${libraryCompact ? " is-compact" : ""}`}>
           {unlinkedActive && unlinkedGroup()}
           {groupedAutomations.groups.map(({ workflow, automations: items, active }) => (
             <AutomationGroup

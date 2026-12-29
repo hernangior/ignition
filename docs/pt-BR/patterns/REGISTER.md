@@ -47,13 +47,13 @@ Documento: [interface.md](interface.md).
 | UI-01 | Título de seção ou hero com ícone ao lado do texto | vigente |
 | UI-02 | Botão de ação com ícone e rótulo | vigente |
 | UI-03 | Botão só de ícone com nome acessível | vigente |
-| UI-04 | Modal com ícone junto ao título, eyebrow e fechar | vigente |
-| UI-05 | Listas e cards com medida estável | vigente |
-| UI-06 | Responsivo em 900px e 560px | vigente |
+| UI-04 | Modal com ícone junto ao título, eyebrow, fechar e ações do rodapé com a mesma largura | vigente |
+| UI-05 | Listas e cards com medida estável; rodapé do card divide a linha por igual | vigente |
+| UI-06 | Responsivo em 900px, 640px e 560px | vigente |
 | UI-07 | Movimento curto e desligamento por redução de movimento | vigente |
 | UI-08 | Vazio, alerta e estado em execução | vigente |
 | UI-09 | Seletores da barra superior reutilizam o padrão visual e de teclado do seletor de workspace | vigente |
-| UI-10 | Grupos da biblioteca, linhas de automação e o painel de botões recolhem para uma visão compacta | vigente |
+| UI-10 | Grupos da biblioteca, linhas de automação, a biblioteca e o painel de botões recolhem para uma visão compacta; painel e biblioteca começam compactos | vigente |
 
 ## Frontend
 

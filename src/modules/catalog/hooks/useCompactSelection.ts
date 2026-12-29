@@ -32,5 +32,9 @@ export function useCompactSelection(storageKey: string) {
     setSelection((current) => ({ ...current, panel: !current.panel }));
   }
 
-  return { selection, toggleGroup, toggleAutomation, togglePanel };
+  function toggleLibrary() {
+    setSelection((current) => ({ ...current, library: !current.library }));
+  }
+
+  return { selection, toggleGroup, toggleAutomation, togglePanel, toggleLibrary };
 }
