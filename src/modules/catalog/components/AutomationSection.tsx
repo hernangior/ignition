@@ -166,12 +166,12 @@ export function AutomationSection({ automations, sortedWorkflows, activeAutomati
         </div>
         <div className="section-actions">
           {automations.length > 0 && (
-            <button type="button" className="secondary" aria-pressed={libraryCompact} onClick={toggleLibrary}>
+            <button type="button" className="secondary heading-collapse" aria-pressed={libraryCompact} onClick={toggleLibrary}>
               {libraryCompact ? <ChevronsUpDown size={16} aria-hidden="true" /> : <ChevronsDownUp size={16} aria-hidden="true" />}
               {libraryCompact ? t("automation.expandAll") : t("automation.minimizeAll")}
             </button>
           )}
-          <button type="button" className="secondary" onClick={() => openAction()}><Plus size={16} /> {t("automation.newButton")}</button>
+          <button type="button" className="primary" onClick={() => openAction()}><Plus size={16} aria-hidden="true" /> {t("automation.newButton")}</button>
         </div>
       </div>
       {automations.length === 0 ? <div className="library-empty">{t("automation.none")}</div> : (

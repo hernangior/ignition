@@ -47,12 +47,12 @@ export function WorkflowSection({ automations, workflows, sortedWorkflows, execu
         </div>
         <div className="section-actions">
           {workflows.length > 0 && (
-            <button type="button" className="secondary" aria-pressed={panelCompact} onClick={togglePanel}>
+            <button type="button" className="secondary heading-collapse" aria-pressed={panelCompact} onClick={togglePanel}>
               {panelCompact ? <ChevronsUpDown size={16} aria-hidden="true" /> : <ChevronsDownUp size={16} aria-hidden="true" />}
               {panelCompact ? t("button.expandAll") : t("button.minimizeAll")}
             </button>
           )}
-          <button type="button" className="secondary" onClick={showOutput}>
+          <button type="button" className="secondary heading-output" onClick={showOutput}>
             <Terminal size={16} aria-hidden="true" /> {t("button.viewOutput")}
           </button>
         </div>

@@ -40,3 +40,13 @@ Library groups, automation rows, the automation library, and the button panel ca
 - Library (`.automation-groups.is-compact`): the same `.secondary` collapse-all control in the library heading. Every automation row uses the compact reading. Expanding one row while the library is compact expands the library.
 
 Reference: `AutomationSection.tsx`, `WorkflowSection.tsx`, and `useCompactSelection.ts`.
+
+## UI-11 · Dashboard heading actions
+
+On the action dashboard, the hero actions stack in a column with a 16px gap. **Edit workspace** and **New action button** share the same width and height. Edit keeps a `--panel2` fill and `--brandtx` text so it stays distinct from the primary create action. Both keep a Lucide icon and a visible label.
+
+The panel heading and the library heading each show a two-column action group. Buttons in a pair share one width. The two groups use the same column widths, so **Minimize buttons** lines up with **Expand automations**, and **View output** lines up with **New automation**. A lone heading action sits in the second column.
+
+Create actions use `.primary`. Collapse uses `.secondary` with a `--panel2` fill. View output uses the existing `--turl` treatment. Edit uses `--brandtx` on `--panel2`.
+
+Reference: `DashboardLayout.tsx` (`Hero`), `WorkflowSection.tsx`, `AutomationSection.tsx`, and `.hero-actions` / `.section-heading .section-actions` in `src/app/App.css`.

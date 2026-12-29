@@ -10,6 +10,7 @@ Use an existing pattern before creating a new one. Reusable behavior must be reg
 - UI-05: workflow card footer actions share the row equally and use the same radius.
 - UI-09: top-bar selectors reuse the workspace switcher's trigger, menu, selection, and keyboard interaction styles.
 - UI-10: library groups, automation rows, the automation library, and the button panel collapse to a compact view with the existing icon button or a secondary action. The panel and the library start compact.
+- UI-11: hero actions stack at equal size; panel and library heading actions share equal widths and align as columns. Create, edit, collapse, and output use distinct existing token treatments.
 
 ## Frontend
 

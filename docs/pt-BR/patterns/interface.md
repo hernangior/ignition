@@ -24,6 +24,16 @@ Grupos da biblioteca, linhas de automação, a biblioteca e o painel de botões 
 
 Referência: `AutomationSection.tsx`, `WorkflowSection.tsx` e `useCompactSelection.ts`.
 
+## UI-11 · Ações do cabeçalho do painel
+
+No painel de ações, as ações da hero empilham em coluna com intervalo de 16px. **Editar workspace** e **Novo botão de ação** compartilham a mesma largura e a mesma altura. Editar mantém fundo `--panel2` e texto `--brandtx`, distinto da ação primária de criar. Os dois levam ícone Lucide e rótulo visível.
+
+O cabeçalho do painel e o da biblioteca mostram cada um um grupo de ações em duas colunas. Os botões do par compartilham uma largura. Os dois grupos usam as mesmas larguras de coluna, então **Minimizar botões** alinha com **Expandir automações**, e **Ver saídas** alinha com **Nova automação**. Uma ação sozinha no cabeçalho fica na segunda coluna.
+
+Criar usa `.primary`. Recolher usa `.secondary` com fundo `--panel2`. Ver saídas usa o tratamento `--turl` já existente. Editar usa `--brandtx` sobre `--panel2`.
+
+Referência: `DashboardLayout.tsx` (`Hero`), `WorkflowSection.tsx`, `AutomationSection.tsx` e `.hero-actions` / `.section-heading .section-actions` em `src/app/App.css`.
+
 ## UI-01 · Título com ícone
 
 Seção, hero e página de workspaces abrem com `.heading-content`: um `.heading-icon` e, ao lado, eyebrow, título e uma linha de apoio.

@@ -71,7 +71,7 @@ export function Hero({ openWorkflow, workspace, editWorkspace }: { openWorkflow:
   return <section className="hero">
             <div className="hero-row">
               <div className="hero-intro"><div className="heading-icon hero-icon workspace-hero-icon"><ItemIcon icon={workspace.icon} /></div><div><div className="eyebrow"><span /> {t("layout.controlCenter")}</div><div className="workspace-title"><h1>{workspace.name}</h1></div><p>{workspace.description || t("layout.defaultDescription")}</p></div></div>
-              <div className="section-actions hero-actions"><button type="button" className="icon-button" aria-label={t("layout.editWorkspace")} title={t("layout.edit")} onClick={editWorkspace}><Pencil size={15} /></button><button type="button" className="primary" onClick={() => openWorkflow()}><Plus size={17} /> {t("layout.newActionButton")}</button></div>
+              <div className="section-actions hero-actions"><button type="button" className="secondary hero-edit" aria-label={t("layout.editWorkspace")} title={t("layout.edit")} onClick={editWorkspace}><Pencil size={16} aria-hidden="true" /> {t("layout.edit")}</button><button type="button" className="primary" onClick={() => openWorkflow()}><Plus size={17} aria-hidden="true" /> {t("layout.newActionButton")}</button></div>
             </div>
           </section>;
 }

@@ -54,6 +54,7 @@ Documento: [interface.md](interface.md).
 | UI-08 | Vazio, alerta e estado em execução | vigente |
 | UI-09 | Seletores da barra superior reutilizam o padrão visual e de teclado do seletor de workspace | vigente |
 | UI-10 | Grupos da biblioteca, linhas de automação, a biblioteca e o painel de botões recolhem para uma visão compacta; painel e biblioteca começam compactos | vigente |
+| UI-11 | Ações da hero empilham no mesmo tamanho; ações do painel e da biblioteca compartilham largura e alinham em colunas. Criar, editar, recolher e ver saída usam tratamentos distintos dos tokens existentes | vigente |
 
 ## Frontend
 
